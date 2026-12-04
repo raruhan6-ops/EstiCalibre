@@ -1,0 +1,458 @@
+"""Gated repeated-holdout batch runner for the primary model comparison."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Sequence
+
+import numpy as np
+import pandas as pd
+import yaml
+from sklearn.model_selection import GridSearchCV, KFold
+
+from .data import load_dataset, normalize_missing_values, validate_dataset
+from .diagnostics import data_quality_report
+from .experiments import (
+    build_run_manifest,
+    china_training_conditions,
+    sha256_file,
+    write_run_manifest,
+)
+from .intervals import cqr_intervals, split_conformal_intervals
+from .inference import importance_rank_stability, permutation_importance_table
+from .metrics import interval_metrics, point_metrics
+from .models import MODEL_NAMES, make_point_model, make_quantile_model, point_model_grid, predict_effort
+from .preprocessing import make_preprocessor
+from .readiness import build_readiness_report
+from .reporting import write_experiment_artifacts
+from .splits import repeated_holdout_splits
+
+
+def run_dataset(
+    dataset_config: str | Path,
+    *,
+    output_dir: str | Path = "outputs/experiments",
+    seeds: Sequence[int] | None = None,
+    models: Sequence[str] = MODEL_NAMES,
+    include_log_target: bool = True,
+    allow_unapproved_features: bool = False,
+    inner_folds: int = 3,
+    explain: bool = False,
+    experiment_config: str | Path | None = None,
+) -> Path:
+    """Fit/evaluate configured point models and interval methods.
+
+    Confirmatory execution is blocked unless the dataset config explicitly
+    sets ``primary_features_approved: true``. The override is intended only
+    for clearly labeled exploratory work while timing decisions remain open.
+    """
+    config_path = Path(dataset_config)
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    if not isinstance(config, dict):
+        raise ValueError(f"Dataset config must contain a YAML mapping: {config_path}")
+    approved = bool(config.get("primary_features_approved", False))
+    feature_set_approved = config.get("feature_set_status") == "approved"
+    dataset = str(config["dataset"])
+    experiment = None
+    experiment_path = Path(experiment_config) if experiment_config else None
+    if experiment_path:
+        experiment = yaml.safe_load(experiment_path.read_text(encoding="utf-8"))
+        if not isinstance(experiment, dict):
+            raise ValueError(f"Experiment config must contain a YAML mapping: {experiment_path}")
+        if experiment.get("dataset") != dataset:
+            raise ValueError("Experiment config dataset does not match the dataset config")
+        if experiment.get("status") not in {"draft", "approved"}:
+            raise ValueError("Experiment config status must be draft or approved")
+    if not allow_unapproved_features:
+        if not approved or not feature_set_approved:
+            raise ValueError("Confirmatory run blocked: strict-primary feature set has not been approved")
+        readiness = build_readiness_report([config_path])
+        dataset_status = readiness["datasets"][0]
+        blockers = list(dataset_status.get("blockers", []))
+        if not readiness["protocol_freeze_checklist_complete"]:
+            blockers.append("analysis protocol freeze checklist is incomplete")
+        if experiment and experiment.get("status") != "approved":
+            blockers.append("experiment config is not approved")
+        if blockers:
+            raise ValueError("Confirmatory run blocked: " + "; ".join(blockers))
+    if seeds is None:
+        configured_seeds = experiment.get("outer_split", {}).get("seeds") if experiment else None
+        seeds = tuple(configured_seeds or range(1001, 1011))
+    target = str(config["target"])
+    source = Path(config["file"])
+    features = list(config.get("primary_features", []))
+    categorical = list(config.get("categorical_features", []))
+    if not features:
+        raise ValueError(f"No primary_features configured for {dataset}")
+    if target in features or any(column in features for column in config.get("excluded", {})):
+        raise ValueError("Feature config includes the target or a field marked excluded")
+
+    frame, declared_types = load_dataset(source)
+    sentinel_rules = config.get("missing_value_rules", {})
+    frame, sentinel_counts = normalize_missing_values(frame, sentinel_rules)
+    validation = validate_dataset(
+        frame,
+        target=target,
+        expected_rows=config.get("rows_expected"),
+    )
+    if validation["invalid_target_rows"]:
+        raise ValueError(f"Invalid target values at positional rows: {validation['invalid_target_rows']}")
+    missing_features = [column for column in features if column not in frame.columns]
+    if missing_features:
+        raise ValueError(f"Configured predictors are absent from {source}: {missing_features}")
+    if frame[target].isna().any():
+        raise ValueError(f"Target {target!r} contains missing values; resolve before fitting")
+    y = pd.to_numeric(frame[target], errors="raise").to_numpy(dtype=float)
+    X = frame.loc[:, features]
+    if any(column not in features for column in categorical):
+        raise ValueError("categorical_features must be a subset of primary_features")
+
+    if experiment:
+        outer_config = experiment.get("outer_split", {})
+        test_fraction = float(outer_config.get("test_fraction", 0.20))
+        calibration_fraction = float(outer_config.get("calibration_fraction", 0.20))
+        fit_pool_fraction = float(outer_config.get("fit_pool_fraction", 1 - test_fraction - calibration_fraction))
+        if not np.isclose(fit_pool_fraction + calibration_fraction + test_fraction, 1.0):
+            raise ValueError("outer fit/calibration/test fractions must sum to 1")
+    else:
+        test_fraction, calibration_fraction = 0.20, 0.20
+    outer_splits = repeated_holdout_splits(
+        len(frame),
+        seeds=seeds,
+        test_fraction=test_fraction,
+        calibration_fraction=calibration_fraction,
+    )
+    if experiment:
+        if dataset.casefold() != "china":
+            raise ValueError("Training-fraction experiment config currently supports China only")
+        fit_config = experiment.get("fit_conditions", {})
+        splits = [
+            condition
+            for outer_split in outer_splits
+            for condition in china_training_conditions(
+                outer_split,
+                fractions=fit_config.get("fractions", (1.0, 0.75, 0.5, 0.25)),
+                subsamples_per_reduced_fraction=fit_config.get("reduced_fraction_subsamples", 10),
+            )
+        ]
+    else:
+        splits = outer_splits
+    source_register = Path("source_register.csv")
+    provenance = {}
+    if source_register.is_file():
+        registered = pd.read_csv(source_register)
+        match = registered.loc[registered["dataset"].astype(str).str.casefold() == dataset.casefold()]
+        if not match.empty:
+            provenance = match.iloc[0].where(pd.notna(match.iloc[0]), None).to_dict()
+    split_rows = []
+    for split in splits:
+        condition_metadata = _condition_metadata(split)
+        for name, indices in (("fit", split.fit), ("calibration", split.calibration), ("test", split.test)):
+            split_rows.extend(
+                {
+                    "dataset": dataset,
+                    "outer_seed": split.seed,
+                    **condition_metadata,
+                    "partition": name,
+                    "row_position": int(index),
+                }
+                for index in indices
+            )
+    exploratory = not approved or not feature_set_approved or bool(experiment and experiment.get("status") != "approved")
+    notes = "EXPLORATORY: dataset feature roles or experiment protocol are not approved." if exploratory else "Confirmatory configuration."
+    manifest = build_run_manifest(
+        experiment=str(experiment.get("experiment")) if experiment else "primary_model_comparison",
+        dataset=dataset,
+        source_file=source,
+        config_file=config_path,
+        random_seeds=seeds,
+        notes=notes,
+        source_metadata={
+            **provenance,
+            "unit": config.get("unit"),
+            "declared_arff_types": declared_types,
+        },
+    )
+    manifest["feature_set"] = features
+    manifest["categorical_features"] = categorical
+    manifest["exploratory"] = exploratory
+    manifest["nominal_coverages"] = [0.80, 0.90]
+    manifest["split_counts"] = [split.counts() for split in splits]
+    if experiment_path:
+        manifest["experiment_config_file"] = str(experiment_path)
+        manifest["experiment_config_sha256"] = sha256_file(experiment_path)
+    run_dir = write_run_manifest(output_dir, manifest, index_rows=split_rows)
+
+    predictions_rows: list[dict[str, Any]] = []
+    point_metric_rows: list[dict[str, Any]] = []
+    interval_rows: list[dict[str, Any]] = []
+    interval_metric_rows: list[dict[str, Any]] = []
+    fit_details: list[dict[str, Any]] = []
+    importance_rows: list[dict[str, Any]] = []
+
+    for split in splits:
+        fit_idx, cal_idx, test_idx = split.fit, split.calibration, split.test
+        X_fit, X_cal, X_test = X.iloc[fit_idx], X.iloc[cal_idx], X.iloc[test_idx]
+        y_fit, y_cal, y_test = y[fit_idx], y[cal_idx], y[test_idx]
+        for log_target in ([False, True] if include_log_target else [False]):
+            transform_name = "log1p" if log_target else "raw"
+            for model_name in models:
+                processor = make_preprocessor(features, categorical, scale_numeric=model_name in {"linear", "ridge"})
+                estimator = make_point_model(
+                    model_name,
+                    processor,
+                    random_state=split.seed,
+                    log_target=log_target,
+                )
+                grid = point_model_grid(model_name, log_target=log_target)
+                best_params: dict[str, Any] = {}
+                if grid:
+                    folds = min(inner_folds, max(2, len(fit_idx) // 2))
+                    search = GridSearchCV(
+                        estimator,
+                        param_grid=grid,
+                        scoring="neg_mean_absolute_error",
+                        cv=KFold(n_splits=folds, shuffle=True, random_state=split.seed),
+                        refit=True,
+                        n_jobs=1,
+                        error_score="raise",
+                    )
+                    search.fit(X_fit, y_fit)
+                    fitted = search.best_estimator_
+                    best_params = search.best_params_
+                else:
+                    fitted = estimator.fit(X_fit, y_fit)
+
+                pred_cal = predict_effort(fitted, X_cal)
+                pred_test = predict_effort(fitted, X_test)
+                common = {
+                    "dataset": dataset,
+                    "outer_seed": split.seed,
+                    "model": model_name,
+                    "target_transform": transform_name,
+                    "unit": config.get("unit"),
+                    "exploratory": exploratory,
+                    **_condition_metadata(split),
+                }
+                point_metric_rows.append({**common, **point_metrics(y_test, pred_test)})
+                predictions_rows.extend(
+                    {
+                        **common,
+                        "row_position": int(row),
+                        "actual": float(actual),
+                        "prediction": float(prediction),
+                    }
+                    for row, actual, prediction in zip(test_idx, y_test, pred_test, strict=True)
+                )
+                if explain and model_name in {"random_forest", "gradient_boosting"}:
+                    condition_label = (
+                        f"-{split.fit_fraction:g}-{split.subsample}"
+                        if hasattr(split, "fit_fraction")
+                        else ""
+                    )
+                    fit_id = f"{dataset}-{split.seed}-{model_name}-{transform_name}{condition_label}"
+                    importance_frame = permutation_importance_table(
+                            fitted,
+                            X_test,
+                            y_test,
+                            fit_id=fit_id,
+                            dataset=dataset,
+                            model_name=model_name,
+                            target_transform=transform_name,
+                            random_state=split.seed,
+                        )
+                    importance_frame["fit_fraction"] = getattr(split, "fit_fraction", np.nan)
+                    importance_frame["subsample"] = getattr(split, "subsample", np.nan)
+                    importance_rows.extend(importance_frame.to_dict("records"))
+                fit_details.append({**common, "best_params": best_params})
+
+                for coverage in (0.80, 0.90):
+                    lo, hi, calibration = split_conformal_intervals(
+                        y_cal, pred_cal, pred_test, coverage=coverage
+                    )
+                    _append_intervals(
+                        interval_rows,
+                        interval_metric_rows,
+                        common=common,
+                        method="split_conformal",
+                        coverage=coverage,
+                        lower=lo,
+                        upper=hi,
+                        actual=y_test,
+                        row_positions=test_idx,
+                        calibration=calibration,
+                        width_normalizer=float(np.median(y_fit)),
+                    )
+
+        # Quantile regression intervals and CQR are trained only on proper-fit rows.
+        for coverage in (0.80, 0.90):
+            miscoverage = 1.0 - coverage
+            q_low, q_high = miscoverage / 2.0, 1.0 - miscoverage / 2.0
+            quantile_predictions = {}
+            for quantile in (q_low, q_high):
+                q_model = make_quantile_model(
+                    quantile,
+                    make_preprocessor(features, categorical),
+                    estimator="gradient_boosting",
+                    random_state=split.seed,
+                )
+                q_model.fit(X_fit, y_fit)
+                q_cal = np.maximum(q_model.predict(X_cal), 0.0)
+                q_test = np.maximum(q_model.predict(X_test), 0.0)
+                quantile_predictions[quantile] = (q_cal, q_test)
+            cal_lower, test_lower = quantile_predictions[q_low]
+            cal_upper, test_upper = quantile_predictions[q_high]
+            cal_crossings = int((cal_lower > cal_upper).sum())
+            test_crossings = int((test_lower > test_upper).sum())
+            cal_lower, cal_upper = np.minimum(cal_lower, cal_upper), np.maximum(cal_lower, cal_upper)
+            test_lower, test_upper = np.minimum(test_lower, test_upper), np.maximum(test_lower, test_upper)
+            calibration_info = {
+                "calibration_count": int(len(y_cal)),
+                "coverage": coverage,
+                "quantile_lower": q_low,
+                "quantile_upper": q_high,
+                "crossing_repairs_calibration": cal_crossings,
+                "crossing_repairs_test": test_crossings,
+            }
+            common_q = {
+                "dataset": dataset,
+                "outer_seed": split.seed,
+                "model": "gradient_boosting_quantiles",
+                "target_transform": "raw",
+                "unit": config.get("unit"),
+                "exploratory": exploratory,
+                **_condition_metadata(split),
+            }
+            _append_intervals(
+                interval_rows,
+                interval_metric_rows,
+                common=common_q,
+                method="ordinary_quantile",
+                coverage=coverage,
+                lower=test_lower,
+                upper=test_upper,
+                actual=y_test,
+                row_positions=test_idx,
+                calibration=calibration_info,
+                width_normalizer=float(np.median(y_fit)),
+            )
+            cqr_lower, cqr_upper, cqr_info = cqr_intervals(
+                y_cal,
+                cal_lower,
+                cal_upper,
+                test_lower,
+                test_upper,
+                coverage=coverage,
+            )
+            cqr_info.update({
+                "quantile_lower": q_low,
+                "quantile_upper": q_high,
+                "crossing_repairs_calibration": cal_crossings,
+                "crossing_repairs_test": test_crossings,
+            })
+            _append_intervals(
+                interval_rows,
+                interval_metric_rows,
+                common=common_q,
+                method="cqr",
+                coverage=coverage,
+                lower=cqr_lower,
+                upper=cqr_upper,
+                actual=y_test,
+                row_positions=test_idx,
+                calibration=cqr_info,
+                width_normalizer=float(np.median(y_fit)),
+            )
+
+    tables = {
+        "predictions": predictions_rows,
+        "intervals": interval_rows,
+        "point_metrics": point_metric_rows,
+        "interval_metrics": interval_metric_rows,
+    }
+    if importance_rows:
+        importance_frame = pd.DataFrame(importance_rows)
+        tables["feature_importance"] = importance_frame
+        summaries, pairs = [], []
+        for (model_name, transform_name), group in importance_frame.groupby(["model", "target_transform"]):
+            wide = group.pivot(index="fit_id", columns="feature", values="importance_mean").reset_index()
+            summary, pair = importance_rank_stability(wide, fit_column="fit_id")
+            summary.insert(0, "target_transform", transform_name)
+            summary.insert(0, "model", model_name)
+            pair.insert(0, "target_transform", transform_name)
+            pair.insert(0, "model", model_name)
+            summaries.append(summary)
+            pairs.append(pair)
+        tables["importance_rank_summary"] = pd.concat(summaries, ignore_index=True)
+        tables["importance_rank_pairs"] = pd.concat(pairs, ignore_index=True)
+
+    write_experiment_artifacts(
+        run_dir,
+        tables=tables,
+        json_artifacts={
+            "dataset_validation.json": validation,
+            "sentinel_replacements.json": sentinel_counts,
+            "fit_details.json": fit_details,
+            "data_quality_report.json": data_quality_report(
+                frame,
+                target=target,
+                feature_columns=features,
+                identifier_columns=list(config.get("excluded", {}).keys()),
+                categorical_columns=categorical,
+            ),
+        },
+    )
+    return run_dir
+
+
+def _append_intervals(
+    interval_rows: list[dict[str, Any]],
+    metric_rows: list[dict[str, Any]],
+    *,
+    common: dict[str, Any],
+    method: str,
+    coverage: float,
+    lower: np.ndarray,
+    upper: np.ndarray,
+    actual: np.ndarray,
+    row_positions: np.ndarray,
+    calibration: dict[str, Any],
+    width_normalizer: float,
+) -> None:
+    common_interval = {**common, "method": method, "nominal_coverage": coverage}
+    interval_rows.extend(
+        {
+            **common_interval,
+            "row_position": int(row),
+            "actual": float(y),
+            "lower": float(lo),
+            "upper": float(hi),
+            **calibration,
+        }
+        for row, y, lo, hi in zip(row_positions, actual, lower, upper, strict=True)
+    )
+    metric_rows.append(
+        {
+            **common_interval,
+            **interval_metrics(
+                actual,
+                lower,
+                upper,
+                nominal_coverage=coverage,
+                width_normalizer=width_normalizer,
+            ),
+            **calibration,
+        }
+    )
+
+
+def _condition_metadata(split: Any) -> dict[str, Any]:
+    """Return training-fraction fields when a split is a scarcity condition."""
+    if not hasattr(split, "fit_fraction"):
+        return {}
+    return {
+        "fit_fraction": float(split.fit_fraction),
+        "subsample": int(split.subsample),
+        "sample_seed": int(split.sample_seed),
+    }
+

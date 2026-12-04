@@ -1,0 +1,6 @@
+file,rows,columns,target_expected,target_found,target_missing,target_min,duplicate_rows,sha256
+china.arff,499,19,Effort,True,0,26.0,0,ae9df9c52c5bc5ba03b9732ecc159093f0c500ffa0f3d8260ddd7350f0a22c58
+nasa93.arff,93,24,act_effort,True,0,8.4,0,bcc97ecc9ab3f0f05da692075288d682478866bf8a7bb2b779b6b8de617d41d5
+cocomo81.csv,63,19,actual,True,0,5.9,0,f7deb2ceffcb5f6631899e2439cbde5a0b25e22852f29c9bbe22d2f22435ab78
+desharnais.csv,81,13,Effort,True,0,546.0,0,38c5d00053555cbe7f3c10c2b026990ea981612ddefd5a7e0fcf8aa52bc4fd64
+kitchenham.arff,145,10,Actual.effort,True,0,219.0,0,0832342b248418cca324cebe77d86d2f90ae223c1119af9360783bdbad0b2ac0

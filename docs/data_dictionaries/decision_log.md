@@ -1,0 +1,29 @@
+# Dataset Dictionary Decisions — Draft
+
+These schema-grounded decisions are conservative candidates, not final source-verified feature approvals. No dataset is approved for confirmatory ex-ante modeling yet. The per-field register is generated in `outputs/dataset_audit/feature_roles.csv`.
+
+## China (`china.arff`)
+
+Target `Effort`; person-hours is supported by published dataset reviews, although Zenodo does not state the unit. `Dev.Type` is constant at 0; exclude it. `Resource` has four numeric codes with unresolved meaning/timing; exclude it. Use the five function-point components (`Input`, `Output`, `Enquiry`, `File`, `Interface`) as the candidate component representation. Treat `AFP` as the separate aggregate-size sensitivity. Keep `Added`, `Changed`, and `Deleted` out of the primary set; their values may describe realized changes, so use only as a labeled sensitivity if useful.
+
+Exclude `ID`, `PDR_AFP`, `PDR_UFP`, `NPDR_AFP`, `NPDU_UFP`, `N_effort`, and `Duration`. Row checks found `PDR_AFP` within 0.051 of `Effort/AFP` on 499/499 rows, `PDR_UFP` within 0.051 of `Effort/(Input+Output+Enquiry+File+Interface)` on 497/499, `NPDR_AFP` within 0.051 of `N_effort/AFP` on 499/499, and `NPDU_UFP` within 0.051 of `N_effort/(Input+Output+Enquiry+File+Interface)` on 497/499. This tolerance is consistent with one-decimal rounding. `N_effort` equals `Effort` on 246/499 rows. All are excluded from the primary `Effort` model.
+
+## NASA93 (`nasa93.arff`)
+
+Target `act_effort`; Zenodo states person-months. Exclude `recordnumber`, `projectname`, and `year` from primary features. Candidate primary fields are project descriptors (`cat2`, `forg`, `center`), `mode`, and the 15 categorical COCOMO driver ratings. Preserve nominal encodings. Keep `equivphyskloc` out of the primary set because the record does not establish it is a planning estimate; it is a recorded-size sensitivity. Verify field timing before approval.
+
+## COCOMO81 (`cocomo81.csv`)
+
+Target `actual`; person-months is supported by benchmark sources. Exclude `num` and `loc` from primary features; treat `loc` as a recorded-size sensitivity pending timing evidence. Candidate primary fields are `dev_mode` and the 15 cost-driver multiplier fields. The selected CSV stores numeric multiplier values, not ordinal level codes; compare numeric multiplier use with one-hot observed levels. Project 32 has `data=1.08`, `cplx=0.85`, matching Kelly's 1993 NPS thesis transcription of Boehm (1981, p. 496), Appendix A. This independently published cross-check strengthens the version evidence, but the Boehm page and authenticated corrected PROMISE file have not been directly inspected. Keep version status provisional and the dataset excluded from confirmatory use.
+
+## Desharnais (`desharnais.csv`)
+
+Target `Effort`; person-hours is supported by dataset documentation and literature. Exclude `id`, `Project`, `YearEnd`, `Length`, and `PointsNonAdjust` from the primary set. Candidate primary fields are `TeamExp`, `ManagerExp`, and categorical `Language`, subject to confirming prediction-time availability. Convert documented `-1` codes in the experience fields to missing. Treat `Transactions`, `Entities`, `Adjustment`, and `PointsAjust` as function-point sensitivities until their timing is established. `PointsNonAdjust` equals `Transactions + Entities` in all 81 rows; avoid redundant simultaneous representations.
+
+## Cross-cutting open decisions
+
+- No source currently proves that all candidate predictor values were available at the original estimate date. Keep every `primary_features_approved` flag false until field timing is justified.
+- Preserve categorical variables as categorical unless an authoritative mapping supports another encoding.
+- Do not remove duplicates or outliers automatically.
+- COCOMO81 and Desharnais GitHub CSV licenses remain unverified; do not redistribute those copies until terms are established.
+- Freeze source versions, units, field timing, feature roles, and protocol date before confirmatory evaluation.

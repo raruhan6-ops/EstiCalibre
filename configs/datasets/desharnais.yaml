@@ -1,0 +1,33 @@
+dataset: desharnais
+file: data/raw/desharnais.csv
+target: Effort
+unit: person-hours  # supported by dataset documentation and literature
+rows_expected: 81
+# Unapproved candidate predictors retained for explicitly exploratory runs only.
+primary_features:
+  - TeamExp
+  - ManagerExp
+  - Language
+primary_features_approved: false
+# Strict primary predictor set is currently empty pending field-level timing evidence.
+feature_timing_status: team experience, manager experience, and language may be known at planning but recorded timing is undocumented; function-point measures are sensitivity only
+feature_set_status: unapproved_candidate_set
+provenance_register: EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv
+categorical_features: [TeamExp, ManagerExp, Language]
+missing_value_rules:
+  TeamExp: {sentinel: -1, replace_with: null}
+  ManagerExp: {sentinel: -1, replace_with: null}
+excluded:
+  id: identifier
+  Project: project identifier/label
+  YearEnd: completion-year field
+  Length: actual duration; post-planning sensitivity only
+  PointsNonAdjust: aggregate overlapping Transactions + Entities
+  Transactions: recorded project size counts; timing needs verification, sensitivity only
+  Entities: recorded project size counts; timing needs verification, sensitivity only
+  Adjustment: recorded function point adjustment; timing needs verification, sensitivity only
+  PointsAjust: alternate adjusted aggregate feature representation; sensitivity only
+sensitivity_feature_sets:
+  component: [Transactions, Entities, Adjustment, Language]
+  aggregate: [PointsAjust, Language]
+status: draft

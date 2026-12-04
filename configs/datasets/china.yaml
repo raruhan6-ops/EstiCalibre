@@ -1,0 +1,39 @@
+dataset: china
+file: data/raw/china.arff
+target: Effort
+unit: person-hours  # supported by published dataset reviews; not stated on Zenodo record
+rows_expected: 499
+# Unapproved candidate predictors retained for explicitly exploratory runs only.
+primary_features:
+  - Input
+  - Output
+  - Enquiry
+  - File
+  - Interface
+# Candidate fields only: their observed values may be post-project measurements.
+# Do not use for confirmatory ex-ante modeling until timing is documented.
+primary_features_approved: false
+# Strict primary predictor set is currently empty pending field-level timing evidence.
+feature_timing_status: function-point component counts may be estimable from requirements; selected file does not state whether these values are planned or realized
+feature_set_status: unapproved_candidate_set
+provenance_register: EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv
+excluded:
+  ID: identifier
+  PDR_AFP: suspected target-derived productivity ratio; verify formula
+  PDR_UFP: suspected target-derived productivity ratio; verify formula
+  NPDR_AFP: suspected target-derived normalized ratio; verify formula
+  NPDU_UFP: suspected target-derived normalized ratio; verify formula
+  Resource: mapping and prediction-time availability unresolved
+  Dev.Type: constant in selected file
+  Duration: post-start/completion field
+  N_effort: alternate/normalized effort target
+  AFP: aggregate representation; use in separate aggregate feature set
+  Added: realized project additions; keep outside primary set pending timing evidence
+  Changed: realized project changes; keep outside primary set pending timing evidence
+  Deleted: realized project deletions; keep outside primary set pending timing evidence
+missing_value_rules: {}
+sensitivity_feature_sets:
+  aggregate_size: [AFP]
+  component_size: [Input, Output, Enquiry, File, Interface]
+  project_change_counts: [Added, Changed, Deleted]
+status: draft

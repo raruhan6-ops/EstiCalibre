@@ -1,0 +1,1065 @@
+{
+  "datasets": [
+    {
+      "actual_sha256": "ae9df9c52c5bc5ba03b9732ecc159093f0c500ffa0f3d8260ddd7350f0a22c58",
+      "blockers": [
+        "primary feature roles/timing are not approved",
+        "configured predictors are an unapproved candidate set, not a strict-primary feature set"
+      ],
+      "columns": 19,
+      "config_file": "configs\\datasets\\china.yaml",
+      "data_file": "data\\raw\\china.arff",
+      "dataset": "china",
+      "feature_roles": [
+        {
+          "also_in_sensitivity_set": false,
+          "column": "ID",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "identifier",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "AFP",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "aggregate representation; use in separate aggregate feature set",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Input",
+          "dataset": "china",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Output",
+          "dataset": "china",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Enquiry",
+          "dataset": "china",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "File",
+          "dataset": "china",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Interface",
+          "dataset": "china",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Added",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "realized project additions; keep outside primary set pending timing evidence",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Changed",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "realized project changes; keep outside primary set pending timing evidence",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Deleted",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "realized project deletions; keep outside primary set pending timing evidence",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "PDR_AFP",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "suspected target-derived productivity ratio; verify formula",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "PDR_UFP",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "suspected target-derived productivity ratio; verify formula",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "NPDR_AFP",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "suspected target-derived normalized ratio; verify formula",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "NPDU_UFP",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "suspected target-derived normalized ratio; verify formula",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Resource",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "mapping and prediction-time availability unresolved",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Dev.Type",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "constant in selected file",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Duration",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "post-start/completion field",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "N_effort",
+          "dataset": "china",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "alternate/normalized effort target",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Effort",
+          "dataset": "china",
+          "decision": "include_as_outcome",
+          "primary_feature_approved": null,
+          "reason": "Configured target field",
+          "role": "target",
+          "timing_status": "target"
+        }
+      ],
+      "feature_set_status": "unapproved_candidate_set",
+      "feature_timing_status": "function-point component counts may be estimable from requirements; selected file does not state whether these values are planned or realized",
+      "primary_features_approved": false,
+      "provenance_register": "EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv",
+      "ready": false,
+      "rows": 499,
+      "source_register": {
+        "columns": 19,
+        "dataset": "China",
+        "format": "ARFF",
+        "license": "CC-BY-4.0",
+        "local_file": "data/raw/china.arff",
+        "provenance_notes": "Zenodo Rights section lists CC BY 4.0 (reviewed 2026-12-04); cite creator and follow license; raw unchanged after download.",
+        "retrieved_date": "2026-12-02",
+        "rows": 499,
+        "sha256": "ae9df9c52c5bc5ba03b9732ecc159093f0c500ffa0f3d8260ddd7350f0a22c58",
+        "source_record_or_revision": "Zenodo record 268446 DOI 10.5281/zenodo.268446",
+        "source_url": "https://zenodo.org/records/268446"
+      },
+      "target": "Effort",
+      "target_valid": true,
+      "unit": "person-hours",
+      "warnings": [
+        "dataset config is still marked draft"
+      ]
+    },
+    {
+      "actual_sha256": "f7deb2ceffcb5f6631899e2439cbde5a0b25e22852f29c9bbe22d2f22435ab78",
+      "blockers": [
+        "primary feature roles/timing are not approved",
+        "configured predictors are an unapproved candidate set, not a strict-primary feature set"
+      ],
+      "columns": 19,
+      "config_file": "configs\\datasets\\cocomo81.yaml",
+      "data_file": "data\\raw\\cocomo81.csv",
+      "dataset": "cocomo81",
+      "feature_roles": [
+        {
+          "also_in_sensitivity_set": false,
+          "column": "num",
+          "dataset": "cocomo81",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "project identifier",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "dev_mode",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "rely",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "data",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "cplx",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "time",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "stor",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "virt",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "turn",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "acap",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "aexp",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "pcap",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "vexp",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "lexp",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "modp",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "tool",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "sced",
+          "dataset": "cocomo81",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "loc",
+          "dataset": "cocomo81",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "recorded size may be realized rather than an estimate; sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "actual",
+          "dataset": "cocomo81",
+          "decision": "include_as_outcome",
+          "primary_feature_approved": null,
+          "reason": "Configured target field",
+          "role": "target",
+          "timing_status": "target"
+        }
+      ],
+      "feature_set_status": "unapproved_candidate_set",
+      "feature_timing_status": "COCOMO driver ratings need evidence that recorded values were estimate-time inputs; recorded LOC is sensitivity only",
+      "primary_features_approved": false,
+      "provenance_register": "EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv",
+      "ready": false,
+      "rows": 63,
+      "source_register": {
+        "columns": 19,
+        "dataset": "COCOMO81",
+        "format": "CSV",
+        "license": "Unverified",
+        "local_file": "data/raw/cocomo81.csv",
+        "provenance_notes": "Commit-pinned mirror bytes verified; repository has no LICENSE file; verify redistribution terms and PROMISE project-32 correction note before confirmatory use.",
+        "retrieved_date": "2026-12-02",
+        "rows": 63,
+        "sha256": "f7deb2ceffcb5f6631899e2439cbde5a0b25e22852f29c9bbe22d2f22435ab78",
+        "source_record_or_revision": "GitHub commit e3fbd4faa2a5aec94b06535369664c3ebbcbac39 (2025-05-07)",
+        "source_url": "https://raw.githubusercontent.com/Derek-Jones/Software-estimation-datasets/e3fbd4faa2a5aec94b06535369664c3ebbcbac39/COCOMO-81.csv"
+      },
+      "target": "actual",
+      "target_valid": true,
+      "unit": "person-months",
+      "warnings": [
+        "dataset config is still marked draft",
+        "source license/redistribution terms are unverified"
+      ]
+    },
+    {
+      "actual_sha256": "38c5d00053555cbe7f3c10c2b026990ea981612ddefd5a7e0fcf8aa52bc4fd64",
+      "blockers": [
+        "primary feature roles/timing are not approved",
+        "configured predictors are an unapproved candidate set, not a strict-primary feature set"
+      ],
+      "columns": 13,
+      "config_file": "configs\\datasets\\desharnais.yaml",
+      "data_file": "data\\raw\\desharnais.csv",
+      "dataset": "desharnais",
+      "feature_roles": [
+        {
+          "also_in_sensitivity_set": false,
+          "column": "id",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "identifier",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Project",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "project identifier/label",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "TeamExp",
+          "dataset": "desharnais",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "ManagerExp",
+          "dataset": "desharnais",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "YearEnd",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "completion-year field",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Length",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "actual duration; post-planning sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Effort",
+          "dataset": "desharnais",
+          "decision": "include_as_outcome",
+          "primary_feature_approved": null,
+          "reason": "Configured target field",
+          "role": "target",
+          "timing_status": "target"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Transactions",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "recorded project size counts; timing needs verification, sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Entities",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "recorded project size counts; timing needs verification, sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "PointsNonAdjust",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "aggregate overlapping Transactions + Entities",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Adjustment",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "recorded function point adjustment; timing needs verification, sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "PointsAjust",
+          "dataset": "desharnais",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "alternate adjusted aggregate feature representation; sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Language",
+          "dataset": "desharnais",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        }
+      ],
+      "feature_set_status": "unapproved_candidate_set",
+      "feature_timing_status": "team experience, manager experience, and language may be known at planning but recorded timing is undocumented; function-point measures are sensitivity only",
+      "primary_features_approved": false,
+      "provenance_register": "EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv",
+      "ready": false,
+      "rows": 81,
+      "source_register": {
+        "columns": 13,
+        "dataset": "Desharnais",
+        "format": "CSV",
+        "license": "Unverified",
+        "local_file": "data/raw/desharnais.csv",
+        "provenance_notes": "Commit-pinned mirror bytes verified; repository has no LICENSE file; README identifies original 1988 Desharnais thesis; schema includes both id and Project fields.",
+        "retrieved_date": "2026-12-02",
+        "rows": 81,
+        "sha256": "38c5d00053555cbe7f3c10c2b026990ea981612ddefd5a7e0fcf8aa52bc4fd64",
+        "source_record_or_revision": "GitHub commit e3fbd4faa2a5aec94b06535369664c3ebbcbac39 (2025-05-07)",
+        "source_url": "https://raw.githubusercontent.com/Derek-Jones/Software-estimation-datasets/e3fbd4faa2a5aec94b06535369664c3ebbcbac39/Desharnais.csv"
+      },
+      "target": "Effort",
+      "target_valid": true,
+      "unit": "person-hours",
+      "warnings": [
+        "dataset config is still marked draft",
+        "source license/redistribution terms are unverified"
+      ]
+    },
+    {
+      "actual_sha256": "0832342b248418cca324cebe77d86d2f90ae223c1119af9360783bdbad0b2ac0",
+      "blockers": [
+        "primary feature roles/timing are not approved",
+        "configured predictors are an unapproved candidate set, not a strict-primary feature set"
+      ],
+      "columns": 10,
+      "config_file": "configs\\datasets\\kitchenham.yaml",
+      "data_file": "data\\raw\\kitchenham.arff",
+      "dataset": "kitchenham",
+      "feature_roles": [
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Project",
+          "dataset": "kitchenham",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "project identifier",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Client.code",
+          "dataset": "kitchenham",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Project.type",
+          "dataset": "kitchenham",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Actual.start.date",
+          "dataset": "kitchenham",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "historical start date for chronology only; not a predictor",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Actual.duration",
+          "dataset": "kitchenham",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "actual duration; post-outcome predictor leakage",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Actual.effort",
+          "dataset": "kitchenham",
+          "decision": "include_as_outcome",
+          "primary_feature_approved": null,
+          "reason": "Configured target field",
+          "role": "target",
+          "timing_status": "target"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "Adjusted.function.points",
+          "dataset": "kitchenham",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "final function-point count added at project end",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "Estimated.completion.date",
+          "dataset": "kitchenham",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "estimated date, not observed actual completion; timing unclear",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "First.estimate",
+          "dataset": "kitchenham",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "direct historical estimate comparator; do not use to predict the same effort outcome",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "First.estimate.method",
+          "dataset": "kitchenham",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "estimate-method metadata; scenario-specific only",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        }
+      ],
+      "feature_set_status": "unapproved_candidate_set",
+      "feature_timing_status": "Client.code and Project.type lack field-level timing evidence; First.estimate is a direct benchmark, not an independent model input",
+      "primary_features_approved": false,
+      "provenance_register": "EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv",
+      "ready": false,
+      "rows": 145,
+      "source_register": {
+        "columns": 10,
+        "dataset": "Kitchenham",
+        "format": "ARFF",
+        "license": "Unverified",
+        "local_file": "data/raw/kitchenham.arff",
+        "provenance_notes": "Pinned public mirror; no repository-root LICENSE file at pinned revision. Actual.effort is hours. SciPy parser loses date precision for this schema; project loader uses a dedicated parser. Do not redistribute pending terms review.",
+        "retrieved_date": "2026-12-04",
+        "rows": 145,
+        "sha256": "0832342b248418cca324cebe77d86d2f90ae223c1119af9360783bdbad0b2ac0",
+        "source_record_or_revision": "GitHub commit c2677b2d63343e80b4cfb024dbbbe1634d88e7e8 (2025-03-02); underlying study DOI 10.1016/S0164-1212(02)00021-3",
+        "source_url": "https://raw.githubusercontent.com/Derek-Jones/Software-estimation-datasets/c2677b2d63343e80b4cfb024dbbbe1634d88e7e8/kitchenham.arff"
+      },
+      "target": "Actual.effort",
+      "target_valid": true,
+      "unit": "person-hours",
+      "warnings": [
+        "dataset config is still marked draft",
+        "source license/redistribution terms are unverified"
+      ]
+    },
+    {
+      "actual_sha256": "bcc97ecc9ab3f0f05da692075288d682478866bf8a7bb2b779b6b8de617d41d5",
+      "blockers": [
+        "primary feature roles/timing are not approved",
+        "configured predictors are an unapproved candidate set, not a strict-primary feature set"
+      ],
+      "columns": 24,
+      "config_file": "configs\\datasets\\nasa93.yaml",
+      "data_file": "data\\raw\\nasa93.arff",
+      "dataset": "nasa93",
+      "feature_roles": [
+        {
+          "also_in_sensitivity_set": false,
+          "column": "recordnumber",
+          "dataset": "nasa93",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "identifier",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "projectname",
+          "dataset": "nasa93",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "project label / memorization risk",
+          "role": "excluded",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "cat2",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "forg",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "center",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "year",
+          "dataset": "nasa93",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "historical completion/development year; sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "mode",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "rely",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "data",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "cplx",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "time",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "stor",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "virt",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "turn",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "acap",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "aexp",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "pcap",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "vexp",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "lexp",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "modp",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "tool",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "sced",
+          "dataset": "nasa93",
+          "decision": "include_only_after_approval",
+          "primary_feature_approved": false,
+          "reason": "Listed as a candidate primary predictor; timing is not established by this config",
+          "role": "candidate_predictor",
+          "timing_status": "unresolved"
+        },
+        {
+          "also_in_sensitivity_set": true,
+          "column": "equivphyskloc",
+          "dataset": "nasa93",
+          "decision": "exclude_from_primary",
+          "primary_feature_approved": null,
+          "reason": "realized project size may be unavailable at estimate time; sensitivity only",
+          "role": "sensitivity_only",
+          "timing_status": "not_primary"
+        },
+        {
+          "also_in_sensitivity_set": false,
+          "column": "act_effort",
+          "dataset": "nasa93",
+          "decision": "include_as_outcome",
+          "primary_feature_approved": null,
+          "reason": "Configured target field",
+          "role": "target",
+          "timing_status": "target"
+        }
+      ],
+      "feature_set_status": "unapproved_candidate_set",
+      "feature_timing_status": "recorded COCOMO ratings and project descriptors need evidence that these values were assigned at estimate time; realized size is sensitivity only",
+      "primary_features_approved": false,
+      "provenance_register": "EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv",
+      "ready": false,
+      "rows": 93,
+      "source_register": {
+        "columns": 24,
+        "dataset": "NASA93",
+        "format": "ARFF",
+        "license": "CC-BY-4.0",
+        "local_file": "data/raw/nasa93.arff",
+        "provenance_notes": "Zenodo Rights section lists CC BY 4.0 (reviewed 2026-12-04); cite creator and follow license; record also contains nasa93-dem.arff.",
+        "retrieved_date": "2026-12-02",
+        "rows": 93,
+        "sha256": "bcc97ecc9ab3f0f05da692075288d682478866bf8a7bb2b779b6b8de617d41d5",
+        "source_record_or_revision": "Zenodo record 268419 DOI 10.5281/zenodo.268419; selected nasa93.arff rather than nasa93-dem.arff",
+        "source_url": "https://zenodo.org/records/268419"
+      },
+      "target": "act_effort",
+      "target_valid": true,
+      "unit": "person-months",
+      "warnings": [
+        "dataset config is still marked draft"
+      ]
+    }
+  ],
+  "global_blockers": [
+    "analysis protocol freeze checklist is incomplete",
+    "one or more dataset configurations are not ready"
+  ],
+  "protocol_file": "docs\\analysis_protocol.md",
+  "protocol_freeze_checklist_complete": false,
+  "ready_for_confirmatory_runs": false,
+  "unchecked_protocol_items": [
+    "- [ ] Confirm exact raw-file versions, checksums, targets, units, and row counts for all four core datasets.",
+    "- [ ] Confirm the uploaded COCOMO81 CSV against the documented corrected version, including project 32 DATA/CPLX corrections.",
+    "- [ ] Record an authoritative licence or written permission basis for COCOMO81.",
+    "- [ ] Record an authoritative licence or written permission basis for Desharnais.",
+    "- [ ] Verify dataset reuse terms before computing the paired estimate metrics.",
+    "- [ ] Resolve the paper/mirror completion-date label discrepancy before treating any completion date as actual.",
+    "- [ ] Verify actual-duration day-count and endpoint conventions before constructing any actual-end-date proxy or chronological split.",
+    "- [ ] Protocol version/date recorded and approved before confirmatory test-result inspection.",
+    "- [ ] Confirmatory execution authorized after all applicable data, rights, and feature gates are passed."
+  ]
+}

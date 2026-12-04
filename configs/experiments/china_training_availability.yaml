@@ -1,0 +1,28 @@
+experiment: china_training_availability
+dataset: china
+status: draft
+description: >-
+  Keep outer calibration and test rows fixed within each repetition while
+  changing only the proper model-fitting subset.
+outer_split:
+  method: repeated_random_holdout
+  fit_pool_fraction: 0.60
+  calibration_fraction: 0.20
+  test_fraction: 0.20
+  seeds: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+fit_conditions:
+  fractions: [1.0, 0.75, 0.50, 0.25]
+  reduced_fraction_subsamples: 10
+  full_pool_subsamples: 1
+  row_count_rounding: floor
+  min_fit_rows: 2
+  sample_without_replacement: true
+outputs:
+  run_manifest: run_manifest.json
+  split_indices: split_indices.csv
+  predictions: predictions.csv
+  metrics: metrics.csv
+notes:
+  - Calibration and test rows are reused unchanged for all fit fractions in an outer repetition.
+  - Each training subset is sampled only from that repetition's proper-fit pool.
+  - Primary predictors remain unapproved until ex-ante feature timing is resolved.

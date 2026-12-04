@@ -1,0 +1,59 @@
+dataset: nasa93
+file: data/raw/nasa93.arff
+target: act_effort
+unit: person-months  # confirmed in Zenodo record 268419
+rows_expected: 93
+# Unapproved candidate predictors retained for explicitly exploratory runs only.
+primary_features:
+  - cat2
+  - forg
+  - center
+  - mode
+  - rely
+  - data
+  - cplx
+  - time
+  - stor
+  - virt
+  - turn
+  - acap
+  - aexp
+  - pcap
+  - vexp
+  - lexp
+  - modp
+  - tool
+  - sced
+primary_features_approved: false
+# Strict primary predictor set is currently empty pending field-level timing evidence.
+feature_timing_status: recorded COCOMO ratings and project descriptors need evidence that these values were assigned at estimate time; realized size is sensitivity only
+feature_set_status: unapproved_candidate_set
+provenance_register: EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv
+categorical_features:
+  - cat2
+  - forg
+  - center
+  - mode
+  - rely
+  - data
+  - cplx
+  - time
+  - stor
+  - virt
+  - turn
+  - acap
+  - aexp
+  - pcap
+  - vexp
+  - lexp
+  - modp
+  - tool
+  - sced
+excluded:
+  recordnumber: identifier
+  projectname: project label / memorization risk
+  year: historical completion/development year; sensitivity only
+  equivphyskloc: realized project size may be unavailable at estimate time; sensitivity only
+sensitivity_feature_sets:
+  realized_size: [equivphyskloc]
+status: draft

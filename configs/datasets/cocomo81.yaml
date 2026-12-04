@@ -1,0 +1,53 @@
+dataset: cocomo81
+file: data/raw/cocomo81.csv
+target: actual
+unit: person-months  # reported in benchmark sources; verify selected CSV documentation
+rows_expected: 63
+# Unapproved candidate predictors retained for explicitly exploratory runs only.
+primary_features:
+  - dev_mode
+  - rely
+  - data
+  - cplx
+  - time
+  - stor
+  - virt
+  - turn
+  - acap
+  - aexp
+  - pcap
+  - vexp
+  - lexp
+  - modp
+  - tool
+  - sced
+primary_features_approved: false
+# Strict primary predictor set is currently empty pending field-level timing evidence.
+feature_timing_status: COCOMO driver ratings need evidence that recorded values were estimate-time inputs; recorded LOC is sensitivity only
+feature_set_status: unapproved_candidate_set
+provenance_register: EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv
+categorical_features: [dev_mode]
+numeric_multiplier_features:
+  - rely
+  - data
+  - cplx
+  - time
+  - stor
+  - virt
+  - turn
+  - acap
+  - aexp
+  - pcap
+  - vexp
+  - lexp
+  - modp
+  - tool
+  - sced
+excluded:
+  num: project identifier
+  loc: recorded size may be realized rather than an estimate; sensitivity only
+  # PROMISE project-32 correction is documented, but corrected row values not independently verified.
+sensitivity_encoding: one-hot observed multiplier levels vs numeric multiplier values
+sensitivity_feature_sets:
+  recorded_size: [loc]
+status: draft

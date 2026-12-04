@@ -1,0 +1,60 @@
+experiment: dataset_specific_robustness
+status: draft
+common:
+  target_transformations: [raw, log1p]
+  score_on_original_effort_scale: true
+  outlier_policy: inspect_and_report; never_auto_delete
+  duplicate_policy: report_rows_and_decide; never_auto_delete
+datasets:
+  china:
+    compare:
+      - name: component_size
+        features: [Input, Output, Enquiry, File, Interface]
+      - name: aggregate_size
+        features: [AFP]
+      - name: project_change_counts
+        features: [Added, Changed, Deleted]
+        label: sensitivity_only_pending_feature_timing_evidence
+    exclude_always: [ID, PDR_AFP, PDR_UFP, NPDR_AFP, NPDU_UFP, Resource, Dev.Type, Duration, N_effort]
+    gate: verify all selected predictors are available at the ex-ante prediction moment
+  nasa93:
+    compare:
+      - name: primary_without_year
+        features: [cat2, forg, center, mode, rely, data, cplx, time, stor, virt, turn, acap, aexp, pcap, vexp, lexp, modp, tool, sced]
+        exclude: [recordnumber, projectname, year]
+      - name: sensitivity_with_year
+        features: [cat2, forg, center, year, mode, rely, data, cplx, time, stor, virt, turn, acap, aexp, pcap, vexp, lexp, modp, tool, sced]
+        exclude: [recordnumber, projectname]
+      - name: sensitivity_with_recorded_size
+        features: [cat2, forg, center, mode, rely, data, cplx, time, stor, virt, turn, acap, aexp, pcap, vexp, lexp, modp, tool, sced, equivphyskloc]
+        label: sensitivity_only_pending_feature_timing_evidence
+    categorical: [cat2, forg, center, mode, rely, data, cplx, time, stor, virt, turn, acap, aexp, pcap, vexp, lexp, modp, tool, sced]
+    gate: justify ex-ante timing of equivphyskloc and project descriptors
+  cocomo81:
+    compare:
+      - name: numeric_effort_multipliers
+        driver_encoding: numeric_multiplier
+      - name: one_hot_multiplier_levels
+        driver_encoding: one_hot
+    categorical: [dev_mode]
+    exclude: [num]
+    sensitivity_features: [loc]
+    gate: verify selected file version and project-32 correction provenance
+  desharnais:
+    compare:
+      - name: component_features
+        features: [Transactions, Entities, Adjustment, Language]
+      - name: adjusted_aggregate
+        features: [PointsAjust, Language]
+      - name: complete_cases
+        missing_strategy: drop_missing_rows_for_sensitivity_only
+      - name: training_fold_imputation
+        missing_strategy: fit_imputer_inside_training_fold
+      - name: post_planning_length_sensitivity
+        include: [Length]
+        label: post_planning_only_not_ex_ante
+    missing_sentinels:
+      TeamExp: -1
+      ManagerExp: -1
+    exclude: [id, Project, YearEnd]
+    gate: justify timing for function point and categorical fields; keep Length sensitivity separate

@@ -1,0 +1,28 @@
+dataset: kitchenham
+file: data/raw/kitchenham.arff
+target: Actual.effort
+unit: person-hours
+rows_expected: 145
+# Unapproved candidate predictors retained for explicitly exploratory runs only.
+primary_features:
+  - Client.code
+  - Project.type
+primary_features_approved: false
+# Strict primary predictor set is currently empty pending field-level timing evidence.
+feature_timing_status: Client.code and Project.type lack field-level timing evidence; First.estimate is a direct benchmark, not an independent model input
+feature_set_status: unapproved_candidate_set
+provenance_register: EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register.csv
+categorical_features: [Client.code, Project.type]
+excluded:
+  Project: project identifier
+  Actual.start.date: historical start date for chronology only; not a predictor
+  Actual.duration: actual duration; post-outcome predictor leakage
+  Actual.effort: target
+  Adjusted.function.points: final function-point count added at project end
+  Estimated.completion.date: estimated date, not observed actual completion; timing unclear
+  First.estimate: direct historical estimate comparator; do not use to predict the same effort outcome
+  First.estimate.method: estimate-method metadata; scenario-specific only
+sensitivity_feature_sets:
+  project_descriptors: [Client.code, Project.type]
+  final_size_retrospective: [Adjusted.function.points]
+status: draft

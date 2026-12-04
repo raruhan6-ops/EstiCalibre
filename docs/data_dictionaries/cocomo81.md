@@ -1,0 +1,13 @@
+# COCOMO81 Data Dictionary (Draft)
+
+Source file: `data/raw/cocomo81.csv`; 63 rows, 19 columns; target `actual`, 0 missing targets. Expected unit: person-months (verify source). No exact duplicate rows.
+
+| Field(s) | Draft role | Decision / issue |
+|---|---|---|
+| num | Identifier; exclude | Unique project number. |
+| dev_mode | Categorical predictor | Three observed development modes. |
+| rely, data, cplx, time, stor, virt, turn, acap, aexp, pcap, vexp, lexp, modp, tool, sced | Cost-driver predictors | Stored as numeric multipliers, not ordinal labels. Verify mapping; compare multiplier regression with one-hot multiplier-level categories. |
+| loc | Sensitivity-only; exclude primary | Confirm scale (likely thousands of source lines); recorded size may be realized rather than a planning estimate. |
+| actual | Target | Expected person-months; verify source units. |
+
+The selected CSV has no missing values or exact duplicate rows. Project 32 is present with `data=1.08`, `cplx=0.85`; these values match Kelly's 1993 NPS thesis transcription of Boehm (1981, p. 496), Appendix A. This is an independent published cross-check, not direct inspection of Boehm's page or an authenticated corrected PROMISE file. Keep the dataset version provisional, exclude it from confirmatory analysis, and retain the separate exact-file reuse-rights gate. See [`cocomo81_project32_evidence.md`](cocomo81_project32_evidence.md).

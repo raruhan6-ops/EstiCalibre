@@ -1,0 +1,30 @@
+dataset_file,column,role,reason
+china.arff,ID,exclude_identifier,Identifier or project label
+china.arff,PDR_AFP,exclude_leakage_risk,Effort-derived or alternative effort measure
+china.arff,PDR_UFP,exclude_leakage_risk,Effort-derived or alternative effort measure
+china.arff,NPDR_AFP,exclude_leakage_risk,Effort-derived or alternative effort measure
+china.arff,NPDU_UFP,exclude_leakage_risk,Effort-derived or alternative effort measure
+china.arff,Duration,exclude_ex_ante,Post-planning/completion field; verify timing
+china.arff,N_effort,exclude_leakage_risk,Effort-derived or alternative effort measure
+china.arff,Effort,target,
+nasa93.arff,recordnumber,exclude_identifier,Identifier or project label
+nasa93.arff,projectname,exclude_identifier,Identifier or project label
+nasa93.arff,year,sensitivity_only,Historical time field
+nasa93.arff,act_effort,target,
+cocomo81.csv,num,exclude_identifier,Identifier or project label
+cocomo81.csv,actual,target,
+desharnais.csv,id,exclude_identifier,Identifier or project label
+desharnais.csv,Project,exclude_identifier,Identifier or project label
+desharnais.csv,TeamExp,review,Convert documented -1 missing sentinel before modeling
+desharnais.csv,ManagerExp,review,Convert documented -1 missing sentinel before modeling
+desharnais.csv,YearEnd,exclude_ex_ante,Post-planning/completion field; verify timing
+desharnais.csv,Length,exclude_ex_ante,Post-planning/completion field; verify timing
+desharnais.csv,Effort,target,
+kitchenham.arff,Project,exclude_identifier,Identifier or project label
+kitchenham.arff,Actual.start.date,sensitivity_only,Date/estimate metadata; not a predictor for independent ex-ante effort estimation
+kitchenham.arff,Actual.duration,exclude_ex_ante,Actual duration is post-outcome; not an effort predictor
+kitchenham.arff,Actual.effort,target,
+kitchenham.arff,Adjusted.function.points,exclude_ex_ante,Final Function Point count is added at project end
+kitchenham.arff,Estimated.completion.date,sensitivity_only,Date/estimate metadata; not a predictor for independent ex-ante effort estimation
+kitchenham.arff,First.estimate,sensitivity_only,Direct historical human-estimate comparator; do not use to predict the same effort outcome
+kitchenham.arff,First.estimate.method,sensitivity_only,Historical estimate-method metadata; timing and scenario require review

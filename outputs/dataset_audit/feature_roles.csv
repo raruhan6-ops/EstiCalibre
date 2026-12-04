@@ -1,0 +1,86 @@
+dataset,column,role,decision,reason,timing_status,also_in_sensitivity_set,primary_feature_approved
+china,ID,excluded,exclude_from_primary,identifier,not_primary,False,
+china,AFP,sensitivity_only,exclude_from_primary,aggregate representation; use in separate aggregate feature set,not_primary,True,
+china,Input,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+china,Output,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+china,Enquiry,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+china,File,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+china,Interface,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+china,Added,sensitivity_only,exclude_from_primary,realized project additions; keep outside primary set pending timing evidence,not_primary,True,
+china,Changed,sensitivity_only,exclude_from_primary,realized project changes; keep outside primary set pending timing evidence,not_primary,True,
+china,Deleted,sensitivity_only,exclude_from_primary,realized project deletions; keep outside primary set pending timing evidence,not_primary,True,
+china,PDR_AFP,excluded,exclude_from_primary,suspected target-derived productivity ratio; verify formula,not_primary,False,
+china,PDR_UFP,excluded,exclude_from_primary,suspected target-derived productivity ratio; verify formula,not_primary,False,
+china,NPDR_AFP,excluded,exclude_from_primary,suspected target-derived normalized ratio; verify formula,not_primary,False,
+china,NPDU_UFP,excluded,exclude_from_primary,suspected target-derived normalized ratio; verify formula,not_primary,False,
+china,Resource,excluded,exclude_from_primary,mapping and prediction-time availability unresolved,not_primary,False,
+china,Dev.Type,excluded,exclude_from_primary,constant in selected file,not_primary,False,
+china,Duration,excluded,exclude_from_primary,post-start/completion field,not_primary,False,
+china,N_effort,excluded,exclude_from_primary,alternate/normalized effort target,not_primary,False,
+china,Effort,target,include_as_outcome,Configured target field,target,False,
+cocomo81,num,excluded,exclude_from_primary,project identifier,not_primary,False,
+cocomo81,dev_mode,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,rely,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,data,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,cplx,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,time,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,stor,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,virt,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,turn,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,acap,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,aexp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,pcap,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,vexp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,lexp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,modp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,tool,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,sced,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+cocomo81,loc,sensitivity_only,exclude_from_primary,recorded size may be realized rather than an estimate; sensitivity only,not_primary,True,
+cocomo81,actual,target,include_as_outcome,Configured target field,target,False,
+desharnais,id,excluded,exclude_from_primary,identifier,not_primary,False,
+desharnais,Project,excluded,exclude_from_primary,project identifier/label,not_primary,False,
+desharnais,TeamExp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+desharnais,ManagerExp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+desharnais,YearEnd,excluded,exclude_from_primary,completion-year field,not_primary,False,
+desharnais,Length,sensitivity_only,exclude_from_primary,actual duration; post-planning sensitivity only,not_primary,False,
+desharnais,Effort,target,include_as_outcome,Configured target field,target,False,
+desharnais,Transactions,sensitivity_only,exclude_from_primary,"recorded project size counts; timing needs verification, sensitivity only",not_primary,True,
+desharnais,Entities,sensitivity_only,exclude_from_primary,"recorded project size counts; timing needs verification, sensitivity only",not_primary,True,
+desharnais,PointsNonAdjust,excluded,exclude_from_primary,aggregate overlapping Transactions + Entities,not_primary,False,
+desharnais,Adjustment,sensitivity_only,exclude_from_primary,"recorded function point adjustment; timing needs verification, sensitivity only",not_primary,True,
+desharnais,PointsAjust,sensitivity_only,exclude_from_primary,alternate adjusted aggregate feature representation; sensitivity only,not_primary,True,
+desharnais,Language,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+kitchenham,Project,excluded,exclude_from_primary,project identifier,not_primary,False,
+kitchenham,Client.code,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+kitchenham,Project.type,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,True,False
+kitchenham,Actual.start.date,excluded,exclude_from_primary,historical start date for chronology only; not a predictor,not_primary,False,
+kitchenham,Actual.duration,excluded,exclude_from_primary,actual duration; post-outcome predictor leakage,not_primary,False,
+kitchenham,Actual.effort,target,include_as_outcome,Configured target field,target,False,
+kitchenham,Adjusted.function.points,sensitivity_only,exclude_from_primary,final function-point count added at project end,not_primary,True,
+kitchenham,Estimated.completion.date,excluded,exclude_from_primary,"estimated date, not observed actual completion; timing unclear",not_primary,False,
+kitchenham,First.estimate,excluded,exclude_from_primary,direct historical estimate comparator; do not use to predict the same effort outcome,not_primary,False,
+kitchenham,First.estimate.method,excluded,exclude_from_primary,estimate-method metadata; scenario-specific only,not_primary,False,
+nasa93,recordnumber,excluded,exclude_from_primary,identifier,not_primary,False,
+nasa93,projectname,excluded,exclude_from_primary,project label / memorization risk,not_primary,False,
+nasa93,cat2,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,forg,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,center,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,year,sensitivity_only,exclude_from_primary,historical completion/development year; sensitivity only,not_primary,False,
+nasa93,mode,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,rely,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,data,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,cplx,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,time,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,stor,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,virt,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,turn,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,acap,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,aexp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,pcap,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,vexp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,lexp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,modp,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,tool,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,sced,candidate_predictor,include_only_after_approval,Listed as a candidate primary predictor; timing is not established by this config,unresolved,False,False
+nasa93,equivphyskloc,sensitivity_only,exclude_from_primary,realized project size may be unavailable at estimate time; sensitivity only,not_primary,True,
+nasa93,act_effort,target,include_as_outcome,Configured target field,target,False,

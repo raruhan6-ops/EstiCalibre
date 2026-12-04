@@ -1,0 +1,36 @@
+dataset,column_or_group,recommended_treatment,reason
+China,ID,Exclude,Identifier only
+China,N_effort,Exclude from Effort-target model,Alternative/normalized effort measure rather than a project input
+China,PDR_AFP and PDR_UFP,Exclude,Values are consistent with productivity ratios derived using Effort and function-point counts
+China,NPDR_AFP and NPDU_UFP,Exclude,Values are consistent with normalized productivity ratios derived using N_effort and function-point counts
+China,Duration,Exclude from primary ex-ante model,Total elapsed project duration is known after or during execution
+China,Dev.Type,Audit for constantness,Recent data description reports it as constant in one version
+China,Resource,Exclude from primary; sensitivity only if documented,Four numeric codes have no verified mapping or timing
+China,AFP,Aggregate-size sensitivity,Timing as planned estimate versus completed-project measure is undocumented
+China,Input/Output/Enquiry/File/Interface,Candidate primary representation,Function-point components may be available from requirements but source does not establish recorded timing
+China,Added/Changed/Deleted,Exclude from primary; labeled sensitivity only,May reflect realized project changes rather than planned scope
+NASA93,recordnumber,Exclude,Identifier
+NASA93,projectname,Exclude from primary model,Project label can act as a project-specific memorization feature
+NASA93,year,Sensitivity analysis only,Historical completion/development year may not represent a deployable predictor
+NASA93,equivphyskloc,Exclude from primary; sensitivity only,Recorded physical size may be realized rather than estimated before execution
+COCOMO81,num or project_id,Exclude,Identifier
+COCOMO81,dev_mode,Include as categorical if present,Development mode is a categorical project characteristic
+COCOMO81,15 effort multipliers,Encode according to documented level/multiplier semantics,Ordinal categories are not automatically equally spaced numeric quantities
+COCOMO81,loc,Exclude from primary; sensitivity only,Recorded size may be realized rather than a planning estimate
+Desharnais,id or Project,Exclude,Identifier or exported index
+Desharnais,Length,Exclude from primary ex-ante model,Actual project duration is unavailable at project start
+Desharnais,YearEnd,Exclude from primary ex-ante model,Project completion year
+Desharnais,PointsNonAdjust,Do not include alongside Transactions and Entities without justification,Documented as Transactions plus Entities
+Desharnais,PointsAjust,Exclude from primary; aggregate sensitivity,Adjusted function-point aggregate overlaps with underlying FP fields and adjustment factor; timing is undocumented
+Desharnais,Transactions/Entities/Adjustment,Exclude from primary; sensitivity only,Timing of recorded function-point measures is undocumented
+Desharnais,TeamExp and ManagerExp,Convert documented -1 missing codes to NA,Dataset ARFF notes -1 denotes missing data
+Desharnais,Language,Candidate predictor subject to timing review,Programming language choice may be known during planning but source timing should be recorded
+Kitchenham,Project,Exclude,Unique project identifier
+Kitchenham,Client.code / Project.type,Unapproved exploratory candidates only,Field-level availability at prediction cutoff is undocumented; Project.type has 10 missing values
+Kitchenham,Actual.start.date,Chronology metadata only,Not a predictor; use as chronological cutoff only after the end-date rule is verified
+Kitchenham,Actual.duration,Exclude from effort predictors,Post-outcome duration; day-count convention must be verified before deriving actual end date
+Kitchenham,Actual.effort,Target only,Actual effort in hours
+Kitchenham,Adjusted.function.points,Retrospective sensitivity only,Original paper says final function-point count is added at project end
+Kitchenham,Estimated.completion.date,Exclude from chronology until verified,Estimated date is not observed actual completion; missing for 3 rows
+Kitchenham,First.estimate,Direct human-estimate comparator only,Compare to actual effort; do not use as a feature to predict the same target
+Kitchenham,First.estimate.method,Benchmark metadata only,Method category for historical estimate; not an independent project predictor

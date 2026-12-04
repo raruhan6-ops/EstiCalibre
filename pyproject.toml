@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esticalibre"
+version = "0.1.0"
+description = "Reproducible research tools for uncertainty-aware software effort estimation"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2,<4",
+  "numpy>=2.0,<3",
+  "scipy>=1.13,<2",
+  "scikit-learn>=1.5,<2",
+  "PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+esticalibre-run = "effort_estimation.cli:main"
+esticalibre-readiness = "effort_estimation.readiness:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
