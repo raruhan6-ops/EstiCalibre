@@ -62,7 +62,7 @@ Keep reusable logic in importable modules and expose batch commands through a CL
 - **China:** target `Effort`; exclude ID, `N_effort`, productivity ratios (`PDR_AFP`, `PDR_UFP`, `NPDR_AFP`, `NPDU_UFP`), and `Duration` from primary ex-ante features. Check `Resource` timing and `Dev.Type` constantness. Compare component and aggregate size representations to avoid redundant AFP/UFP inputs.
 - **NASA93:** target `act_effort`; exclude `recordnumber` and `projectname`; reserve `year` for sensitivity analysis; treat categorical characteristics as categorical.
 - **COCOMO81:** target `actual`; record project 32 DATA/CPLX as independently cross-checked against Kelly (1993), while retaining provisional full-file provenance and rights status. Exclude identifiers. Compare one-hot driver encoding against documented effort-multiplier mappings; include `dev_mode` categorically when present.
-- **Desharnais:** target `Effort`; translate documented `-1` experience sentinels to missing. Exclude identifiers, `Length`, and `YearEnd` in primary ex-ante analysis. Avoid simultaneous redundant representations such as `PointsNonAdjust` with its component fields; define aggregate and component feature sets.
+- **Desharnais:** target `Effort`; preserve raw n=81, recode the five documented `-1` experience sentinels in derived data, and define the 77-row complete-case comparison plus all-row fold-imputation sensitivity. Keep the Project 66 `PointsAjust` anomaly flagged without recalculation. Exclude identifiers, `Length`, and `YearEnd` in primary ex-ante analysis. Avoid simultaneous redundant representations such as `PointsNonAdjust` with its component fields; define aggregate and component feature sets.
 
 **Deliverables:** `configs/datasets/*.yaml` (or equivalent), `docs/data_dictionaries/*.md`, and signed-off feature-role exports in audit outputs.
 
@@ -196,9 +196,9 @@ Do not advance a dataset past its gate by silently assuming a source version, un
 
 **On hold per user direction:** All Kitchenham-specific licensing follow-up, chronological design/implementation, and estimate-versus-actual calculations. The existing audit and protocol notes remain recorded; do not resume this branch unless the user directs it.
 
-1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated until an authoritative basis is established. The DASE file and local CSV are content-identical after the documented field mapping, but content identity does not resolve upstream rights.
+1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated. The Zenodo 268424 CC BY 4.0 deposit `coc81-dem.arff` is a separate schema and requires a full exact-file comparison and rights-scope review; it does not automatically cover the local COCOMO-I CSV.
 2. Project 32 DATA/CPLX (`1.08`/`0.85`) have been independently cross-checked against Kelly (1993), Appendix A, transcribed from Boehm (1981, p. 496). Keep the version provisional; direct primary-source inspection remains optional evidence strengthening. Prioritize exact-file reuse rights, provenance, and feature-timing gates before any confirmatory COCOMO81 use.
-3. Continue field-level timing review for the four core datasets; keep strict ex-ante feature sets empty until evidence supports approval.
+3. Carry forward the completed v1.2 documentary field-timing signoff (75 fields, zero strict ex-ante approvals); only new field-specific evidence can change a decision.
 4. Review and freeze protocol v0.5 only after applicable rights, raw-source, and feature-role decisions are resolved. Do not inspect confirmatory test results before that freeze.
 5. Defer ISBSG pending institutional support, acceptable access terms/budget, and sample-dictionary review.
 6. Keep bootstrap predictive intervals optional until their algorithm and target coverage claim are specified; the current bootstrap is for paired metric uncertainty only.

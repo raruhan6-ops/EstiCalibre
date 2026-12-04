@@ -4,7 +4,7 @@ Updated: 2026-12-04
 
 ## Current position
 
-The project has a gated modeling pipeline and is in data-source verification and feature-role review. Five raw candidate datasets have been downloaded and schema-audited. No model has been fit. Desharnais data reuse is cleared on the DASE source-record basis with an upstream-rights caveat; COCOMO81 remains rights-gated. The current consolidated 85-record temporal provenance ledger contains no approved strict ex-ante predictors.
+The project has a gated modeling pipeline and is in data-source verification and feature-role review. Five raw candidate datasets have been downloaded and schema-audited. No model has been fit. China and NASA93 selected-file identity checks and Desharnais source/data reconciliation are complete. Desharnais data reuse is cleared on the DASE source-record basis with an upstream-rights caveat; COCOMO81 remains rights-gated. The 75-field documentary timing review is signed off, with zero strict ex-ante predictor approvals.
 
 **User direction:** Kitchenham-specific licensing follow-up, chronological design/implementation, and empirical analysis are on hold. Continue independent work on the four core datasets.
 
@@ -27,14 +27,15 @@ The project has a gated modeling pipeline and is in data-source verification and
 | 2026-12-04 | COCOMO81 project 32 evidence | Independent published cross-check recorded; direct primary-source verification and exact-file reuse rights remain open | Kelly (1993) NPS thesis Appendix A transcribes Boehm (1981, p. 496) project 32 as DATA=1.08 and CPLX=0.85, matching the pinned CSV. Updated the dictionary, source review, active v0.5 protocol, plan, and evidence note. No modeling or tests run. |
 | 2026-12-04 | DASE rights follow-up | Preliminary lead narrowed; superseded by snapshot inspection below | The supplied preliminary audit correctly distinguished Desharnais from COCOMO81. At that point the pinned tree was not inspected. |
 | 2026-12-04 | DASE snapshot verification | Desharnais analysis/derived-results rights basis recorded; COCOMO81 remains on rights hold | Independently checked supplied archive SHA-256 and CC0 license hash, parsed both DASE ARFFs, and compared normalized rows against local CSVs: Desharnais 972/972 cells match after dropping redundant `id`; COCOMO81 1,197/1,197 cells match the first numeric block. Updated licensing review, protocol, dictionaries, source register, and plan. No raw files changed; no model or test run. |
+| 2026-12-04 | v0.4.3 evidence reconciliation | China/NASA93 exact variant identity and Desharnais data-quality reconciliation recorded; no freeze | Verified China and NASA93 byte-for-byte against pinned DASE variants; NASA MD5 also matches Zenodo's exact `nasa93.arff`. Recorded Desharnais 5 sentinels/4 incomplete projects/77 complete cases and Project 66 `PointsAjust` anomaly; raw values remain unchanged. Feature-timing v1.2 documentary signoff confirms zero strict ex-ante approvals. Zenodo COCOMO `coc81-dem.arff` is a rights lead only; full comparison and authority unresolved. Updated active v0.5 records. No model or tests run. |
 
 ## Active next actions
 
-1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated until an authoritative basis is established.
-2. Continue field-level availability review; the strict-primary feature set remains empty for all four core datasets. Desharnais data rights are cleared on the DASE source-record basis, with upstream caveat.
-3. Keep the existing Desharnais `-1` sentinel normalization and 81-row/full versus 77-complete variant explicit in processing configuration and reports; validate the audit outputs against the DASE source metadata before use.
-4. Review and freeze protocol v0.5 only after remaining rights, provenance, and feature-role gates are settled.
-5. Keep Kitchenham-specific follow-up and empirical/chronological work on hold per user direction.
+1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated. The Zenodo 268424 CC BY 4.0 deposit is a separate, schema-different file and needs exact-file comparison and rights-scope review.
+2. Prepare the COCOMO rights clarification for authorized delivery only; the supplied request remains an unsent draft. Do not treat it as authority to contact maintainers.
+3. Preserve the completed documentary timing signoff (75 fields, zero strict ex-ante approvals); any change requires new field-specific evidence and a versioned review.
+4. Keep Desharnais raw n=81, complete-case n=77, fold-contained all-row imputation sensitivity, and the Project 66 adjustment anomaly explicit in configs and reports. The 80-row collection README and 1988/1989 thesis-year discrepancies remain documented.
+5. Freeze protocol v0.5 only after COCOMO rights/provenance and the applicable feature-inclusion plan are resolved. Kitchenham-specific follow-up and empirical/chronological work remain on hold per user direction.
 
 ## Decisions and findings
 

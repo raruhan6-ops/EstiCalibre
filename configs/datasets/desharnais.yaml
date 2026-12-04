@@ -17,6 +17,13 @@ categorical_features: [TeamExp, ManagerExp, Language]
 missing_value_rules:
   TeamExp: {sentinel: -1, replace_with: null}
   ManagerExp: {sentinel: -1, replace_with: null}
+# Keep the raw 81-row table immutable. Complete-case analysis uses 77 rows;
+# all-81-row sensitivity imputes only within each training fold.
+analysis_population_policy:
+  raw_rows: 81
+  complete_case_rows: 77
+  complete_case_comparison: primary_data_quality_comparison
+  all_rows_sensitivity: training_fold_only_imputation
 excluded:
   id: identifier
   Project: project identifier/label
