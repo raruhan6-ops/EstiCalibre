@@ -18,12 +18,12 @@ Target `actual`; person-months is supported by benchmark sources. Exclude `num` 
 
 ## Desharnais (`desharnais.csv`)
 
-Target `Effort`; person-hours is supported by dataset documentation and literature. Exclude `id`, `Project`, `YearEnd`, `Length`, and `PointsNonAdjust` from the primary set. Candidate primary fields are `TeamExp`, `ManagerExp`, and categorical `Language`, subject to confirming prediction-time availability. Convert documented `-1` codes in the experience fields to missing. Treat `Transactions`, `Entities`, `Adjustment`, and `PointsAjust` as function-point sensitivities until their timing is established. `PointsNonAdjust` equals `Transactions + Entities` in all 81 rows; avoid redundant simultaneous representations.
+Target `Effort`; person-hours is supported by dataset documentation and literature. Canonical source record is DASE commit `37945fbc20797ce85327dec10591051d7c0a1f6f`, file `datasets/effortEstimation/desharnais_1_1.arff`. It matches the local CSV's 81x12 table after dropping `id`, which duplicates `Project` on all rows. The DASE root CC0 1.0 declaration plus the cited study's explicit inclusion of Desharnais establishes the project-level basis for analysis and derived-result publication; retain the upstream-rights caveat. Exclude `id`, `Project`, `YearEnd`, `Length`, and `PointsNonAdjust` from the primary set. Candidate fields remain unapproved pending prediction-time evidence. Convert documented `-1` codes in the experience fields to missing. Treat `Transactions`, `Entities`, `Adjustment`, and `PointsAjust` as sensitivities until timing is established. `PointsNonAdjust` equals `Transactions + Entities` in all 81 rows; avoid redundant simultaneous representations.
 
 ## Cross-cutting open decisions
 
 - No source currently proves that all candidate predictor values were available at the original estimate date. Keep every `primary_features_approved` flag false until field timing is justified.
 - Preserve categorical variables as categorical unless an authoritative mapping supports another encoding.
 - Do not remove duplicates or outliers automatically.
-- COCOMO81 and Desharnais GitHub CSV licenses remain unverified; do not redistribute those copies until terms are established.
+- Desharnais content has a documented DASE CC0 1.0 source basis: pinned `desharnais_1_1.arff` matches all 81x12 data cells of the local CSV after dropping redundant `id` (= `Project`); the cited 2026 study also explicitly includes Desharnais in its DASE CC0 statement. Analysis and derived-result publication are cleared on this source-record basis, retaining the upstream-rights caveat. COCOMO81's DASE root CC0 declaration is recorded, but the cited study does not include it and upstream rights authority remains unverified; keep COCOMO81 gated.
 - Freeze source versions, units, field timing, feature roles, and protocol date before confirmatory evaluation.

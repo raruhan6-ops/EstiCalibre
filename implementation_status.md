@@ -4,7 +4,7 @@ Updated: 2026-12-04
 
 ## Current position
 
-The project has a gated modeling pipeline and is in data-source verification and feature-role review. Five raw candidate datasets have been downloaded and schema-audited. No model has been fit. The current consolidated 85-record temporal provenance ledger contains no approved strict ex-ante predictors.
+The project has a gated modeling pipeline and is in data-source verification and feature-role review. Five raw candidate datasets have been downloaded and schema-audited. No model has been fit. Desharnais data reuse is cleared on the DASE source-record basis with an upstream-rights caveat; COCOMO81 remains rights-gated. The current consolidated 85-record temporal provenance ledger contains no approved strict ex-ante predictors.
 
 **User direction:** Kitchenham-specific licensing follow-up, chronological design/implementation, and empirical analysis are on hold. Continue independent work on the four core datasets.
 
@@ -25,13 +25,15 @@ The project has a gated modeling pipeline and is in data-source verification and
 | 2026-12-02 | 9 - Reproducibility and reporting | Gated runner, readiness report, artifact writers, and figure builders implemented | Runner checks data/protocol readiness before confirmatory runs, including configured China fit fractions, and saves provenance, split indices, predictions, metrics, and diagnostics. Coverage-width, training-fraction, and interval-example plotters added. No model run launched. |
 | 2026-12-02 | 10 - Demonstration app | Deferred | Optional, after stable research pipeline. |
 | 2026-12-04 | COCOMO81 project 32 evidence | Independent published cross-check recorded; direct primary-source verification and exact-file reuse rights remain open | Kelly (1993) NPS thesis Appendix A transcribes Boehm (1981, p. 496) project 32 as DATA=1.08 and CPLX=0.85, matching the pinned CSV. Updated the dictionary, source review, active v0.5 protocol, plan, and evidence note. No modeling or tests run. |
+| 2026-12-04 | DASE rights follow-up | Preliminary lead narrowed; superseded by snapshot inspection below | The supplied preliminary audit correctly distinguished Desharnais from COCOMO81. At that point the pinned tree was not inspected. |
+| 2026-12-04 | DASE snapshot verification | Desharnais analysis/derived-results rights basis recorded; COCOMO81 remains on rights hold | Independently checked supplied archive SHA-256 and CC0 license hash, parsed both DASE ARFFs, and compared normalized rows against local CSVs: Desharnais 972/972 cells match after dropping redundant `id`; COCOMO81 1,197/1,197 cells match the first numeric block. Updated licensing review, protocol, dictionaries, source register, and plan. No raw files changed; no model or test run. |
 
 ## Active next actions
 
-1. Verify the DASE commit `37945fb` as a potential CC0 source for COCOMO81/Desharnais: inspect exact files and license scope, compare with local snapshots, and retain the current gate unless the evidence is sufficient.
-2. Establish exact-file reuse rights and provenance for COCOMO81 and Desharnais; both remain gated.
-3. Continue field-level availability review; the strict-primary feature set remains empty for all four core datasets.
-4. Review and freeze protocol v0.5 only after the remaining rights, provenance, and feature-role gates are settled.
+1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated until an authoritative basis is established.
+2. Continue field-level availability review; the strict-primary feature set remains empty for all four core datasets. Desharnais data rights are cleared on the DASE source-record basis, with upstream caveat.
+3. Keep the existing Desharnais `-1` sentinel normalization and 81-row/full versus 77-complete variant explicit in processing configuration and reports; validate the audit outputs against the DASE source metadata before use.
+4. Review and freeze protocol v0.5 only after remaining rights, provenance, and feature-role gates are settled.
 5. Keep Kitchenham-specific follow-up and empirical/chronological work on hold per user direction.
 
 ## Decisions and findings
@@ -94,7 +96,7 @@ The project has a gated modeling pipeline and is in data-source verification and
 ### Core dataset rights review — 2026-12-04
 
 - Checked the Rights sections of Zenodo records 268446 (China) and 268419 (NASA93); both list CC BY 4.0. Recorded the evidence, attribution requirements, and limits of that finding in `docs/data_dictionaries/licensing_review.md`.
-- Reviewed Zenodo record 268424 and the pinned Derek Jones mirror for COCOMO81, plus the pinned mirror/README for Desharnais. No dataset license was identified for either selected mirror copy; their use remains gated. This review does not authorize external contact or resolve underlying ownership.
+- Historical note from the initial rights review: no dataset license was identified for either selected Derek Jones mirror copy, so both were gated at that time. The later DASE snapshot review establishes a source-record basis for Desharnais analysis/derived results with caveat; COCOMO81 remains gated. This review does not authorize external contact or resolve underlying ownership.
 - Reconciled the Desharnais row-count evidence as a documented discrepancy: the local source snapshot has 81 rows and independent descriptions report 81 projects, while the collection README says 80. Keep all 81 rows and verify against an authoritative source file before confirmatory freeze.
 - Updated the v0.4 rights register to distinguish licenses identified for China/NASA93 from unresolved COCOMO81/Desharnais and Kitchenham terms. Feature timing remains unresolved for all four core datasets. No model or test was run.
 - Refreshed `outputs/dataset_audit/readiness_report.json` and `outputs/dataset_audit/feature_roles.csv`. Confirmatory readiness remains false: the protocol freeze checklist and dataset feature approvals are still incomplete. The refreshed report records five datasets and their current blockers.

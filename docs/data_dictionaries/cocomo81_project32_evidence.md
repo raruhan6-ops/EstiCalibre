@@ -8,6 +8,8 @@ The pinned local `data/raw/cocomo81.csv` snapshot records project 32 as `data=1.
 
 The PROMISE COCOMO81 page reports a December 2009 correction to project 32's DATA and CPLX values, but does not provide the replacement values. The matching Kelly transcription is useful independent corroboration, while the original Boehm page and an authenticated corrected PROMISE file remain uninspected.
 
+The pinned DASE file `datasets/effortEstimation/coc81_1_1.arff` was also parsed from the supplied DASE archive. Its first numeric data block matches all 63x19 cells in the local CSV after mapping `project_id` to `num`; project 32 has the same values. This corroborates file identity but is not another inspection of the original Boehm page. The DASE root declares CC0 1.0, but COCOMO81 is not included in the cited study's four-dataset CC0 statement and upstream rights authority remains unresolved.
+
 ## Decision
 
 - Record project 32 as **independently cross-checked** against a published transcription of Boehm (1981, p. 496).

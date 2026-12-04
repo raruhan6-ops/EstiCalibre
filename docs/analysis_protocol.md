@@ -116,8 +116,8 @@ Do not redistribute raw, cleaned, or transformed copies unless the applicable te
 |---|---|---|---|
 | China | Zenodo record 268446 Rights section lists CC BY 4.0; reviewed and recorded in `docs/data_dictionaries/licensing_review.md` | `LICENSE IDENTIFIED - ATTRIBUTION REQUIRED` | Preserve a dated metadata snapshot/export; cite the dataset creator and follow CC BY 4.0 |
 | NASA93 | Zenodo record 268419 Rights section lists CC BY 4.0 for the deposit; selected file is `nasa93.arff`; reviewed in `docs/data_dictionaries/licensing_review.md` | `LICENSE IDENTIFIED - ATTRIBUTION REQUIRED` | Preserve a dated metadata snapshot/export; cite the dataset creator and follow CC BY 4.0 |
-| COCOMO81 | The selected GitHub mirror has no root `LICENSE`; Zenodo record 268424's Rights section shows no license for the selected CSV mirror | `HOLD - REUSE TERMS UNVERIFIED` | Identify an authoritative license or permission for the exact COCOMO81 source before empirical use or redistribution |
-| Desharnais | The selected GitHub mirror has no root `LICENSE`; no dataset-specific reuse statement for the CSV or thesis data was found in reviewed records | `HOLD - REUSE TERMS UNVERIFIED` | Identify an authoritative license or permission for the exact Desharnais source before empirical use or redistribution |
+| COCOMO81 | The selected GitHub mirror has no root `LICENSE`; a content-identical first numeric block exists in DASE's pinned `coc81_1_1.arff` under its root CC0 1.0 declaration. The cited study's CC0 statement does not list COCOMO81, and the DASE file records third-party source/transcription/donation/correction history; authority over all upstream/database rights is unverified. | `HOLD - UPSTREAM RIGHTS AUTHORITY UNVERIFIED` | Obtain maintainer confirmation or an authoritative upstream rights basis before empirical use or publication of derived results |
+| Desharnais | The DASE snapshot at commit `37945fbc20797ce85327dec10591051d7c0a1f6f` has a root CC0 1.0 `LICENSE`; the cited 2026 study explicitly names Desharnais among the DASE-retrieved CC0 datasets. Its `desharnais_1_1.arff` (81x12) matches all local CSV data after dropping redundant `id` (= `Project`); archive and file hashes and the normalized comparison are recorded in `docs/data_dictionaries/licensing_review.md`. | `DASE CC0 DECLARED - ANALYSIS AND DERIVED RESULTS CLEARED; UPSTREAM RIGHTS CAVEAT` | Cite the DASE commit and PROMISE provenance. Keep the original mirror/version discrepancy documented; do not overstate independent title-chain verification. |
 | Kitchenham | The 2002 journal article states CC BY-NC-ND for the article. No separate licence for `kitchenham.arff` or the underlying CSC project records has been verified | `HOLD - DATASET REUSE TERMS UNVERIFIED` | Do not calculate new metrics from the mirror until an authoritative dataset licence or written permission is established |
 
 The current GitHub collection README describes a collection of public software-estimation datasets but does not itself provide one blanket licence covering all datasets in the collection. Rights must be checked per dataset and source.
@@ -248,7 +248,7 @@ These are exploratory candidate representations only. None is approved as a stri
 - `YearEnd` is completion-year chronology only. Exclude `Length` from ex-ante analysis because the ARFF defines it as actual schedule; any later-stage use must be separately labelled.
 - Compare component-based function-point fields with aggregate `PointsAjust` representations.
 - Compare training-fold imputation with complete-case analysis. Inspect zero and other coded values; zero parser-recognized nulls does not prove absence of sentinel missing values.
-- Preserve all 81 Desharnais CSV rows, document the collection README's 80-row statement as a source discrepancy, and verify the selected file against an authoritative source before confirmatory freeze.
+- Preserve all 81 Desharnais rows. The selected local CSV matches the full 81x12 DASE/PROMISE ARFF after removing redundant `id`; that ARFF documents four incomplete projects (77 complete cases) and `-1` missing sentinels. The collection README's 80-row statement remains a source discrepancy, but the 81-row content is now cross-verified. Keep sentinel and predictor-timing reviews active.
 
 ## 9. Primary models and outcomes for the four retrospective benchmarks
 
@@ -398,7 +398,7 @@ Do not mistake the uploaded Renzo Pomodoro CSV for the SiP data. They have diffe
 - [x] Record the CC BY 4.0 Rights metadata for the selected China Zenodo record and preserve attribution requirements.
 - [x] Record the CC BY 4.0 Rights metadata for the selected NASA93 Zenodo record and preserve attribution requirements.
 - [ ] Record an authoritative licence or written permission basis for COCOMO81.
-- [ ] Record an authoritative licence or written permission basis for Desharnais.
+- [x] Record the DASE root CC0 1.0 declaration and the study's explicit CC0 statement for Desharnais; document the 81x12 content match to the local CSV and retain the upstream-rights caveat. This is a source-record decision, not independent title-chain verification.
 - [x] Keep Kitchenham excluded from calculations until rights for the separate ARFF/mirror or original dataset are established.
 - [x] Do not redistribute any raw or transformed dataset without permission under the applicable terms.
 
@@ -432,7 +432,7 @@ Do not mistake the uploaded Renzo Pomodoro CSV for the SiP data. They have diffe
 
 - No predictive models have been fitted under this protocol.
 - No confirmatory test metrics have been calculated.
-- Five local candidate raw files (China, NASA93, COCOMO81, Desharnais, and Kitchenham) are present and their hashes match `source_register.csv`; this is not a complete data-quality or rights audit.
+- Five local candidate raw files (China, NASA93, COCOMO81, Desharnais, and Kitchenham) are present and their hashes match `source_register.csv`; this is not a complete data-quality or rights audit. Desharnais content is cross-verified against the pinned DASE 81x12 source after dropping the redundant CSV `id`; its DASE CC0 source-record basis clears analysis and derived-result publication with an upstream-rights caveat. COCOMO81 remains gated pending upstream authority for the DASE CC0 declaration.
 - Kitchenham's original 2002 paper has been reviewed, but the separate mirror/dataset reuse terms remain unverified; Kitchenham empirical calculations remain blocked.
 - Strict ex-ante primary feature sets remain unapproved for all four core datasets.
 - The v1.1 timing review covers 75 fields across the four core datasets, approves zero strict ex-ante predictors, and is merged into the 85-record consolidated ledger. The original 84-record ledger remains unchanged. No model or test was run.
@@ -452,6 +452,8 @@ The protocol is intentionally conservative. It separates what the source documen
 9. Zenodo help, licences and rights: https://help.zenodo.org/docs/deposit/describe-records/licenses/ and https://support.zenodo.org/help/en-gb/2-content/21-can-i-get-permission-to-use-a-specific-record.
 10. Bosu, M. F. (2015). *Data Quality in Empirical Software Engineering*. PhD thesis, University of Otago. Dataset-specific provenance and chronology review, cited in the supplied feature timing review: https://ourarchive.otago.ac.nz/esploro/outputs/doctoral/Data-Quality-in-Empirical-Software-Engineering/9926479903701891.
 11. Hariyanto, A., Noersasongko, E., Marjuni, A., and Rijati, N. (2026). *Availability-audited Evaluation of Scale-aware Software Effort Estimation: A Fold-isolated Reanalysis*. DOI: https://doi.org/10.22266/ijies2026.1031.70. Used only for the China availability audit and leakage evidence; its planning-time estimand does not establish row-level source timestamps.
+12. Rodríguez, D., and Dolado, J. *DASE: Data analysis in software engineering (book and dataset repository)*. DASE commit `37945fbc20797ce85327dec10591051d7c0a1f6f`; root CC0 1.0 declaration. The Desharnais file is used as the canonical source record after exact content comparison with the local CSV; COCOMO81 remains rights-gated pending upstream-authority confirmation. https://github.com/danrodrgar/DASE/tree/37945fbc20797ce85327dec10591051d7c0a1f6f.
+13. Ihsine, A., and Ihsine, S. (2026). *When Does Combining Software-Effort Estimates Help? Evidence from Four Public Project Datasets*. arXiv:2611.06948. Its availability statement identifies four DASE CC0 datasets, including Desharnais but not COCOMO81. https://doi.org/10.48550/arXiv.2611.06948.
 
 ---
 

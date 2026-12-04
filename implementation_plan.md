@@ -196,7 +196,7 @@ Do not advance a dataset past its gate by silently assuming a source version, un
 
 **On hold per user direction:** All Kitchenham-specific licensing follow-up, chronological design/implementation, and estimate-versus-actual calculations. The existing audit and protocol notes remain recorded; do not resume this branch unless the user directs it.
 
-1. Inspect DASE commit `37945fb` as a potential CC0 source for COCOMO81/Desharnais; verify the file-level license scope and compare exact files with local snapshots. Keep both gated unless that evidence establishes a suitable reuse basis.
+1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated until an authoritative basis is established. The DASE file and local CSV are content-identical after the documented field mapping, but content identity does not resolve upstream rights.
 2. Project 32 DATA/CPLX (`1.08`/`0.85`) have been independently cross-checked against Kelly (1993), Appendix A, transcribed from Boehm (1981, p. 496). Keep the version provisional; direct primary-source inspection remains optional evidence strengthening. Prioritize exact-file reuse rights, provenance, and feature-timing gates before any confirmatory COCOMO81 use.
 3. Continue field-level timing review for the four core datasets; keep strict ex-ante feature sets empty until evidence supports approval.
 4. Review and freeze protocol v0.5 only after applicable rights, raw-source, and feature-role decisions are resolved. Do not inspect confirmatory test results before that freeze.
