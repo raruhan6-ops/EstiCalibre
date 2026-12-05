@@ -23,6 +23,8 @@ dist/
 data/processed/
 outputs/experiments/
 outputs/figures/
+outputs/EstiCalibre_v0.5_PostRun.zip
+outputs/EstiCalibre_v0.5_essential_files.zip
 
 # Local tooling and editor/OS files
 _tools/
