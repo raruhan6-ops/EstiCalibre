@@ -6,6 +6,8 @@
 
 An auditable research pipeline for retrospective effort prediction, prediction intervals, and feature-level analysis.
 
+<br>
+
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?logo=python&logoColor=white)
 ![Protocol v0.5](https://img.shields.io/badge/protocol-v0.5%20frozen-4051b5)
 ![Approved panels](https://img.shields.io/badge/approved%20panels-11-238636)
@@ -13,39 +15,75 @@ An auditable research pipeline for retrospective effort prediction, prediction i
 </div>
 
 > [!IMPORTANT]
-> **Protocol v0.5 is frozen and its 11 approved panels have been run.** This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
+> **Protocol v0.5 is frozen, and all 11 approved panels have been run.** This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
+
+---
 
 ## Contents
 
-- [Study scope](#study-scope)
-- [Methods](#methods)
-- [Current status and results](#current-status-and-results)
-- [Quick start](#quick-start)
-- [Data and provenance](#data-and-provenance)
-- [Repository map](#repository-map)
-- [Research safeguards](#research-safeguards)
+<table>
+  <tr>
+    <td width="50%">
+      <a href="#study-scope">Study scope</a><br>
+      <a href="#methods">Methods</a><br>
+      <a href="#current-status-and-results">Current status and results</a>
+    </td>
+    <td width="50%">
+      <a href="#quick-start">Quick start</a><br>
+      <a href="#data-and-provenance">Data and provenance</a><br>
+      <a href="#repository-map">Repository map</a><br>
+      <a href="#research-safeguards">Research safeguards</a>
+    </td>
+  </tr>
+</table>
 
 ## Study scope
 
-The frozen v0.5 study evaluates three datasets independently. Their project populations, predictors, and effort units differ, so results are not pooled across datasets.
+The frozen v0.5 study evaluates **three datasets independently**. Their project populations, predictors, and effort units differ, so results are not pooled across datasets.
 
 | Dataset | Target and sample | Approved panels |
 |---|---|---|
-| China | `Effort`, person-hours; 499 projects | **CHN-R1** (primary, aggregate AFP); CHN-R2, CHN-S1a, CHN-S1b (feature sensitivities) |
-| NASA93 | `act_effort`, person-months; 93 projects | **NASA-R1** (primary); NASA-S1, NASA-S2 (descriptor and size-feature sensitivities) |
-| Desharnais | `Effort`, person-hours; 81 projects | **DES-R1** (primary); DES-R2, DES-S1-CC (77 complete cases), DES-S1-IMP (81 projects with fold-contained imputation) |
+| **China** | `Effort`, person-hours; **499 projects** | **CHN-R1** (primary, aggregate AFP); CHN-R2, CHN-S1a, CHN-S1b (feature sensitivities) |
+| **NASA93** | `act_effort`, person-months; **93 projects** | **NASA-R1** (primary); NASA-S1, NASA-S2 (descriptor and size-feature sensitivities) |
+| **Desharnais** | `Effort`, person-hours; **81 projects** | **DES-R1** (primary); DES-R2, DES-S1-CC (77 complete cases), DES-S1-IMP (81 projects with fold-contained imputation) |
 
 The exact feature membership is recorded in the [approved feature matrix](EstiCalibre_Approved_Retrospective_Feature_Matrix_v1.0.csv) and [feature plan](EstiCalibre_Approved_Retrospective_Feature_Plan_v1.0.md).
 
-**Outside v0.5:** COCOMO81 is excluded while its rights and source-version questions remain open. DES-S2 is excluded because the `PointsAjust` source discrepancy remains unresolved. Kitchenham is on hold; ISBSG is deferred.
+### Outside v0.5
+
+| Dataset or panel | Status | Reason |
+|---|---|---|
+| COCOMO81 | Excluded | Rights and source-version questions remain open. |
+| DES-S2 | Excluded | The `PointsAjust` source discrepancy remains unresolved. |
+| Kitchenham | On hold | Chronology and reuse-term questions remain unresolved. |
+| ISBSG | Deferred | Access and terms have not been established. |
 
 ## Methods
 
-- Repeated 60/20/20 holdouts for model fitting, interval calibration, and held-out evaluation, using seeds 1001-1010.
-- Median, linear, Ridge, Random Forest, and Gradient Boosting point models. Raw-effort and prespecified `log1p` target variants are scored in native effort units.
-- Split-conformal and quantile-based prediction intervals at nominal 80% and 90% coverage.
-- Point metrics: MAE, RMSE, median absolute error, and R-squared. Interval metrics: empirical coverage (PICP), mean and normalized width (MPIW/NMIW), and interval score.
-- Train-only preprocessing and tuning; per-run manifests, split membership, row IDs, data/config hashes, and package versions.
+EstiCalibre evaluates point predictions and prediction intervals while preserving a reproducible record of each run.
+
+### Evaluation design
+
+- Repeated **60/20/20 holdouts** for model fitting, interval calibration, and held-out evaluation, using seeds `1001`-`1010`.
+- Median, linear, Ridge, Random Forest, and Gradient Boosting point models.
+- Raw-effort and prespecified `log1p` target variants are scored in native effort units.
+- Split-conformal and quantile-based prediction intervals at nominal **80%** and **90%** coverage.
+- Train-only preprocessing and tuning.
+
+### Evaluation metrics
+
+| Point predictions | Prediction intervals |
+|---|---|
+| MAE | Empirical coverage (PICP) |
+| RMSE | Mean interval width (MPIW) |
+| Median absolute error | Normalized mean interval width (NMIW) |
+| R-squared | Interval score |
+
+### Reproducibility
+
+Each run records manifests, split membership, row IDs, data/configuration hashes, and package versions.
+
+### Analysis pipeline
 
 ```mermaid
 flowchart LR
@@ -64,11 +102,19 @@ The frozen specification is [EstiCalibre Analysis Protocol v0.5](EstiCalibre_Ana
 
 ## Current status and results
 
-All 11 approved runs completed. A post-run audit checked run artifacts, source/config hashes, row filters, finite metrics and predictions, and interval bounds. The [execution review](docs/execution_review_v0.5.md) includes descriptive performance and coverage summaries and reproducibility limitations.
+<details open>
+<summary><strong>Execution status: all 11 approved runs completed</strong></summary>
 
-The review does **not** report inferential significance claims: the frozen protocol specifies paired tests and Holm adjustment but does not fully enumerate the comparison family. Until that family is defined independently of the observed results, pairwise findings remain descriptive.
+A post-run audit checked run artifacts, source/configuration hashes, row filters, finite metrics and predictions, and interval bounds. The [execution review](docs/execution_review_v0.5.md) includes descriptive performance and coverage summaries and reproducibility limitations.
 
-Run outputs are excluded from Git by `.gitignore`. Keep the generated `outputs/experiments/` folders with the analysis workspace when reproducing or reviewing the saved results.
+</details>
+
+### Statistical interpretation
+
+The review does **not** report inferential significance claims. The frozen protocol specifies paired tests and Holm adjustment but does not fully enumerate the comparison family. Until that family is defined independently of the observed results, pairwise findings remain **descriptive**.
+
+> [!NOTE]
+> Run outputs are excluded from Git by `.gitignore`. Keep the generated `outputs/experiments/` folders with the analysis workspace when reproducing or reviewing the saved results.
 
 ## Quick start
 
@@ -83,11 +129,11 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-Python 3.11 or newer is required. The package entry points are `esticalibre-run` and `esticalibre-readiness`.
+**Requirement:** Python 3.11 or newer. The package entry points are `esticalibre-run` and `esticalibre-readiness`.
 
 ### 2. Add the source data locally
 
-Dataset files are not bundled with the repository. Obtain the approved China, NASA93, and Desharnais source variants, then place them at these paths:
+Dataset files are **not bundled** with the repository. Obtain the approved China, NASA93, and Desharnais source variants, then place them at these paths:
 
 ```text
 data/raw/china.arff
@@ -109,11 +155,13 @@ esticalibre-readiness `
 
 The default command discovers all 11 configurations under `configs/approved_panels/`. `--explain` enables held-out permutation importance for tree models.
 
+**Run all approved panels:**
+
 ```powershell
 esticalibre-run --explain
 ```
 
-To run one approved panel, provide its config explicitly:
+**Run one approved panel:**
 
 ```powershell
 esticalibre-run `
@@ -121,13 +169,16 @@ esticalibre-run `
   --explain
 ```
 
-The full batch is computationally intensive. Each run creates a timestamped directory under `outputs/experiments/`, including metrics, predictions, intervals, fit details, diagnostics, and a manifest. Do not compare partial outputs as though they were a completed batch.
+> [!WARNING]
+> The full batch is computationally intensive. Each run creates a timestamped directory under `outputs/experiments/`, including metrics, predictions, intervals, fit details, diagnostics, and a manifest. Do not compare partial outputs as though they were a completed batch.
 
 ## Data and provenance
 
-Source URLs, selected variants, retrieval details, SHA-256 checksums, and rights notes are maintained in [`source_register.csv`](source_register.csv). Feature timing and licensing decisions are documented separately in [`docs/data_dictionaries/`](docs/data_dictionaries/) and the frozen protocol.
+Source URLs, selected variants, retrieval details, SHA-256 checksums, and rights notes are maintained in [`source_register.csv`](source_register.csv).
 
-The repository does not grant rights to any dataset. Check the terms for the exact source variant before using or redistributing data. In particular, v0.5 does not authorize COCOMO81 analysis or redistribution.
+Feature timing and licensing decisions are documented separately in [`docs/data_dictionaries/`](docs/data_dictionaries/) and the frozen protocol.
+
+> The repository does not grant rights to any dataset. Check the terms for the exact source variant before using or redistributing data. In particular, v0.5 does not authorize COCOMO81 analysis or redistribution.
 
 ## Repository map
 
@@ -135,19 +186,33 @@ The repository does not grant rights to any dataset. Check the terms for the exa
 configs/approved_panels/   Frozen YAML configuration for the 11 approved panels
 configs/datasets/          Dataset schemas and candidate feature definitions
 data/raw/                  Local source data; not distributed with the repository
-data/processed/             Local derived data; excluded from Git
-docs/                       Protocol, execution review, provenance, and decisions
-outputs/experiments/        Generated run artifacts; excluded from Git
-outputs/dataset_audit/      Dataset audit and readiness reports
-src/effort_estimation/      Data, models, intervals, inference, diagnostics, and CLI
+data/processed/            Local derived data; excluded from Git
+docs/                      Protocol, execution review, provenance, and decisions
+outputs/experiments/       Generated run artifacts; excluded from Git
+outputs/dataset_audit/     Dataset audit and readiness reports
+src/effort_estimation/     Data, models, intervals, inference, diagnostics, and CLI
 ```
 
-Additional project records: [implementation plan](implementation_plan.md), [implementation status](implementation_status.md), [dataset manifest](dataset_manifest.csv), [temporal provenance register](EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register_v1.1.csv), and [feature risk register](feature_risk_register.csv).
+### Additional project records
+
+- [Implementation plan](implementation_plan.md)
+- [Implementation status](implementation_status.md)
+- [Dataset manifest](dataset_manifest.csv)
+- [Temporal provenance register](EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register_v1.1.csv)
+- [Feature risk register](feature_risk_register.csv)
 
 ## Research safeguards
 
-- Describe all v0.5 results as **retrospective**; do not call them project-start or strict ex-ante predictions.
-- Preserve the raw files. Desharnais `-1` experience sentinels are normalized in analysis pipelines; DES-S1-CC and DES-S1-IMP are distinct approved handling panels.
-- Keep data splits, feature sets, and model preprocessing fixed to the frozen protocol. Any design change requires a versioned amendment.
-- Treat permutation importance as a model association, not a causal explanation. Correlated predictors can share or obscure importance.
-- Conformal coverage is marginal under exchangeability; it is not a guarantee of conditional coverage for every project or of future performance under distribution shift.
+1. Describe all v0.5 results as **retrospective**; do not call them project-start or strict ex-ante predictions.
+2. Preserve the raw files. Desharnais `-1` experience sentinels are normalized in analysis pipelines; DES-S1-CC and DES-S1-IMP are distinct approved handling panels.
+3. Keep data splits, feature sets, and model preprocessing fixed to the frozen protocol. Any design change requires a versioned amendment.
+4. Treat permutation importance as a model association, not a causal explanation. Correlated predictors can share or obscure importance.
+5. Conformal coverage is marginal under exchangeability; it is not a guarantee of conditional coverage for every project or of future performance under distribution shift.
+
+---
+
+<div align="center">
+
+**EstiCalibre | Protocol v0.5 | Retrospective benchmark study**
+
+</div>
