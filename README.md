@@ -1,86 +1,140 @@
-# Uncertainty Aware Software Effort Estimation
+<div align="center">
 
-Research project to compare effort prediction and prediction intervals on the China, NASA93, COCOMO81, Desharnais, and Kitchenham datasets. Analyze each dataset separately and in its documented effort unit. Keep retrospective benchmarks, chronology studies, and strict ex-ante estimation as separate prediction scenarios; strict ex-ante claims require evidence that each predictor was available at the estimate time.
+# EstiCalibre
 
-## Project status
+### Uncertainty-aware software effort estimation
 
-The repository contains a gated research pipeline and five audited candidate datasets under `data/raw/`; see `source_register.csv` and `outputs/dataset_audit/`. No model has been fit. China and NASA93 Zenodo records list CC BY 4.0; reuse terms for the COCOMO81, Desharnais, and Kitchenham mirror files remain unresolved. See `docs/data_dictionaries/licensing_review.md`. The current consolidated temporal ledger is `EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register_v1.1.csv` (85 field records: 75 four-core-dataset timing decisions plus 10 Kitchenham records, still on hold). The previous 84-record ledger is preserved unchanged. The older formatted DOCX register covers only the original four datasets and is archived as a superseded snapshot. The current strict ex-ante primary predictor set is empty. YAML `primary_features` are unapproved candidate sets retained only for explicitly exploratory runs; confirmatory modeling remains gated until field timing and feature roles are approved.
+An auditable research pipeline for retrospective effort prediction, prediction intervals, and feature-level analysis.
 
-## Structure
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?logo=python&logoColor=white)
+![Protocol v0.5](https://img.shields.io/badge/protocol-v0.5%20frozen-4051b5)
+![Approved panels](https://img.shields.io/badge/approved%20panels-11-238636)
 
-```text
-data/raw/                 Original downloads, unchanged
-data/processed/           Derived analysis tables
-notebooks/                Inspection and analysis notebooks
-src/effort_estimation/    Reusable research pipeline
-app/                      Optional Streamlit demonstration
-outputs/dataset_audit/    Generated audit reports
-outputs/experiments/      Configurations, predictions, and metrics
-outputs/figures/          Manuscript figures
-audit_effort_datasets.py  Initial raw-data audit
-implementation_plan.md   Staged implementation and acceptance plan
-implementation_status.md Ongoing phase tracker and decisions
-source_register.csv      Download provenance and checksums
-configs/datasets/        Draft dataset-specific feature configurations
-docs/data_dictionaries/  Draft field definitions and decisions
-src/effort_estimation/    Reusable data, model, interval, diagnostic, inference, and report utilities
-```
+</div>
 
-## Setup
+> [!IMPORTANT]
+> **Protocol v0.5 is frozen and its 11 approved panels have been run.** This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
+
+## Contents
+
+- [Study scope](#study-scope)
+- [Methods](#methods)
+- [Current status and results](#current-status-and-results)
+- [Quick start](#quick-start)
+- [Data and provenance](#data-and-provenance)
+- [Repository map](#repository-map)
+- [Research safeguards](#research-safeguards)
+
+## Study scope
+
+The frozen v0.5 study evaluates three datasets independently. Their project populations, predictors, and effort units differ, so results are not pooled across datasets.
+
+| Dataset | Target and sample | Approved panels |
+|---|---|---|
+| China | `Effort`, person-hours; 499 projects | **CHN-R1** (primary, aggregate AFP); CHN-R2, CHN-S1a, CHN-S1b (feature sensitivities) |
+| NASA93 | `act_effort`, person-months; 93 projects | **NASA-R1** (primary); NASA-S1, NASA-S2 (descriptor and size-feature sensitivities) |
+| Desharnais | `Effort`, person-hours; 81 projects | **DES-R1** (primary); DES-R2, DES-S1-CC (77 complete cases), DES-S1-IMP (81 projects with fold-contained imputation) |
+
+The exact feature membership is recorded in the [approved feature matrix](EstiCalibre_Approved_Retrospective_Feature_Matrix_v1.0.csv) and [feature plan](EstiCalibre_Approved_Retrospective_Feature_Plan_v1.0.md).
+
+**Outside v0.5:** COCOMO81 is excluded while its rights and source-version questions remain open. DES-S2 is excluded because the `PointsAjust` source discrepancy remains unresolved. Kitchenham is on hold; ISBSG is deferred.
+
+## Methods
+
+- Repeated 60/20/20 holdouts for model fitting, interval calibration, and held-out evaluation, using seeds 1001-1010.
+- Median, linear, Ridge, Random Forest, and Gradient Boosting point models. Raw-effort and prespecified `log1p` target variants are scored in native effort units.
+- Split-conformal and quantile-based prediction intervals at nominal 80% and 90% coverage.
+- Point metrics: MAE, RMSE, median absolute error, and R-squared. Interval metrics: empirical coverage (PICP), mean and normalized width (MPIW/NMIW), and interval score.
+- Train-only preprocessing and tuning; per-run manifests, split membership, row IDs, data/config hashes, and package versions.
+
+The frozen specification is [EstiCalibre Analysis Protocol v0.5](EstiCalibre_Analysis_Protocol_v0.5_FROZEN.md). Its approval and scope decisions are summarized in the [decision log](EstiCalibre_Protocol_v0.5_Decision_Log.md).
+
+## Current status and results
+
+All 11 approved runs completed. A post-run audit checked run artifacts, source/config hashes, row filters, finite metrics and predictions, and interval bounds. The [execution review](docs/execution_review_v0.5.md) includes descriptive performance and coverage summaries and reproducibility limitations.
+
+The review does **not** report inferential significance claims: the frozen protocol specifies paired tests and Holm adjustment but does not fully enumerate the comparison family. Until that family is defined independently of the observed results, pairwise findings remain descriptive.
+
+Run outputs are excluded from Git by `.gitignore`. Keep the generated `outputs/experiments/` folders with the analysis workspace when reproducing or reviewing the saved results.
+
+## Quick start
+
+### 1. Install
+
+From the repository root, create an environment and install the package:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-The batch runner is gated on dataset feature approval. Once the dataset configs have been reviewed, run a selected dataset with:
+Python 3.11 or newer is required. The package entry points are `esticalibre-run` and `esticalibre-readiness`.
 
-```powershell
-esticalibre-run --dataset-config configs/datasets/china.yaml
+### 2. Add the source data locally
+
+Dataset files are not bundled with the repository. Obtain the approved China, NASA93, and Desharnais source variants, then place them at these paths:
+
+```text
+data/raw/china.arff
+data/raw/nasa93.arff
+data/raw/desharnais.csv
 ```
 
-An explicit `--allow-unapproved-features` option marks a run exploratory in its outputs; it does not make the feature set suitable for confirmatory claims. Add `--explain` to compute held-out permutation importance for Random Forest and Gradient Boosting fits.
+Use the exact variants and terms recorded in [`source_register.csv`](source_register.csv). The readiness command checks the local file hashes against that register.
 
-Check outstanding confirmatory-run gates with:
-
-```powershell
-esticalibre-readiness --out outputs/dataset_audit/readiness_report.json --roles-out outputs/dataset_audit/feature_roles.csv
-```
-
-The draft China data-availability design is selected with:
+### 3. Check readiness
 
 ```powershell
-esticalibre-run --dataset-config configs/datasets/china.yaml --experiment-config configs/experiments/china_training_availability.yaml
+esticalibre-readiness `
+  --out outputs/dataset_audit/readiness_report.json `
+  --roles-out outputs/dataset_audit/feature_roles.csv
 ```
 
-This config is still marked `draft`, so the runner blocks it for confirmatory use until the protocol and feature timing are approved.
+### 4. Run the approved panels
 
-Place original source files under `data/raw/`. Accepted names include `china`, `nasa93`, `cocomo81` (or `cocomo-81`, `COCOMO-81`, `coc81`), and `desharnais`, with `.csv` or `.arff` extensions.
-
-Run the initial audit:
+The default command discovers all 11 configurations under `configs/approved_panels/`. `--explain` enables held-out permutation importance for tree models.
 
 ```powershell
-python audit_effort_datasets.py --data-dir data/raw --out-dir outputs/dataset_audit
+esticalibre-run --explain
 ```
 
-The output includes dataset overview, column profiles, a preliminary risk review, and a JSON run report. The raw files remain unchanged. Risks are prompts for human review, not automatic feature-selection decisions.
+To run one approved panel, provide its config explicitly:
 
-## Dataset sources
+```powershell
+esticalibre-run `
+  --dataset-config configs/approved_panels/chn-r1.yaml `
+  --explain
+```
 
-- China: [Zenodo 268446](https://zenodo.org/records/268446)
-- NASA93: [tera-PROMISE](https://openscience.us/repo/effort/cocomo/nasa93.html), [Zenodo 268419](https://zenodo.org/records/268419)
-- COCOMO81: [tera-PROMISE](https://openscience.us/repo/effort/cocomo/coc81.html), [Zenodo 268424](https://zenodo.org/records/268424)
-- Desharnais: [CSV mirror](https://github.com/Derek-Jones/Software-estimation-datasets/blob/main/Desharnais.csv); verify provenance and cite the original dataset description in research outputs.
+The full batch is computationally intensive. Each run creates a timestamped directory under `outputs/experiments/`, including metrics, predictions, intervals, fit details, diagnostics, and a manifest. Do not compare partial outputs as though they were a completed batch.
 
-Record the actual source URL, access date, version, license, local filename, and SHA-256 for every file used. Current checksums and candidate source choices are recorded in `source_register.csv`; per-dataset rights evidence and unresolved terms are tracked in `docs/data_dictionaries/licensing_review.md`.
+## Data and provenance
 
-## Initial feature cautions
+Source URLs, selected variants, retrieval details, SHA-256 checksums, and rights notes are maintained in [`source_register.csv`](source_register.csv). Feature timing and licensing decisions are documented separately in [`docs/data_dictionaries/`](docs/data_dictionaries/) and the frozen protocol.
 
-- China: keep all six functional-size fields (`AFP`, `Input`, `Output`, `Enquiry`, `File`, `Interface`) and `Added`/`Changed`/`Deleted` as sensitivity-only because row-level timing is unknown; keep `Resource` and `Duration` unresolved; exclude identifiers, effort-derived fields, `N_effort`, and constant `Dev.Type`.
-- NASA93: keep COCOMO ratings and project descriptors unresolved; treat `equivphyskloc` as sensitivity-only and `year` as completion-year chronology; exclude identifiers.
-- COCOMO81: keep `dev_mode` and effort multipliers unresolved; use `loc` only as a sensitivity pending its measured-versus-estimated status. Project 32 source correction also remains provisional.
-- Desharnais: keep `TeamExp`, `ManagerExp`, and `Language` unresolved; function-point fields sensitivity-only; `YearEnd` completion-year chronology; exclude actual `Length`, `Project`, and mirror-added `id` from ex-ante predictors. Recode documented `-1` experience values as missing.
+The repository does not grant rights to any dataset. Check the terms for the exact source variant before using or redistributing data. In particular, v0.5 does not authorize COCOMO81 analysis or redistribution.
 
-See [analysis_protocol.md](docs/analysis_protocol.md), [feature_timing_review_v1.1.md](docs/data_dictionaries/feature_timing_review_v1.1.md), [licensing_review.md](docs/data_dictionaries/licensing_review.md), [dataset_manifest.csv](dataset_manifest.csv), and [feature_risk_register.csv](feature_risk_register.csv) for the current protocol, timing decisions, source rights, and feature risks. The complete requirements document remains the authoritative build checklist.
+## Repository map
+
+```text
+configs/approved_panels/   Frozen YAML configuration for the 11 approved panels
+configs/datasets/          Dataset schemas and candidate feature definitions
+data/raw/                  Local source data; not distributed with the repository
+data/processed/             Local derived data; excluded from Git
+docs/                       Protocol, execution review, provenance, and decisions
+outputs/experiments/        Generated run artifacts; excluded from Git
+outputs/dataset_audit/      Dataset audit and readiness reports
+src/effort_estimation/      Data, models, intervals, inference, diagnostics, and CLI
+```
+
+Additional project records: [implementation plan](implementation_plan.md), [implementation status](implementation_status.md), [dataset manifest](dataset_manifest.csv), [temporal provenance register](EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register_v1.1.csv), and [feature risk register](feature_risk_register.csv).
+
+## Research safeguards
+
+- Describe all v0.5 results as **retrospective**; do not call them project-start or strict ex-ante predictions.
+- Preserve the raw files. Desharnais `-1` experience sentinels are normalized in analysis pipelines; DES-S1-CC and DES-S1-IMP are distinct approved handling panels.
+- Keep data splits, feature sets, and model preprocessing fixed to the frozen protocol. Any design change requires a versioned amendment.
+- Treat permutation importance as a model association, not a causal explanation. Correlated predictors can share or obscure importance.
+- Conformal coverage is marginal under exchangeability; it is not a guarantee of conditional coverage for every project or of future performance under distribution shift.
