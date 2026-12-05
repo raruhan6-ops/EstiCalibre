@@ -2,9 +2,11 @@
 
 ## Purpose and current state
 
-Build a reproducible research pipeline for point and interval estimation of software development effort across China, NASA93, COCOMO81, and Desharnais. Analyze datasets independently in their documented units. Treat COCOMO81 as conditional on its rights/version gates. Kitchenham remains a separate candidate on hold per user direction; ISBSG is deferred. Separate retrospective benchmark comparisons, date-supported chronological evaluation, and strict ex-ante estimation; do not imply that the four original benchmarks support strict ex-ante prediction until field timing is evidenced.
+The broader research program considered China, NASA93, COCOMO81, Desharnais, Kitchenham, and optional ISBSG validation. Dataset scope and analysis authorization are determined by the dated protocol decisions below, not by this original broad planning scope.
 
-The repository has five downloaded and schema-audited candidate datasets and a gated batch pipeline. Protocol v0.5 is frozen for 11 retrospective panels across China, NASA93, and Desharnais; their model fitting, tuning, calibration, and held-out scoring runs are complete. Strict ex-ante predictor approval remains zero. Kitchenham-specific work is on hold per the user's latest direction. ISBSG remains an optional external-validation branch because access requires approval and paid/licensed handling. See `docs/research_strategy_review_2026-12-04.md`, `docs/data_dictionaries/kitchenham.md`, and `docs/execution_review_v0.5.md` for current decisions and results.
+Protocol v0.5 is frozen and complete for 11 retrospective panels across China, NASA93, and Desharnais. The standard panel runs, the CHN-R1 training-data availability experiment, and the 75-hypothesis primary paired analysis are complete and artifact-audited. The paired findings are **post hoc, familywise-adjusted inference** because the family was fixed after test outputs were inspected. Strict ex-ante predictor approval remains zero; all v0.5 results are retrospective.
+
+Current exclusions and deferrals: COCOMO81 and DES-S2 are excluded from v0.5; Kitchenham remains on hold by user direction; ISBSG remains deferred. These are future gates, not blockers to v0.5 completion. The current tracked repository omits raw dataset files; local source copies under `data/raw/` are ignored. Earlier public Git history still contains prior raw-file versions; no history rewrite has been performed. See `docs/execution_review_v0.5.md`, `docs/post_run_audit_v0.5.md`, `DATA_DISTRIBUTION.md`, and `docs/REPOSITORY_DISTRIBUTION_READINESS.md` for current results and distribution decisions.
 
 ## Guardrails and decisions to lock before modeling
 
@@ -192,15 +194,15 @@ Scientific acceptance requires every included dataset to have resolved provenanc
 
 Do not advance a dataset past its gate by silently assuming a source version, unit, mapping, or field timing. Other datasets with cleared gates may proceed independently.
 
-## Immediate next actions
+## Follow-up work (not v0.5 completion blockers)
 
-**On hold per user direction:** All Kitchenham-specific licensing follow-up, chronological design/implementation, and estimate-versus-actual calculations. The existing audit and protocol notes remain recorded; do not resume this branch unless the user directs it.
+The items below are maintenance or future-research work. They do not reopen v0.5 results or authorize a new analysis.
 
-1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated. The Zenodo 268424 CC BY 4.0 deposit `coc81-dem.arff` is a separate schema and requires a full exact-file comparison and rights-scope review; it does not automatically cover the local COCOMO-I CSV.
-2. Project 32 DATA/CPLX (`1.08`/`0.85`) have been independently cross-checked against Kelly (1993), Appendix A, transcribed from Boehm (1981, p. 496). Keep the version provisional; direct primary-source inspection remains optional evidence strengthening. Prioritize exact-file reuse rights, provenance, and feature-timing gates before any confirmatory COCOMO81 use.
-3. The standard 11-panel batch, CHN-R1 Section 11 experiment, and locked 75-hypothesis primary paired analysis are complete. The paired inference family was fixed after results inspection; retain the post hoc timing disclosure and do not add hypotheses without a further dated amendment.
-4. Preserve and disclose the reproduced extreme `log1p` Linear/Ridge extrapolations; any changed model handling requires a dated amendment and new run IDs.
-5. The 75-hypothesis primary family has been adopted and analyzed as post hoc, familywise-adjusted inference. Do not add hypotheses without a further dated amendment; keep all secondary-panel and other-metric comparisons descriptive.
-6. Importance and data-quality reviews are recorded in `docs/post_run_audit_v0.5.md`; retain strict ex-ante approval at zero and label every result retrospective.
-7. Defer ISBSG pending institutional support, acceptable access terms/budget, and sample-dictionary review. Keep COCOMO81/DES-S2 excluded and Kitchenham on hold.
-8. Keep bootstrap predictive intervals optional until their algorithm and target coverage claim are specified; the current bootstrap is for paired metric uncertainty only.
+1. **Reproducibility for future experiments:** record the full Git revision, branch and dirty-tree state; CV folds, scores, and candidate results; and structured warning events that distinguish model-fit warnings from artifact-writing warnings. Preserve historical manifests with null/unrecorded fields; do not backfill unavailable provenance.
+2. **Automated verification:** add synthetic-data tests for parsing, split integrity, train-only preprocessing, conformal rank edge cases, metrics, paired inference, and run-manifest outputs before the next substantial release. Add CI after the local test suite is stable.
+3. **Research scope gates:** keep COCOMO81 and DES-S2 excluded, Kitchenham on hold, and ISBSG deferred. Resume any branch only after its specific rights/source/timing gates and a separate user decision are satisfied. Strict ex-ante predictors remain unapproved.
+4. **History retention:** the current distribution policy removes raw datasets from the current Git tree but leaves them in earlier public commits. No history rewrite has been performed. Preserve history for now; reconsider a targeted removal only if exact-source rights evidence or a substantiated rights-holder request warrants it, and then use a separately reviewed, coordinated operation.
+5. **Research disclosures:** preserve the post hoc timing disclosure for the 75 paired tests, descriptive-only status for training-size and secondary analyses, and the extreme finite `log1p` extrapolation results. Any change to model handling or hypothesis family requires a dated amendment and new run IDs.
+6. **Optional work:** bootstrap predictive intervals remain outside v0.5 until separately specified; the existing bootstrap covers paired metric uncertainty. The demonstration application remains deferred.
+
+**On hold per user direction:** Kitchenham licensing follow-up, chronological design/implementation, and estimate-versus-actual calculations. Do not resume this branch unless the user directs it.
