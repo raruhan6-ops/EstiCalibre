@@ -47,6 +47,19 @@ The exact feature membership is recorded in the [approved feature matrix](EstiCa
 - Point metrics: MAE, RMSE, median absolute error, and R-squared. Interval metrics: empirical coverage (PICP), mean and normalized width (MPIW/NMIW), and interval score.
 - Train-only preprocessing and tuning; per-run manifests, split membership, row IDs, data/config hashes, and package versions.
 
+```mermaid
+flowchart LR
+    A[Local source data] --> B[Validate schema and hashes]
+    B --> C[Approved panel config]
+    C --> D[Fit and tune<br/>60%]
+    C --> E[Calibrate intervals<br/>20%]
+    C --> F[Held-out evaluation<br/>20%]
+    D --> G[Predictions and intervals]
+    E --> G
+    F --> G
+    G --> H[Metrics and run artifacts]
+```
+
 The frozen specification is [EstiCalibre Analysis Protocol v0.5](EstiCalibre_Analysis_Protocol_v0.5_FROZEN.md). Its approval and scope decisions are summarized in the [decision log](EstiCalibre_Protocol_v0.5_Decision_Log.md).
 
 ## Current status and results
