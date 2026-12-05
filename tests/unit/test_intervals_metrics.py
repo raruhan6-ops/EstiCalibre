@@ -15,6 +15,50 @@ def test_insufficient_calibration_and_reversed_bounds():
 def test_invalid_coverage(coverage):
     with pytest.raises(ValueError): split_conformal_intervals([1,2],[1,2],[3],coverage=coverage)
 
+@pytest.mark.parametrize("invalid", [float("nan"), float("inf"), -float("inf")])
+def test_validate_intervals_rejects_non_finite_endpoints(invalid):
+    with pytest.raises(ValueError, match="finite"):
+        validate_intervals([invalid], [1.0])
+    with pytest.raises(ValueError, match="finite"):
+        validate_intervals([0.0], [invalid])
+
+@pytest.mark.parametrize(
+    "actual,lower,upper",
+    [
+        ([float("nan")], [0.0], [1.0]),
+        ([1.0], [float("inf")], [2.0]),
+        ([1.0], [0.0], [-float("inf")]),
+    ],
+)
+def test_interval_metrics_reject_non_finite_inputs(actual, lower, upper):
+    with pytest.raises(ValueError, match="finite"):
+        interval_metrics(
+            actual,
+            lower,
+            upper,
+            nominal_coverage=0.9,
+            width_normalizer=1.0,
+        )
+
+@pytest.mark.parametrize(
+    "actual,calibration_prediction,test_prediction",
+    [
+        ([float("nan"), 2.0], [1.0, 1.0], [1.0]),
+        ([1.0, 2.0], [float("inf"), 1.0], [1.0]),
+        ([1.0, 2.0], [1.0, 1.0], [-float("inf")]),
+    ],
+)
+def test_split_conformal_rejects_non_finite_inputs(
+    actual, calibration_prediction, test_prediction
+):
+    with pytest.raises(ValueError, match="finite"):
+        split_conformal_intervals(
+            actual,
+            calibration_prediction,
+            test_prediction,
+            coverage=0.8,
+        )
+
 def test_metric_validation():
     assert point_metrics([10,20],[12,17])["mae"]==2.5
     assert point_metrics([10,20],[12,17])["n"]==2

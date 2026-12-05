@@ -15,6 +15,67 @@ class DatasetError(ValueError):
     """Raised when a dataset cannot be loaded or violates its declared schema."""
 
 
+def _validate_arff_row_width(text: str) -> None:
+    """Reject dense ARFF rows whose value count differs from the header.
+
+    SciPy's ARFF reader can silently ignore extra values in a dense data row,
+    so validate row widths before handing the file to it. Commas inside
+    single- or double-quoted values do not count as field separators.
+    """
+    lines = text.splitlines()
+    data_line = next(
+        (index for index, line in enumerate(lines) if re.match(r"^\s*@data\s*$", line, re.I)),
+        None,
+    )
+    if data_line is None:
+        return  # The ARFF parser will report the missing @data section.
+
+    attribute_count = sum(
+        bool(re.match(r"^\s*@attribute\b", line, re.I))
+        for line in lines[:data_line]
+    )
+    for line_number, line in enumerate(lines[data_line + 1 :], start=data_line + 2):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("%") or stripped.startswith("{"):
+            # Blank/comment rows are ignorable. Sparse rows are left to SciPy,
+            # which reports that sparse ARFF input is unsupported.
+            continue
+        value_count = _count_arff_values(line)
+        if value_count != attribute_count:
+            raise ValueError(
+                f"ARFF data row {line_number} has {value_count} values; "
+                f"the header declares {attribute_count} attributes"
+            )
+
+
+def _count_arff_values(row: str) -> int:
+    """Count comma-separated ARFF values while respecting quoted commas."""
+    count = 1
+    quote: str | None = None
+    index = 0
+    while index < len(row):
+        char = row[index]
+        if quote is not None:
+            if char == "\\":
+                index += 2
+                continue
+            if char == quote:
+                if index + 1 < len(row) and row[index + 1] == quote:
+                    index += 2
+                    continue
+                quote = None
+        elif char in ("'", '"'):
+            quote = char
+        elif char == "%":
+            break
+        elif char == ",":
+            count += 1
+        index += 1
+    if quote is not None:
+        raise ValueError("ARFF data row has an unterminated quoted value")
+    return count
+
+
 def load_dataset(path: str | Path) -> tuple[pd.DataFrame, dict[str, str]]:
     """Load CSV or ARFF data without modifying the source file.
 
@@ -38,6 +99,7 @@ def load_dataset(path: str | Path) -> tuple[pd.DataFrame, dict[str, str]]:
                 frame, declared = _load_kitchenham_arff(text)
                 return frame, declared
             else:
+                _validate_arff_row_width(text)
                 records, metadata = arff.loadarff(path)
             frame = pd.DataFrame(records)
             for column in frame.select_dtypes(["object"]).columns:
