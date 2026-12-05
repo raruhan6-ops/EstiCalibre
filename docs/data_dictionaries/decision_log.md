@@ -14,7 +14,7 @@ Target `act_effort`; Zenodo states person-months. Exclude `recordnumber`, `proje
 
 ## COCOMO81 (`cocomo81.csv`)
 
-Target `actual`; person-months is supported by benchmark sources. Exclude `num` and `loc` from primary features; treat `loc` as a recorded-size sensitivity pending timing evidence. Candidate primary fields are `dev_mode` and the 15 cost-driver multiplier fields. The selected CSV stores numeric multiplier values, not ordinal level codes; compare numeric multiplier use with one-hot observed levels. Project 32 has `data=1.08`, `cplx=0.85`, matching Kelly's 1993 NPS thesis transcription of Boehm (1981, p. 496), Appendix A. This independently published cross-check strengthens the version evidence, but the Boehm page and authenticated corrected PROMISE file have not been directly inspected. Keep version status provisional and the dataset excluded from confirmatory use.
+Target `actual`; person-months is supported by benchmark sources. Exclude `num` and `loc` from primary features; treat `loc` as a recorded-size sensitivity pending timing evidence. Candidate panels remain draft. Menzies et al. (2007) Appendix A identifies COC81 as 63 COCOMO-I/Unbox records and describes the COC81/NASA93 pair as a public-domain COCOMO-style source; this is strong published characterization evidence, not a formal upstream rights grant. Project 32 has `data=1.08`, `cplx=0.85`, matching Kelly's 1993 NPS thesis transcription of Boehm (1981, p. 496), Appendix A. Keep rights and version gates closed pending a rights-scope decision and primary-source/version verification or explicit protocol exclusion.
 
 ## Desharnais (`desharnais.csv`)
 

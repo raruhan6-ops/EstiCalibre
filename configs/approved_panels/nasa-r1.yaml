@@ -1,0 +1,86 @@
+dataset: nasa93
+panel_id: NASA-R1
+analysis_track: retrospective
+protocol_version: '0.5'
+panel_approval_status: approved
+feature_set_status: approved_retrospective
+primary_features_approved: false
+feature_timing_status: RETROSPECTIVE ONLY ? approved panel; stored historical timing
+  not established
+status: approved
+file: data/raw/nasa93.arff
+target: act_effort
+unit: person-months
+source_rows_expected: 93
+rows_expected: 93
+row_id_column: recordnumber
+primary_features:
+- mode
+- rely
+- data
+- cplx
+- time
+- stor
+- virt
+- turn
+- acap
+- aexp
+- pcap
+- vexp
+- lexp
+- modp
+- tool
+- sced
+- equivphyskloc
+categorical_features:
+- mode
+- rely
+- data
+- cplx
+- time
+- stor
+- virt
+- turn
+- acap
+- aexp
+- pcap
+- vexp
+- lexp
+- modp
+- tool
+- sced
+excluded:
+  recordnumber: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  projectname: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  cat2: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  forg: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  center: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  year: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+missing_value_rules: {}
+provenance_register: source_register.csv
+approved_panel_matrix: EstiCalibre_Approved_Retrospective_Feature_Matrix_v1.0.csv
+feature_plan_file: EstiCalibre_Approved_Retrospective_Feature_Plan_v1.0.md
+target_transform_sensitivity:
+- raw
+- log1p
+outer_seeds:
+- 1001
+- 1002
+- 1003
+- 1004
+- 1005
+- 1006
+- 1007
+- 1008
+- 1009
+- 1010
+outer_split:
+  fit_pool_fraction: 0.6
+  calibration_fraction: 0.2
+  test_fraction: 0.2

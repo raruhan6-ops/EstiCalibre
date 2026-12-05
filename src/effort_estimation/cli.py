@@ -18,7 +18,7 @@ def main(argv: list[str] | None = None) -> int:
         "--dataset-config",
         action="append",
         dest="configs",
-        help="Dataset YAML config; repeat for multiple datasets (default: configs/datasets/*.yaml)",
+        help="Approved panel YAML config; repeat for multiple panels (default: configs/approved_panels/*.yaml)",
     )
     parser.add_argument("--output-dir", default="outputs/experiments")
     parser.add_argument("--experiment-config", help="Optional experiment YAML, e.g. China fit-fraction design")
@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--allow-unapproved-features", action="store_true")
     args = parser.parse_args(argv)
 
-    paths = [Path(path) for path in args.configs] if args.configs else sorted(Path("configs/datasets").glob("*.yaml"))
+    paths = [Path(path) for path in args.configs] if args.configs else sorted(Path("configs/approved_panels").glob("*.yaml"))
     if not paths:
         parser.error("No dataset configs found")
 

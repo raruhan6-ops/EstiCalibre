@@ -1,13 +1,13 @@
-﻿# EstiCalibre Analysis Protocol
+# EstiCalibre Analysis Protocol
 
-**Version:** 0.5-draft  
-**Protocol date:** 2026-12-04  
-**Status:** Draft; confirmatory freeze remains open. No models have been fitted and no confirmatory metrics have been calculated.  
+**Version:** 0.5<br>
+**Protocol date:** 2026-12-05<br>
+**Status:** FROZEN — approved for 11 retrospective panels across China, NASA93, and Desharnais only. Strict ex-ante predictors approved: zero. COCOMO81 and DES-S2 excluded.<br>
 **Project:** EstiCalibre - Uncertainty-Aware Software Development Effort Estimation Using Explainable Machine Learning and Conformal Prediction.
 
 ## 1. Version 0.5 change log
 
-This version updates the v0.4-draft protocol with the supplied four-dataset timing review v1.1 and reconciled workspace snapshots, while retaining the existing method settings and open gates.
+Protocol v0.5 freezes the method settings and approved retrospective scope recorded on 2026-12-05. Approval is documented in `EstiCalibre_Protocol_v0.5_Decision_Log.md` and the user-supplied decision record preserved under `docs/data_dictionaries/references/`.
 
 1. Adds an explicit dataset-level licensing and rights-clearance gate. A public download or a paper's licence is not assumed to license a separate machine-readable dataset.
 2. Clarifies Kitchenham's estimation process: the paper describes multiple estimates, one estimate selected as the basis of the client contract/budget, and focuses on the first estimate agreed with the client. The data were collected at various points in the project lifecycle; the paper does not provide a per-row timestamp for the `First.estimate` field in the public mirror.
@@ -21,19 +21,21 @@ This version updates the v0.4-draft protocol with the supplied four-dataset timi
 10. Publishes a new consolidated 85-record provenance ledger: the 75 reviewed core fields (including the Desharnais mirror-added `id`) plus 10 separate Kitchenham fields. Kitchenham remains outside the v1.1 review and on hold.
 11. Records the v1.2 documentary feature-timing signoff: review complete, 75 fields classified, and still zero strict ex-ante approvals; this is not approval of any predictor.
 12. Adds byte-identity checks for the selected China and NASA93 files against the pinned DASE variants, plus the Desharnais sentinel and function-point reconciliation. COCOMO81 Zenodo evidence is recorded as a lead only; its exact-file scope and rights remain unresolved.
+13. Records Menzies et al. (2007) as strong published public-domain characterization evidence for the 63-project COC81/Unbox source, without treating it as a formal rights grant or clearing the DASE/local derivative.
+14. Freezes 11 retrospective panels across China, NASA93, and Desharnais. COCOMO81 and DES-S2 are excluded; the exact 88 approved dataset/panel/feature entries are in `EstiCalibre_Approved_Retrospective_Feature_Matrix_v1.0.csv`.
+15. Records schema-only preparation QA and verified Desharnais sentinel handling; authorizes model fitting and confirmatory scoring for approved panels, subject to the test-result handling rule in the decision log.
 
 ## 2. Scope and analysis tracks
 
 ### 2.1 Core benchmark scope
 
-The four core datasets remain independent retrospective software-effort benchmarks:
+The source collection contains four core candidate datasets; the frozen v0.5 confirmatory scope includes three:
 
 - China
 - NASA93
-- COCOMO81
 - Desharnais
 
-Do not pool the four datasets. Their project populations, predictor definitions, collection processes, and effort units differ.
+COCOMO81 is excluded from v0.5 while its rights and source-version gates remain open. Do not pool the three approved datasets. Their project populations, predictor definitions, collection processes, and effort units differ.
 
 ### 2.2 Separate Kitchenham track
 
@@ -118,7 +120,7 @@ Do not redistribute raw, cleaned, or transformed copies unless the applicable te
 |---|---|---|---|
 | China | Local `china.arff` is byte-identical to DASE `chinaOriginal.arff` at the pinned commit; the study includes China in its four-dataset CC0 statement. Zenodo 268446 also displays CC BY 4.0. | `ANALYSIS CLEARED FOR EXACT FILE; ATTRIBUTION REQUIRED` | Preserve variant identity; cite the DASE commit and Zenodo creator/DOI. Do not extend this to other China variants. |
 | NASA93 | Local `nasa93.arff` is byte-identical to pinned DASE `nasa93.arff`; its MD5 matches the exact file listed on Zenodo 268419, which displays CC BY 4.0. | `LICENSE IDENTIFIED - ATTRIBUTION REQUIRED` | Preserve a dated metadata snapshot/export; cite the dataset creator and exact `nasa93.arff` variant; do not substitute `nasa93-dem.arff`. |
-| COCOMO81 | The selected GitHub mirror has no root `LICENSE`; a content-identical first numeric block exists in DASE's pinned `coc81_1_1.arff` under its root CC0 1.0 declaration. The cited study's CC0 statement does not list COCOMO81, and the DASE file records third-party source/transcription/donation/correction history; authority over all upstream/database rights is unverified. | `HOLD - UPSTREAM RIGHTS AUTHORITY UNVERIFIED` | Obtain maintainer confirmation or an authoritative upstream rights basis before empirical use or publication of derived results |
+| COCOMO81 | The selected GitHub mirror has no root `LICENSE`; the DASE first numeric block matches all 63x19 local cells under its root CC0 declaration. Menzies et al. (2007) identifies the 63-project Unbox COC81 source and describes COC81/NASA93 as a public-domain COCOMO-style data source. This is strong published characterization evidence, but does not formally establish authority for every upstream right or derivative. Zenodo CC BY 4.0 is limited to the separately listed `coc81-dem.arff` until its exact scope is established. | `HOLD - STRONG PUBLISHED PUBLIC-DOMAIN CHARACTERIZATION; RIGHTS SCOPE NOT FORMALLY CONFIRMED` | Record direct rights confirmation or an approved institutional/legal determination; otherwise explicitly exclude COCOMO81 from the approved analysis scope |
 | Desharnais | The DASE snapshot at commit `37945fbc20797ce85327dec10591051d7c0a1f6f` has a root CC0 1.0 `LICENSE`; the cited 2026 study explicitly names Desharnais among the DASE-retrieved CC0 datasets. Its `desharnais_1_1.arff` (81x12) matches all local CSV data after dropping redundant `id` (= `Project`). | `DASE CC0 DECLARED - ANALYSIS AND DERIVED RESULTS CLEARED; UPSTREAM RIGHTS CAVEAT` | Cite the DASE commit and PROMISE provenance. Retain the 80-row README discrepancy and do not overstate independent title-chain verification. |
 | Kitchenham | The 2002 journal article states CC BY-NC-ND for the article. No separate licence for `kitchenham.arff` or the underlying CSC project records has been verified | `HOLD - DATASET REUSE TERMS UNVERIFIED` | Do not calculate new metrics from the mirror until an authoritative dataset licence or written permission is established |
 
@@ -210,7 +212,7 @@ Rules:
 - Predictive accuracy, correlation, or model feature importance cannot establish when a field was measured.
 - Dataset publication date, upload date, study year, project completion year, and a field name are not substitutes for predictor measurement timestamps.
 
-At v0.5, the strict ex-ante primary feature set remains empty for China, NASA93, COCOMO81, and Desharnais. The completed review and field-level decisions are in `docs/data_dictionaries/feature_timing_review_v1.1.md`, `docs/data_dictionaries/feature_timing_register_v1.1.csv`, and the documentary signoff supplied as `docs/data_dictionaries/references/EstiCalibre_Feature_Timing_Signoff_v1.2-supplied.md`; the consolidated 85-record ledger is `EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register_v1.1.csv`. The 75 reviewed core fields have no strict ex-ante approvals; the 10 Kitchenham records are outside this review and remain on hold. Any later model run using candidate fields without timing proof must be labelled as a retrospective benchmark experiment with an explicit availability assumption.
+At v0.5, no strict ex-ante predictor set is approved for any dataset. The frozen retrospective panels do not change that status. The completed review and field-level decisions are in `docs/data_dictionaries/feature_timing_review_v1.1.md`, `docs/data_dictionaries/feature_timing_register_v1.1.csv`, and the documentary signoff supplied as `docs/data_dictionaries/references/EstiCalibre_Feature_Timing_Signoff_v1.2-supplied.md`; the consolidated 85-record ledger is `EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register_v1.1.csv`. The 75 reviewed core fields have no strict ex-ante approvals; the 10 Kitchenham records are outside this review and remain on hold. Any later model run using candidate fields without timing proof must be labelled as a retrospective benchmark experiment with an explicit availability assumption.
 
 ## 8. Dataset-specific candidate features and sensitivities
 
@@ -254,7 +256,20 @@ These are exploratory candidate representations only. None is approved as a stri
 - `PointsNonAdjust = Transactions + Entities` for all 81 rows. Candidate `PointsAjust = PointsNonAdjust * (0.65 + 0.01 * Adjustment)` agrees within 0.51 of the stored integer for 80/81 rows. Project 66 stores 309 versus candidate 310.62 (residual -1.62); preserve the source value, flag the anomaly, and do not recalculate it.
 - The collection README's 80-row statement remains a source discrepancy, but the selected 81-row content is cross-verified against DASE/PROMISE. Keep predictor timing unresolved.
 
-## 9. Primary models and outcomes for the four retrospective benchmarks
+### 8.5 Frozen retrospective feature panels
+
+The approved feature plan is `EstiCalibre_Approved_Retrospective_Feature_Plan_v1.0.md`; exact feature membership is `EstiCalibre_Approved_Retrospective_Feature_Matrix_v1.0.csv`. The 11 approved panels contain 88 dataset/panel/feature entries. All panels use stored historical values and must be labelled retrospective; they confer no strict ex-ante approvals. COCOMO81 and DES-S2 are excluded from frozen v0.5.
+
+| Dataset | Main panel | Alternative/sensitivity panels | Preparation status |
+|---|---|---|---|
+| China | **CHN-R1:** `AFP` | CHN-R2, CHN-S1a, CHN-S1b | Approved under v0.5 |
+| NASA93 | **NASA-R1:** mode, 15 categorical COCOMO-I ratings, `equivphyskloc` | NASA-S1, NASA-S2 | Approved under v0.5 |
+| Desharnais | **DES-R1:** `PointsNonAdjust`, `Adjustment`, `Language` | DES-R2, DES-S1-CC (77 complete cases), DES-S1-IMP (81 rows; fold-contained imputation) | Approved under v0.5 |
+| COCOMO81 | None | COC-R1, COC-S1, COC-S2 excluded | Out of scope; rights/version gates remain open |
+
+Common controls: exclude identifiers, targets, productivity ratios, and disallowed post-outcome fields; use one-hot encoding for nominal categories; fit imputation/scaling within proper-fit folds; record panel ID, source hash, row IDs, transforms, and seed in each run manifest. The frozen decision log defines the test-result handling rule.
+
+## 9. Primary models and outcomes for the three approved retrospective benchmarks
 
 ### 9.1 Point models
 
@@ -330,7 +345,7 @@ Within each outer repetition, hold calibration and test rows fixed. Use the full
 
 - China: component-size versus aggregate `AFP`; `Added`, `Changed`, and `Deleted` timing-unverified sensitivity only; exclude effort-derived ratios and identifiers.
 - NASA93: candidate project descriptors and COCOMO ratings; examine `equivphyskloc` only as recorded-size sensitivity pending timing evidence.
-- COCOMO81: compare one-hot multiplier categories with documented numeric multipliers; examine `loc` as recorded-size sensitivity pending timing evidence.
+- COCOMO81 sensitivity panels are excluded from v0.5; no COCOMO81-derived analysis or results are authorized under this freeze.
 - Desharnais: compare imputation versus complete cases and component versus aggregate Function Point representations; exclude `Length` from ex-ante scenarios.
 - All datasets: raw effort versus `log1p` target modelling; inverse-transform and score in original units.
 - Review duplicates, near-duplicates, distributions, outliers, and data quality. Do not automatically remove valid large projects.
@@ -394,59 +409,50 @@ Do not mistake the uploaded Renzo Pomodoro CSV for the SiP data. They have diffe
 
 ### Data and rights
 
-- [ ] Confirm exact raw-file versions, checksums, targets, units, and row counts for all four core datasets.
-- [x] Obtain and basic-audit the selected NASA93 `nasa93.arff` snapshot (93 rows, 24 attributes; hash recorded in the source register and this protocol); this is not a complete semantic/rights audit.
-- [x] Document the Desharnais mirror README's 80-row statement against the selected 81-row CSV; verify all 81x12 data cells against pinned DASE/PROMISE after dropping redundant `id`, and retain all raw rows.
-- [x] Independently cross-check project 32 DATA/CPLX (`1.08`/`0.85`) against Kelly (1993), Appendix A, a transcription attributed to Boehm (1981, p. 496); this is not direct primary-source verification or full-file authentication.
-- [ ] Establish exact-file COCOMO81 provenance and reuse rights before confirmatory analysis.
-- [x] Record the CC BY 4.0 Rights metadata for the selected China Zenodo record and preserve attribution requirements.
-- [x] Record the CC BY 4.0 Rights metadata for the selected NASA93 Zenodo record and preserve attribution requirements.
-- [ ] Record an authoritative licence or written permission basis for COCOMO81.
-- [x] Record the DASE root CC0 1.0 declaration and the study's explicit CC0 statement for Desharnais; document the 81x12 content match to the local CSV and retain the upstream-rights caveat. This is a source-record decision, not independent title-chain verification.
-- [x] Verify the local China and NASA93 selected files byte-for-byte against the named DASE variants; preserve exact variant and attribution decisions in `docs/data_dictionaries/licensing_review.md`.
-- [x] Keep Kitchenham excluded from calculations until rights for the separate ARFF/mirror or original dataset are established.
-- [x] Do not redistribute any raw or transformed dataset without permission under the applicable terms.
+- [x] Freeze exact raw-file versions, checksums, targets, units, and row counts for the approved three-dataset scope (China, NASA93, Desharnais); record all five local candidate snapshots in `source_register.csv`.
+- [x] Record the selected NASA93 `nasa93.arff` exact-file identity and CC BY 4.0 attribution requirements.
+- [x] Verify the selected Desharnais 81x12 data against DASE/PROMISE after dropping redundant `id`; preserve the raw 81-row source and document the 80-row README discrepancy.
+- [x] Record the Desharnais 1988 working bibliography year and disclose the DASE 1989 header discrepancy; primary UQAM verification is pending and is not an execution gate.
+- [x] Exclude COCOMO81 from v0.5 because rights-holder scope and direct Project 32 source-version verification are unresolved; do not interpret exclusion as rights clearance.
+- [x] Record the China/NASA93 selected-file rights and exact variant decisions in the licensing review.
+- [x] Record Desharnais DASE CC0 source basis and upstream-rights caveat.
+- [x] Keep Kitchenham on hold and exclude it from v0.5 computations.
+- [x] Do not redistribute raw or transformed datasets unless applicable terms permit it.
 
 ### Temporal provenance and feature roles
 
-- [x] Review and document the 75 core-dataset field records in timing review v1.1/v1.2; zero strict ex-ante approvals. The v1.2 signoff closes documentary review only and grants no predictor approvals. The 10 Kitchenham records remain outside scope and on hold.
-- [x] Record source-supported definitions and timing decisions; leave unresolved any measurement timing the sources do not establish.
-- [x] Keep unknown timing as `UNRESOLVED`; do not infer timing from predictive performance.
-- [x] Approve strict ex-ante primary feature roles only where evidence supports availability at the stated prediction time (none currently qualify).
-- [x] Label any use of unverified features as retrospective benchmark analysis, not strict ex-ante estimation.
+- [x] Complete and record the 75-field documentary timing review; strict ex-ante predictors approved: zero.
+- [x] Approve the exact 11 retrospective panels for China, NASA93, and Desharnais in `EstiCalibre_Approved_Retrospective_Feature_Plan_v1.0.md` and matrix v1.0.
+- [x] Label every result retrospective; do not claim project-start availability or operational ex-ante prediction.
+- [x] Preserve aggregate/component alternatives as separate panels and exclude target-derived or post-outcome fields.
+- [x] Keep DES-S2 excluded until the `PointsAjust` formula/source issue is resolved; preserve Project 66's stored value.
+- [x] Keep all COCOMO81 panels excluded under v0.5.
 
 ### Kitchenham-specific gates
 
-- [ ] Verify dataset reuse terms before computing the paired estimate metrics.
-- [x] Preserve all 145 rows in the main descriptive comparison; include project 102 exclusion only as the prespecified sensitivity if the analysis is authorized.
-- [x] Keep the first-estimate-versus-actual analysis descriptive/paired; do not fit an independent model or prediction interval from one estimate per project.
-- [ ] Resolve the paper/mirror completion-date label discrepancy before treating any completion date as actual.
-- [ ] Verify actual-duration day-count and endpoint conventions before constructing any actual-end-date proxy or chronological split.
+- [x] Keep dataset reuse terms unresolved and paired metrics on hold.
+- [x] Preserve the date-label discrepancy and duration-convention uncertainty; do not conduct Kitchenham chronology or estimate-versus-actual calculations under this freeze.
 
 ### Experimental freeze
 
-- [x] Research questions and model families documented.
-- [x] Repetition, subsampling, and split-count rules recorded.
-- [x] Hyperparameter grids and inner resampling specified.
-- [x] Metric definitions, interval score, and NMIW denominator specified.
-- [x] Paired inference and Holm adjustment specified.
-- [ ] Protocol version/date recorded and approved before confirmatory test-result inspection.
-- [ ] Confirmatory execution authorized after all applicable data, rights, and feature gates are passed.
+- [x] Research questions, model families, split seeds/counts, tuning grids, interval methods, metrics, inference, and sensitivity rules are specified in v0.5.
+- [x] Dataset-specific panel configurations match the approved matrix, preserve row IDs, and keep preprocessing within proper-fit folds.
+- [x] Protocol v0.5 and its 2026-12-05 approval decision are recorded.
+- [x] Authorize confirmatory retrospective fitting, tuning, calibration, and scoring for the 11 approved panels only.
+- [x] Complete all fitting, tuning, and calibration work before opening/reviewing test-result tables; do not use test results to change the frozen design.
 
-## 19. Current execution status
+## 19. Frozen execution status
 
-- No predictive models have been fitted under this protocol.
-- No confirmatory test metrics have been calculated.
-- Five local candidate raw files (China, NASA93, COCOMO81, Desharnais, and Kitchenham) are present and their hashes match `source_register.csv`; this is not a complete data-quality or rights audit. Desharnais content is cross-verified against the pinned DASE 81x12 source after dropping the redundant CSV `id`; its DASE CC0 source-record basis clears analysis and derived-result publication with an upstream-rights caveat. COCOMO81 remains gated pending upstream authority for the DASE CC0 declaration.
-- Kitchenham's original 2002 paper has been reviewed, but the separate mirror/dataset reuse terms remain unverified; Kitchenham empirical calculations remain blocked.
-- Strict ex-ante primary feature sets remain unapproved for all four core datasets.
-- The v1.1/v1.2 timing review covers 75 fields across the four core datasets, approves zero strict ex-ante predictors, and is merged into the 85-record consolidated ledger. The v1.2 signoff completes documentary classification only. The original 84-record ledger remains unchanged.
-- China and NASA93 local files are byte-identical to their selected pinned DASE variants. China has the DASE study's CC0 source-record basis and Zenodo CC BY 4.0 record; NASA93's exact MD5 matches the Zenodo CC BY 4.0 `nasa93.arff` file. Rights decisions remain variant-specific.
-- Desharnais has five experience sentinels in four projects and 77 complete cases. The `PointsAjust` candidate formula anomaly for Project 66 is recorded; the source value is retained. See the reconciliation in section 8.4 and `docs/data_dictionaries/licensing_review.md`.
-- Zenodo 268424 lists `coc81-dem.arff` under CC BY 4.0, but its schema differs from the selected local COCOMO81 file and no complete exact-file comparison or rights-scope determination is complete. COCOMO81 remains on hold.
+- Protocol v0.5 is frozen for China, NASA93, and Desharnais; the approved matrix has 11 panels and 88 field entries.
+- COCOMO81 and DES-S2 are excluded. Kitchenham remains on hold; ISBSG remains deferred.
+- Strict ex-ante primary feature sets remain unapproved; all authorized runs are retrospective.
+- Desharnais raw n=81 is preserved. DES-S1-CC uses 77 complete rows; DES-S1-IMP uses all 81 with fold-contained imputation. The sentinel-recoded local copy is git-ignored and reproducible from raw data/config.
+- No predictive models have been fitted and no confirmatory metrics have been calculated at the time of this freeze.
+- The test-result handling rule above remains in effect throughout execution.
 
-The protocol is intentionally conservative. It separates what the source documentation establishes from unresolved file licensing, measurement-timing, and chronology questions. Any change to these decisions must be recorded in a new protocol version before confirmatory results are inspected.
+---
 
+**Protocol v0.5 is frozen.** Any change to approved datasets, panels, features, tuning, splits, calibration, or metrics requires a versioned protocol amendment before affected test-result tables are reviewed.
 ## 20. References and source records
 
 1. Kitchenham, B., Pfleeger, S. L., McColl, B., and Eagan, S. (2002). *An empirical study of maintenance and development estimation accuracy*. Journal of Systems and Software, 64(1), 57-77. https://doi.org/10.1016/S0164-1212(02)00021-3. See especially Sections 2-3 and Table 19 for the estimation process, variable timing, and actual versus estimated field descriptions.
@@ -454,7 +460,7 @@ The protocol is intentionally conservative. It separates what the source documen
 3. Fang Hon Yun. (2010). *China: Effort Estimation Dataset*. Zenodo. https://doi.org/10.5281/zenodo.268446.
 4. Menzies, T., Port, D., Chen, Z., Hihn, J., and Stukes, S. (2005). *Validation Methods for Calibrating Software Effort Models*. NASA93 source citation as listed by tera-PROMISE. https://openscience.us/repo/effort/cocomo/nasa93.html.
 5. Boehm, B. W. (1981). *Software Engineering Economics*. Prentice-Hall. COCOMO81 historical source; see also Zenodo record https://doi.org/10.5281/zenodo.268424 and tera-PROMISE https://openscience.us/repo/effort/cocomo/coc81.html.
-6. Desharnais, J.-M. (1988/1989, year discrepancy unresolved). *Analyse Statistique de la Productivite des Projets de Developpement en Informatique a Partir de la Technique des Points de Fonction*. MSc thesis, Universite du Quebec a Montreal; DASE header cites 1989 while the Derek Jones README cites 1988; repository mirror: https://github.com/Derek-Jones/Software-estimation-datasets/blob/main/Desharnais.csv.
+6. Desharnais, J.-M. (1988, preferred working year; DASE header cites 1989, primary UQAM verification pending). *Analyse Statistique de la Productivite des Projets de Developpement en Informatique a Partir de la Technique des Points de Fonction*. MSc thesis, Universite du Quebec a Montreal; DASE header cites 1989 while the Derek Jones README cites 1988; repository mirror: https://github.com/Derek-Jones/Software-estimation-datasets/blob/main/Desharnais.csv.
 7. Derek Jones, *Software-estimation-datasets* repository and README: https://github.com/Derek-Jones/Software-estimation-datasets. Treat this as a dataset collection/mirror, not a blanket licence for every included file.
 8. SiP task dataset licence (optional out-of-scope resource): https://github.com/Derek-Jones/SiP_dataset/blob/master/LICENSE.md.
 9. Zenodo help, licences and rights: https://help.zenodo.org/docs/deposit/describe-records/licenses/ and https://support.zenodo.org/help/en-gb/2-content/21-can-i-get-permission-to-use-a-specific-record.
@@ -463,10 +469,12 @@ The protocol is intentionally conservative. It separates what the source documen
 12. Rodríguez, D., and Dolado, J. *DASE: Data analysis in software engineering (book and dataset repository)*. DASE commit `37945fbc20797ce85327dec10591051d7c0a1f6f`; root CC0 1.0 declaration. The Desharnais file is used as the canonical source record after exact content comparison with the local CSV; COCOMO81 remains rights-gated pending upstream-authority confirmation. https://github.com/danrodrgar/DASE/tree/37945fbc20797ce85327dec10591051d7c0a1f6f.
 13. Ihsine, A., and Ihsine, S. (2026). *When Does Combining Software-Effort Estimates Help? Evidence from Four Public Project Datasets*. arXiv:2611.06948. Its availability statement identifies four DASE CC0 datasets, including China and Desharnais but not COCOMO81. https://doi.org/10.48550/arXiv.2611.06948.
 14. Zenodo record 268424, `coc81-dem.arff`, CC BY 4.0 metadata and file listing; exact scope for the selected COCOMO81 CSV remains unresolved. https://zenodo.org/records/268424.
+15. Menzies, T., Jalali, O., Hihn, J., Baker, D., and Lum, K. (2007). *Software Effort Estimation and Conclusion Stability*. Appendix A identifies 63-row COC81 as sourced from Boehm (1981), pp. 496–497, gives the Unbox URL, and characterizes the COC81/NASA93 pair as a public-domain COCOMO-style data source. This is published characterization evidence, not a formal license/rightsholder grant. https://citeseerx.ist.psu.edu/document?doi=2de9231bb09a00f6d4b9fda5abdfb5d5f416658a&repid=rep1&type=pdf.
+16. Feizpour, E., Tahayori, H., and Sami, A. (2023). *CoBRA without experts: New paradigm for software development effort estimation using COCOMO metrics*. Its data-availability statement distinguishes Unbox `COC81` from Zenodo `Coc81-dem`. https://doi.org/10.1002/smr.2569.
 
 ---
 
-**Protocol v0.5-draft ends here.** Confirmatory execution remains blocked until the required data-rights, raw-file provenance, and feature-role gates are closed.
+**Protocol v0.5 is frozen for the approved three-dataset, 11-panel retrospective study. COCOMO81 and DES-S2 are excluded.**
 
 
 

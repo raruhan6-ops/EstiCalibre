@@ -1,0 +1,67 @@
+dataset: desharnais
+panel_id: DES-S1-IMP
+analysis_track: retrospective
+protocol_version: '0.5'
+panel_approval_status: approved
+feature_set_status: approved_retrospective
+primary_features_approved: false
+feature_timing_status: RETROSPECTIVE ONLY ? approved panel; stored historical timing
+  not established
+status: approved
+file: data/raw/desharnais.csv
+target: Effort
+unit: person-hours
+source_rows_expected: 81
+rows_expected: 81
+row_id_column: Project
+primary_features:
+- PointsNonAdjust
+- Adjustment
+- Language
+- TeamExp
+- ManagerExp
+categorical_features:
+- Language
+excluded:
+  id: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Project: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  YearEnd: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Length: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Transactions: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Entities: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  PointsAjust: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+missing_value_rules:
+  TeamExp:
+    sentinel: -1
+    replace_with: null
+  ManagerExp:
+    sentinel: -1
+    replace_with: null
+provenance_register: source_register.csv
+approved_panel_matrix: EstiCalibre_Approved_Retrospective_Feature_Matrix_v1.0.csv
+feature_plan_file: EstiCalibre_Approved_Retrospective_Feature_Plan_v1.0.md
+target_transform_sensitivity:
+- raw
+- log1p
+outer_seeds:
+- 1001
+- 1002
+- 1003
+- 1004
+- 1005
+- 1006
+- 1007
+- 1008
+- 1009
+- 1010
+outer_split:
+  fit_pool_fraction: 0.6
+  calibration_fraction: 0.2
+  test_fraction: 0.2

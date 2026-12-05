@@ -10,7 +10,7 @@ import pandas as pd
 import yaml
 from sklearn.model_selection import GridSearchCV, KFold
 
-from .data import load_dataset, normalize_missing_values, validate_dataset
+from .data import apply_row_filter, load_dataset, normalize_missing_values, validate_dataset
 from .diagnostics import data_quality_report
 from .experiments import (
     build_run_manifest,
@@ -50,8 +50,19 @@ def run_dataset(
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     if not isinstance(config, dict):
         raise ValueError(f"Dataset config must contain a YAML mapping: {config_path}")
-    approved = bool(config.get("primary_features_approved", False))
-    feature_set_approved = config.get("feature_set_status") == "approved"
+    analysis_track = str(config.get("analysis_track", "strict_ex_ante"))
+    strict_approved = (
+        analysis_track == "strict_ex_ante"
+        and bool(config.get("primary_features_approved", False))
+        and config.get("feature_set_status") == "approved"
+    )
+    retrospective_approved = (
+        analysis_track == "retrospective"
+        and config.get("panel_approval_status") == "approved"
+        and config.get("feature_set_status") == "approved_retrospective"
+        and config.get("primary_features_approved") is False
+    )
+    approved = strict_approved or retrospective_approved
     dataset = str(config["dataset"])
     experiment = None
     experiment_path = Path(experiment_config) if experiment_config else None
@@ -64,8 +75,8 @@ def run_dataset(
         if experiment.get("status") not in {"draft", "approved"}:
             raise ValueError("Experiment config status must be draft or approved")
     if not allow_unapproved_features:
-        if not approved or not feature_set_approved:
-            raise ValueError("Confirmatory run blocked: strict-primary feature set has not been approved")
+        if not approved:
+            raise ValueError("Confirmatory run blocked: configured analysis track/panel has not been approved")
         readiness = build_readiness_report([config_path])
         dataset_status = readiness["datasets"][0]
         blockers = list(dataset_status.get("blockers", []))
@@ -76,7 +87,11 @@ def run_dataset(
         if blockers:
             raise ValueError("Confirmatory run blocked: " + "; ".join(blockers))
     if seeds is None:
-        configured_seeds = experiment.get("outer_split", {}).get("seeds") if experiment else None
+        configured_seeds = (
+            experiment.get("outer_split", {}).get("seeds")
+            if experiment
+            else config.get("outer_seeds")
+        )
         seeds = tuple(configured_seeds or range(1001, 1011))
     target = str(config["target"])
     source = Path(config["file"])
@@ -88,8 +103,21 @@ def run_dataset(
         raise ValueError("Feature config includes the target or a field marked excluded")
 
     frame, declared_types = load_dataset(source)
+    source_rows = int(len(frame))
+    source_rows_expected = config.get("source_rows_expected")
+    if source_rows_expected is not None and source_rows != int(source_rows_expected):
+        raise ValueError(f"Source row count is {source_rows}; expected {source_rows_expected}")
     sentinel_rules = config.get("missing_value_rules", {})
     frame, sentinel_counts = normalize_missing_values(frame, sentinel_rules)
+    frame, row_filter_info = apply_row_filter(
+        frame,
+        config.get("row_filter"),
+        row_id_column=config.get("row_id_column"),
+    )
+    row_id_column = config.get("row_id_column")
+    if row_id_column and row_id_column not in frame.columns:
+        raise ValueError(f"Configured row ID column {row_id_column!r} is absent from the analysis data")
+    row_ids = frame[row_id_column].astype(str).tolist() if row_id_column else [str(i) for i in range(len(frame))]
     validation = validate_dataset(
         frame,
         target=target,
@@ -145,6 +173,7 @@ def run_dataset(
         if not match.empty:
             provenance = match.iloc[0].where(pd.notna(match.iloc[0]), None).to_dict()
     split_rows = []
+    panel_id = config.get("panel_id")
     for split in splits:
         condition_metadata = _condition_metadata(split)
         for name, indices in (("fit", split.fit), ("calibration", split.calibration), ("test", split.test)):
@@ -155,13 +184,19 @@ def run_dataset(
                     **condition_metadata,
                     "partition": name,
                     "row_position": int(index),
+                    "row_id": row_ids[int(index)],
+                    "panel_id": panel_id,
                 }
                 for index in indices
             )
-    exploratory = not approved or not feature_set_approved or bool(experiment and experiment.get("status") != "approved")
-    notes = "EXPLORATORY: dataset feature roles or experiment protocol are not approved." if exploratory else "Confirmatory configuration."
+    exploratory = not approved or bool(experiment and experiment.get("status") != "approved")
+    notes = "EXPLORATORY: analysis panel or experiment protocol is not approved." if exploratory else "Approved retrospective configuration; not strict ex-ante."
     manifest = build_run_manifest(
-        experiment=str(experiment.get("experiment")) if experiment else "primary_model_comparison",
+        experiment=(
+            str(experiment.get("experiment"))
+            if experiment
+            else f"{panel_id or 'primary_model_comparison'}_retrospective"
+        ),
         dataset=dataset,
         source_file=source,
         config_file=config_path,
@@ -176,6 +211,15 @@ def run_dataset(
     manifest["feature_set"] = features
     manifest["categorical_features"] = categorical
     manifest["exploratory"] = exploratory
+    manifest["analysis_track"] = analysis_track
+    manifest["protocol_version"] = config.get("protocol_version")
+    manifest["panel_id"] = panel_id
+    manifest["panel_approval_status"] = config.get("panel_approval_status")
+    manifest["strict_ex_ante_approved"] = bool(config.get("primary_features_approved", False))
+    manifest["source_rows"] = source_rows
+    manifest["analysis_rows"] = int(len(frame))
+    manifest["row_id_column"] = row_id_column
+    manifest["row_filter"] = row_filter_info
     manifest["nominal_coverages"] = [0.80, 0.90]
     manifest["split_counts"] = [split.counts() for split in splits]
     if experiment_path:
@@ -227,6 +271,8 @@ def run_dataset(
                 pred_test = predict_effort(fitted, X_test)
                 common = {
                     "dataset": dataset,
+                    "panel_id": panel_id,
+                    "analysis_track": analysis_track,
                     "outer_seed": split.seed,
                     "model": model_name,
                     "target_transform": transform_name,
@@ -239,6 +285,7 @@ def run_dataset(
                     {
                         **common,
                         "row_position": int(row),
+                        "row_id": row_ids[int(row)],
                         "actual": float(actual),
                         "prediction": float(prediction),
                     }
@@ -280,6 +327,7 @@ def run_dataset(
                         upper=hi,
                         actual=y_test,
                         row_positions=test_idx,
+                        row_ids=[row_ids[int(row)] for row in test_idx],
                         calibration=calibration,
                         width_normalizer=float(np.median(y_fit)),
                     )
@@ -316,6 +364,8 @@ def run_dataset(
             }
             common_q = {
                 "dataset": dataset,
+                "panel_id": panel_id,
+                "analysis_track": analysis_track,
                 "outer_seed": split.seed,
                 "model": "gradient_boosting_quantiles",
                 "target_transform": "raw",
@@ -333,6 +383,7 @@ def run_dataset(
                 upper=test_upper,
                 actual=y_test,
                 row_positions=test_idx,
+                row_ids=[row_ids[int(row)] for row in test_idx],
                 calibration=calibration_info,
                 width_normalizer=float(np.median(y_fit)),
             )
@@ -360,6 +411,7 @@ def run_dataset(
                 upper=cqr_upper,
                 actual=y_test,
                 row_positions=test_idx,
+                row_ids=[row_ids[int(row)] for row in test_idx],
                 calibration=cqr_info,
                 width_normalizer=float(np.median(y_fit)),
             )
@@ -392,6 +444,7 @@ def run_dataset(
         json_artifacts={
             "dataset_validation.json": validation,
             "sentinel_replacements.json": sentinel_counts,
+            "row_filter.json": row_filter_info,
             "fit_details.json": fit_details,
             "data_quality_report.json": data_quality_report(
                 frame,
@@ -416,6 +469,7 @@ def _append_intervals(
     upper: np.ndarray,
     actual: np.ndarray,
     row_positions: np.ndarray,
+    row_ids: Sequence[str],
     calibration: dict[str, Any],
     width_normalizer: float,
 ) -> None:
@@ -424,12 +478,13 @@ def _append_intervals(
         {
             **common_interval,
             "row_position": int(row),
+            "row_id": str(row_id),
             "actual": float(y),
             "lower": float(lo),
             "upper": float(hi),
             **calibration,
         }
-        for row, y, lo, hi in zip(row_positions, actual, lower, upper, strict=True)
+        for row, row_id, y, lo, hi in zip(row_positions, row_ids, actual, lower, upper, strict=True)
     )
     metric_rows.append(
         {

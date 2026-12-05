@@ -27,9 +27,13 @@ def feature_role_register(
         if column == target:
             role, decision, reason = "target", "include_as_outcome", "Configured target field"
             timing_status = "target"
+        elif column in primary and config.get("analysis_track") == "retrospective" and config.get("panel_approval_status") == "approved":
+            role, decision = "approved_retrospective_predictor", "include_in_named_retrospective_panel"
+            reason = f"Included by approved retrospective panel {config.get('panel_id')} under protocol v{config.get('protocol_version')}"
+            timing_status = "retrospective_only; not approved strict ex-ante"
         elif column in primary:
             role, decision = "candidate_predictor", "include_only_after_approval"
-            reason = "Listed as a candidate primary predictor; timing is not established by this config"
+            reason = "Listed as a candidate predictor; timing is not established by this config"
             field_timing = timing.get(column, {})
             timing_status = field_timing.get("status", "unresolved") if isinstance(field_timing, Mapping) else str(field_timing)
         elif column in sensitivity:
@@ -48,6 +52,8 @@ def feature_role_register(
         rows.append(
             {
                 "dataset": config.get("dataset"),
+                "panel_id": config.get("panel_id"),
+                "analysis_track": config.get("analysis_track", "strict_ex_ante"),
                 "column": column,
                 "role": role,
                 "decision": decision,

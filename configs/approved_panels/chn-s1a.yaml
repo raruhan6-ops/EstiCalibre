@@ -1,0 +1,73 @@
+dataset: china
+panel_id: CHN-S1a
+analysis_track: retrospective
+protocol_version: '0.5'
+panel_approval_status: approved
+feature_set_status: approved_retrospective
+primary_features_approved: false
+feature_timing_status: RETROSPECTIVE ONLY ? approved panel; stored historical timing
+  not established
+status: approved
+file: data/raw/china.arff
+target: Effort
+unit: person-hours
+source_rows_expected: 499
+rows_expected: 499
+row_id_column: ID
+primary_features:
+- AFP
+- Added
+- Changed
+- Deleted
+categorical_features: []
+excluded:
+  ID: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Input: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Output: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Enquiry: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  File: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Interface: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  PDR_AFP: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  PDR_UFP: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  NPDR_AFP: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  NPDU_UFP: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Resource: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Dev.Type: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  Duration: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+  N_effort: not included in this approved panel (identifier, target-derived, post-outcome,
+    or alternative representation)
+missing_value_rules: {}
+provenance_register: source_register.csv
+approved_panel_matrix: EstiCalibre_Approved_Retrospective_Feature_Matrix_v1.0.csv
+feature_plan_file: EstiCalibre_Approved_Retrospective_Feature_Plan_v1.0.md
+target_transform_sensitivity:
+- raw
+- log1p
+outer_seeds:
+- 1001
+- 1002
+- 1003
+- 1004
+- 1005
+- 1006
+- 1007
+- 1008
+- 1009
+- 1010
+outer_split:
+  fit_pool_fraction: 0.6
+  calibration_fraction: 0.2
+  test_fraction: 0.2

@@ -9,7 +9,7 @@ from typing import Any, Sequence
 import pandas as pd
 import yaml
 
-from .data import load_dataset, validate_dataset
+from .data import apply_row_filter, load_dataset, normalize_missing_values, validate_dataset
 from .experiments import sha256_file
 from .roles import feature_role_register
 
@@ -26,7 +26,8 @@ def build_readiness_report(
     protocol_path = Path(protocol_file)
     protocol_text = protocol_path.read_text(encoding="utf-8") if protocol_path.is_file() else ""
     unchecked = [line.strip() for line in protocol_text.splitlines() if line.strip().startswith("- [ ]")]
-    protocol_complete = bool(protocol_text) and not unchecked
+    protocol_frozen = "**Status:** FROZEN" in protocol_text
+    protocol_complete = bool(protocol_text) and protocol_frozen and not unchecked
 
     datasets = []
     for config_file in dataset_configs:
@@ -43,8 +44,21 @@ def build_readiness_report(
             continue
 
         dataset = str(config.get("dataset", ""))
+        analysis_track = str(config.get("analysis_track", "strict_ex_ante"))
+        retrospective_approved = (
+            analysis_track == "retrospective"
+            and config.get("panel_approval_status") == "approved"
+            and config.get("feature_set_status") == "approved_retrospective"
+        )
+        strict_approved = (
+            analysis_track == "strict_ex_ante"
+            and bool(config.get("primary_features_approved", False))
+            and config.get("feature_set_status") == "approved"
+        )
         entry.update({
             "dataset": dataset,
+            "analysis_track": analysis_track,
+            "panel_id": config.get("panel_id"),
             "target": config.get("target"),
             "unit": config.get("unit"),
             "primary_features_approved": bool(config.get("primary_features_approved", False)),
@@ -52,10 +66,35 @@ def build_readiness_report(
             "provenance_register": config.get("provenance_register"),
             "feature_timing_status": config.get("feature_timing_status", "unspecified"),
         })
-        if not entry["primary_features_approved"]:
-            blockers.append("primary feature roles/timing are not approved")
-        if config.get("feature_set_status") != "approved":
-            blockers.append("configured predictors are an unapproved candidate set, not a strict-primary feature set")
+        if analysis_track == "retrospective":
+            if not retrospective_approved:
+                blockers.append("retrospective panel is not explicitly approved")
+            if entry["primary_features_approved"]:
+                blockers.append("retrospective approval must not be represented as strict ex-ante approval")
+            if config.get("protocol_version") != "0.5":
+                blockers.append("retrospective panel is not pinned to frozen protocol v0.5")
+            matrix_path = Path(config.get("approved_panel_matrix", ""))
+            if not matrix_path.is_file():
+                blockers.append("approved retrospective panel matrix is missing")
+            else:
+                try:
+                    matrix = pd.read_csv(matrix_path)
+                    selected = matrix.loc[
+                        (matrix["dataset"].astype(str).str.casefold() == dataset.casefold())
+                        & (matrix["panel_id"].astype(str) == str(config.get("panel_id")))
+                    ]
+                    matrix_features = selected["feature"].astype(str).tolist()
+                    configured_features = list(config.get("primary_features", []))
+                    if not matrix_features:
+                        blockers.append("panel ID is not present in the approved matrix")
+                    elif matrix_features != configured_features:
+                        blockers.append("configured feature order/membership differs from the approved matrix")
+                    if not selected.empty and not selected["execution_status"].astype(str).str.contains("Approved under frozen protocol v0.5").all():
+                        blockers.append("panel matrix does not mark this panel approved under protocol v0.5")
+                except Exception as exc:
+                    blockers.append(f"approved panel matrix could not be inspected: {exc}")
+        elif not strict_approved:
+            blockers.append("strict ex-ante feature roles/timing are not approved")
         if config.get("status", "draft") != "approved":
             warnings.append("dataset config is still marked draft")
 
@@ -66,6 +105,19 @@ def build_readiness_report(
         else:
             try:
                 frame, _ = load_dataset(data_path)
+                raw_rows = len(frame)
+                source_expected = config.get("source_rows_expected")
+                if source_expected is not None and raw_rows != int(source_expected):
+                    blockers.append("source row count differs from source_rows_expected")
+                frame, sentinel_counts = normalize_missing_values(frame, config.get("missing_value_rules", {}))
+                frame, row_filter_info = apply_row_filter(
+                    frame,
+                    config.get("row_filter"),
+                    row_id_column=config.get("row_id_column"),
+                )
+                entry["source_rows"] = raw_rows
+                entry["row_filter"] = row_filter_info
+                entry["sentinel_replacements"] = sentinel_counts
                 entry["feature_roles"] = feature_role_register(config, list(frame.columns))
                 unclassified = [item["column"] for item in entry["feature_roles"] if item["role"] == "unclassified"]
                 if unclassified:
@@ -141,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", default=None, help="Optional JSON output path")
     parser.add_argument("--roles-out", default=None, help="Optional per-column feature-role CSV path")
     args = parser.parse_args(argv)
-    configs = args.configs or [str(path) for path in sorted(Path("configs/datasets").glob("*.yaml"))]
+    configs = args.configs or [str(path) for path in sorted(Path("configs/approved_panels").glob("*.yaml"))]
     report = build_readiness_report(configs, source_register=args.source_register, protocol_file=args.protocol)
     serialized = json.dumps(report, indent=2, sort_keys=True, default=str)
     if args.out:

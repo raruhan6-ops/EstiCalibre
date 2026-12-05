@@ -114,6 +114,55 @@ def normalize_missing_values(
     return result, counts
 
 
+def apply_row_filter(
+    frame: pd.DataFrame,
+    filter_spec: Mapping[str, Any] | None = None,
+    *,
+    row_id_column: str | None = None,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Apply a preregistered analysis-row filter and retain audit information.
+
+    Filtering is intentionally separate from raw loading and must be specified
+    by an approved panel config. ``complete_cases`` drops rows missing one or
+    more named fields, after configured sentinels have been normalized.
+    """
+    spec = dict(filter_spec or {})
+    method = spec.get("method", "none")
+    if method in (None, "none"):
+        return frame.copy(deep=True).reset_index(drop=True), {
+            "method": "none",
+            "rows_before": int(len(frame)),
+            "rows_after": int(len(frame)),
+            "rows_dropped": 0,
+            "dropped_row_ids": [],
+        }
+    if method != "complete_cases":
+        raise DatasetError(f"Unsupported row-filter method: {method!r}")
+    columns = list(spec.get("columns", []))
+    if not columns:
+        raise DatasetError("complete_cases row filter requires one or more columns")
+    absent = [column for column in columns if column not in frame.columns]
+    if absent:
+        raise DatasetError(f"Row filter refers to absent columns: {absent}")
+    if row_id_column and row_id_column not in frame.columns:
+        raise DatasetError(f"Configured row ID column {row_id_column!r} is absent")
+    keep = frame[columns].notna().all(axis=1)
+    dropped_ids = (
+        frame.loc[~keep, row_id_column].astype(str).tolist()
+        if row_id_column
+        else frame.index[~keep].astype(int).tolist()
+    )
+    result = frame.loc[keep].copy().reset_index(drop=True)
+    return result, {
+        "method": "complete_cases",
+        "columns": columns,
+        "rows_before": int(len(frame)),
+        "rows_after": int(len(result)),
+        "rows_dropped": int((~keep).sum()),
+        "dropped_row_ids": dropped_ids,
+    }
+
+
 def validate_dataset(
     frame: pd.DataFrame,
     *,
