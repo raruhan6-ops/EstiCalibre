@@ -15,7 +15,7 @@ An auditable research pipeline for retrospective effort prediction, prediction i
 </div>
 
 > [!IMPORTANT]
-> **The standard 11-panel v0.5 model batch is complete.** The separate China fit-data availability experiment specified in Section 11 has not been run, so the full frozen analysis plan is not yet complete. This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
+> **The standard 11-panel v0.5 model batch, the CHN-R1 Section 11 training-data availability experiment, and the 75-comparison primary-panel analysis are complete.** Training-size results remain descriptive. The paired inference was fixed after test outputs were inspected, so it is reported only as post hoc, familywise-adjusted inference—not prospective preregistration or untouched confirmatory evidence. This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
 
 ---
 
@@ -103,15 +103,15 @@ The frozen specification is [EstiCalibre Analysis Protocol v0.5](EstiCalibre_Ana
 ## Current status and results
 
 <details open>
-<summary><strong>Execution status: standard 11-panel batch completed; full v0.5 plan remains open</strong></summary>
+<summary><strong>Execution status: standard batch, Section 11, and primary paired analysis complete</strong></summary>
 
-A post-run audit checked run artifacts, source/configuration hashes, row filters, finite metrics and predictions, and interval bounds. It also found severe but finite `log1p` Linear/Ridge extrapolations in China and NASA93; original outputs remain unchanged. The China fit-fraction experiment is not present, and the exact panel scope still needs a decision. See the [execution review](docs/execution_review_v0.5.md) and [post-run audit](docs/post_run_audit_v0.5.md) for details.
+A post-run audit checked run artifacts, source/configuration hashes, row filters, finite metrics and predictions, and interval bounds. The CHN-R1 fit-fraction experiment followed the frozen Section 11 design with ten outer seeds and ten subsamples at each reduced fraction; its results are descriptive. The 75 primary-panel MAE contrasts use one global Holm adjustment; since the family was fixed after test outputs were inspected, the results are post hoc and familywise-adjusted. Extreme but finite `log1p` Linear/Ridge extrapolations occur in both standard and reduced-fit runs and are retained without upper clipping. See the [execution review](docs/execution_review_v0.5.md), [post-run audit](docs/post_run_audit_v0.5.md), [China training-availability report](docs/results/china_training_availability_v0.5.md), and [paired-inference report](docs/results/primary_paired_inference_v0.5.md).
 
 </details>
 
 ### Statistical interpretation
 
-The review does **not** report inferential significance claims. The frozen protocol specifies paired tests and Holm adjustment but does not fully enumerate the comparison family. Until that family is defined independently of the observed results, pairwise findings remain **descriptive**.
+The 75-test primary-panel family was fixed after the standard held-out results had been inspected. Results are **post hoc, familywise-adjusted inference**, not prospective preregistration or untouched confirmatory evidence. One global Holm adjustment retained 32 of 75 hypotheses at `alpha=0.05`; see the [paired-inference report](docs/results/primary_paired_inference_v0.5.md) and full [results table](docs/results/paired_primary_75_results_v0.5.csv). Secondary-panel and training-size comparisons remain descriptive.
 
 > [!NOTE]
 > Run outputs are excluded from Git by `.gitignore`. Keep the generated `outputs/experiments/` folders with the analysis workspace when reproducing or reviewing the saved results.

@@ -1,7 +1,9 @@
 """Gated repeated-holdout batch runner for the primary model comparison."""
 from __future__ import annotations
 
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -154,17 +156,34 @@ def run_dataset(
         if dataset.casefold() != "china":
             raise ValueError("Training-fraction experiment config currently supports China only")
         fit_config = experiment.get("fit_conditions", {})
+        configured_fractions = fit_config.get("fractions", (1.0, 0.75, 0.5, 0.25))
         splits = [
             condition
             for outer_split in outer_splits
             for condition in china_training_conditions(
                 outer_split,
-                fractions=fit_config.get("fractions", (1.0, 0.75, 0.5, 0.25)),
+                fractions=configured_fractions,
                 subsamples_per_reduced_fraction=fit_config.get("reduced_fraction_subsamples", 10),
             )
         ]
+        if experiment.get("reference_run_dir"):
+            reference_metadata = _verify_full_pool_reference(
+                experiment["reference_run_dir"],
+                config_path=config_path,
+                source_file=source,
+                panel_id=config.get("panel_id"),
+                features=features,
+                seeds=seeds,
+                outer_splits=outer_splits,
+                models=models,
+                include_log_target=include_log_target,
+                row_ids=row_ids,
+            )
+        else:
+            reference_metadata = None
     else:
         splits = outer_splits
+        reference_metadata = None
     source_register = Path("source_register.csv")
     provenance = {}
     if source_register.is_file():
@@ -191,6 +210,7 @@ def run_dataset(
             )
     exploratory = not approved or bool(experiment and experiment.get("status") != "approved")
     notes = "EXPLORATORY: analysis panel or experiment protocol is not approved." if exploratory else "Approved retrospective configuration; not strict ex-ante."
+    git_provenance = _git_provenance()
     manifest = build_run_manifest(
         experiment=(
             str(experiment.get("experiment"))
@@ -201,6 +221,7 @@ def run_dataset(
         source_file=source,
         config_file=config_path,
         random_seeds=seeds,
+        git_revision=git_provenance["commit"],
         notes=notes,
         source_metadata={
             **provenance,
@@ -216,6 +237,7 @@ def run_dataset(
     manifest["panel_id"] = panel_id
     manifest["panel_approval_status"] = config.get("panel_approval_status")
     manifest["strict_ex_ante_approved"] = bool(config.get("primary_features_approved", False))
+    manifest["git_provenance"] = git_provenance
     manifest["source_rows"] = source_rows
     manifest["analysis_rows"] = int(len(frame))
     manifest["row_id_column"] = row_id_column
@@ -225,6 +247,11 @@ def run_dataset(
     if experiment_path:
         manifest["experiment_config_file"] = str(experiment_path)
         manifest["experiment_config_sha256"] = sha256_file(experiment_path)
+        manifest["experiment_design"] = {
+            "descriptive_only": bool(experiment.get("descriptive_only", False)),
+            "post_results_plan_locked": bool(experiment.get("post_results_plan_locked", False)),
+            "reference_run": reference_metadata,
+        }
     run_dir = write_run_manifest(output_dir, manifest, index_rows=split_rows)
 
     predictions_rows: list[dict[str, Any]] = []
@@ -499,6 +526,154 @@ def _append_intervals(
             **calibration,
         }
     )
+
+
+def _verify_full_pool_reference(
+    reference_run_dir: str | Path,
+    *,
+    config_path: Path,
+    source_file: Path,
+    panel_id: str | None,
+    features: Sequence[str],
+    seeds: Sequence[int],
+    outer_splits: Sequence[Any],
+    models: Sequence[str],
+    include_log_target: bool,
+    row_ids: Sequence[str],
+) -> dict[str, Any]:
+    """Validate the saved primary-panel run before using it as the full-pool reference."""
+    reference_dir = Path(reference_run_dir)
+    manifest_path = reference_dir / "run_manifest.json"
+    split_path = reference_dir / "split_indices.csv"
+    prediction_path = reference_dir / "predictions.csv"
+    metric_path = reference_dir / "point_metrics.csv"
+    required = (manifest_path, split_path, prediction_path, metric_path)
+    missing = [str(path) for path in required if not path.is_file()]
+    if missing:
+        raise ValueError(f"Full-pool reference is missing required artifacts: {missing}")
+
+    reference = json.loads(manifest_path.read_text(encoding="utf-8"))
+    expected_source_sha = sha256_file(source_file)
+    expected_config_sha = sha256_file(config_path)
+    if reference.get("panel_id") != panel_id or panel_id != "CHN-R1":
+        raise ValueError("Full-pool reference must be the approved CHN-R1 panel")
+    if reference.get("source_sha256") != expected_source_sha:
+        raise ValueError("Full-pool reference source hash does not match the current source")
+    if reference.get("config_sha256") != expected_config_sha:
+        raise ValueError("Full-pool reference panel-config hash does not match the current config")
+    if reference.get("feature_set") != list(features):
+        raise ValueError("Full-pool reference feature set does not match the experiment panel")
+    if [int(value) for value in reference.get("random_seeds", [])] != [int(value) for value in seeds]:
+        raise ValueError("Full-pool reference outer seeds do not match the experiment")
+
+    saved_splits = pd.read_csv(split_path)
+    expected_splits = {int(split.seed): split for split in outer_splits}
+    for seed, expected in expected_splits.items():
+        saved_seed = saved_splits.loc[saved_splits["outer_seed"].astype(int) == seed]
+        for partition in ("fit", "calibration", "test"):
+            saved_rows = saved_seed.loc[saved_seed["partition"] == partition]
+            saved_positions = set(saved_rows["row_position"].astype(int))
+            expected_positions = set(map(int, getattr(expected, partition)))
+            if saved_positions != expected_positions:
+                raise ValueError(f"Full-pool reference {partition} positions differ for outer seed {seed}")
+            expected_ids = {str(row_ids[index]) for index in expected_positions}
+            saved_ids = set(saved_rows["row_id"].astype(str))
+            if saved_ids != expected_ids:
+                raise ValueError(f"Full-pool reference {partition} row IDs differ for outer seed {seed}")
+
+    transforms = {"raw", "log1p"} if include_log_target else {"raw"}
+    expected_combinations = {
+        (int(seed), str(model), transform)
+        for seed in seeds
+        for model in models
+        for transform in transforms
+    }
+    predictions = pd.read_csv(prediction_path)
+    pred_combinations = set(
+        predictions[["outer_seed", "model", "target_transform"]]
+        .drop_duplicates()
+        .itertuples(index=False, name=None)
+    )
+    if pred_combinations != expected_combinations:
+        raise ValueError("Full-pool reference prediction model/seed/scale combinations are incomplete or unexpected")
+    for seed, split in expected_splits.items():
+        expected_test_ids = {str(row_ids[int(index)]) for index in split.test}
+        for model in models:
+            for transform in transforms:
+                group = predictions.loc[
+                    (predictions["outer_seed"] == seed)
+                    & (predictions["model"] == model)
+                    & (predictions["target_transform"] == transform)
+                ]
+                if len(group) != len(expected_test_ids) or set(group["row_id"].astype(str)) != expected_test_ids:
+                    raise ValueError(f"Full-pool reference predictions do not match test rows: seed={seed}, {model}, {transform}")
+
+    metrics = pd.read_csv(metric_path)
+    metric_combinations = set(
+        metrics[["outer_seed", "model", "target_transform"]]
+        .drop_duplicates()
+        .itertuples(index=False, name=None)
+    )
+    if metric_combinations != expected_combinations:
+        raise ValueError("Full-pool reference point-metric combinations are incomplete or unexpected")
+
+    return {
+        "run_id": reference.get("run_id"),
+        "directory": str(reference_dir),
+        "manifest_sha256": sha256_file(manifest_path),
+        "split_indices_sha256": sha256_file(split_path),
+        "predictions_sha256": sha256_file(prediction_path),
+        "point_metrics_sha256": sha256_file(metric_path),
+        "source_sha256": expected_source_sha,
+        "panel_config_sha256": expected_config_sha,
+        "outer_seeds": [int(value) for value in seeds],
+        "verified_partitions": ["fit", "calibration", "test"],
+        "verified_model_scale_combinations": len(expected_combinations),
+    }
+
+
+def _git_provenance() -> dict[str, Any]:
+    """Capture repository identity and the exact dirty source/config snapshot for this run."""
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        branch = subprocess.check_output(
+            ["git", "branch", "--show-current"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain=v1"], text=True, stderr=subprocess.DEVNULL
+        )
+        diff = subprocess.check_output(
+            ["git", "diff", "HEAD", "--binary"], stderr=subprocess.DEVNULL
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return {"available": False}
+
+    digest = hashlib.sha256()
+    snapshot_paths = [Path("pyproject.toml"), Path("requirements.txt")]
+    for root in (Path("src/effort_estimation"), Path("configs")):
+        if root.exists():
+            snapshot_paths.extend(path for path in root.rglob("*") if path.is_file())
+    for path in sorted(set(snapshot_paths), key=lambda item: item.as_posix()):
+        digest.update(path.as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return {
+        "available": True,
+        "commit": commit,
+        "branch": branch,
+        "working_tree_state": "dirty" if status else "clean",
+        "status_porcelain": status.splitlines(),
+        "tracked_diff_sha256": hashlib.sha256(diff).hexdigest(),
+        "source_config_snapshot_sha256": digest.hexdigest(),
+        "dependency_files": {
+            str(path): sha256_file(path)
+            for path in (Path("requirements.txt"), Path("pyproject.toml"))
+            if path.is_file()
+        },
+    }
 
 
 def _condition_metadata(split: Any) -> dict[str, Any]:

@@ -96,11 +96,11 @@ Keep reusable logic in importable modules and expose batch commands through a CL
 
 ### Phase 6 — China training-data availability experiment
 
-**Work:** Use fixed outer test and calibration rows within each repetition. Vary only the proper model-fit sample, with prespecified fractions (initially 100%, 75%, 50%, 25% of the available fitting portion) and repeated recorded subsampling seeds. Apply all tuning and preprocessing within each reduced fit subset. Do not draw calibration or test rows into training. Keep all method comparisons paired on the same splits.
+**Work:** Use fixed outer test and calibration rows within each repetition. Vary only the proper model-fit sample, with 75%, 50%, and 25% fractions and ten recorded subsamples at each reduced size. The 100% condition is the existing full-pool CHN-R1 run, after source/configuration/split/prediction/metric identities are verified. Apply all tuning and preprocessing within each reduced fit subset. Do not draw calibration or test rows into training. Keep all method comparisons paired on the same splits. User decision dated 2026-12-05 limits the experiment to CHN-R1 (`AFP`); all training-size results are descriptive and plan-locked after standard test outputs were inspected.
 
-**Deliverables:** fraction-by-repetition run table, sample counts, predictions/intervals, metrics, and learning-curve plots with uncertainty.
+**Deliverables:** completed 300-subset run `outputs/experiments/china_training_availability-china-2026-12-05T052742+0000/`, audited sample counts/predictions/intervals/metrics, and descriptive summaries in `docs/results/china_training_availability_v0.5.md` plus its CSV tables. No p-values or inferential claims are included.
 
-**Gate:** Calibration and test membership is identical across fractions within a repetition; only fitting subset size changes.
+**Gate:** Passed. Calibration and test membership is identical across all fractions within an outer repetition; only the fitting subset size changes. All 300 subsets are without replacement and are contained in the proper-fit pool.
 
 ### Phase 6B — Chronological evaluation (new strategy track)
 
@@ -198,9 +198,9 @@ Do not advance a dataset past its gate by silently assuming a source version, un
 
 1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated. The Zenodo 268424 CC BY 4.0 deposit `coc81-dem.arff` is a separate schema and requires a full exact-file comparison and rights-scope review; it does not automatically cover the local COCOMO-I CSV.
 2. Project 32 DATA/CPLX (`1.08`/`0.85`) have been independently cross-checked against Kelly (1993), Appendix A, transcribed from Boehm (1981, p. 496). Keep the version provisional; direct primary-source inspection remains optional evidence strengthening. Prioritize exact-file reuse rights, provenance, and feature-timing gates before any confirmatory COCOMO81 use.
-3. The standard 11-panel v0.5 model batch is complete, but the full frozen plan is not: resolve the panel scope for the China data-availability experiment in Section 11 and execute it or amend it out.
+3. The standard 11-panel batch, CHN-R1 Section 11 experiment, and locked 75-hypothesis primary paired analysis are complete. The paired inference family was fixed after results inspection; retain the post hoc timing disclosure and do not add hypotheses without a further dated amendment.
 4. Preserve and disclose the reproduced extreme `log1p` Linear/Ridge extrapolations; any changed model handling requires a dated amendment and new run IDs.
-5. Before inferential claims, decide whether to adopt the proposed 75-contrast family for a post-results analysis-plan-locked analysis. Until then, keep comparisons descriptive and do not calculate p-values.
+5. The 75-hypothesis primary family has been adopted and analyzed as post hoc, familywise-adjusted inference. Do not add hypotheses without a further dated amendment; keep all secondary-panel and other-metric comparisons descriptive.
 6. Importance and data-quality reviews are recorded in `docs/post_run_audit_v0.5.md`; retain strict ex-ante approval at zero and label every result retrospective.
 7. Defer ISBSG pending institutional support, acceptable access terms/budget, and sample-dictionary review. Keep COCOMO81/DES-S2 excluded and Kitchenham on hold.
 8. Keep bootstrap predictive intervals optional until their algorithm and target coverage claim are specified; the current bootstrap is for paired metric uncertainty only.

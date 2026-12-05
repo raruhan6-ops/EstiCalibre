@@ -1,6 +1,11 @@
 experiment: china_training_availability
 dataset: china
-status: draft
+status: approved
+panel_id: CHN-R1
+analysis_scope: primary_china_panel_only
+descriptive_only: true
+post_results_plan_locked: true
+reference_run_dir: outputs/experiments/CHN-R1_retrospective-china-2026-12-05T021532+0000
 description: >-
   Keep outer calibration and test rows fixed within each repetition while
   changing only the proper model-fitting subset.
@@ -11,9 +16,8 @@ outer_split:
   test_fraction: 0.20
   seeds: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
 fit_conditions:
-  fractions: [1.0, 0.75, 0.50, 0.25]
+  fractions: [0.75, 0.50, 0.25]
   reduced_fraction_subsamples: 10
-  full_pool_subsamples: 1
   row_count_rounding: floor
   min_fit_rows: 2
   sample_without_replacement: true
@@ -23,6 +27,9 @@ outputs:
   predictions: predictions.csv
   metrics: metrics.csv
 notes:
+  - The primary China panel CHN-R1 uses AFP only; the three feature-sensitivity panels are out of this experiment's scope.
+  - The ten existing full-pool CHN-R1 runs are used as the reference after source, panel-config, split, row-ID, prediction, and metric identities are verified by the runner.
+  - This scope decision was recorded after standard test results were inspected; all training-size results are descriptive and plan-locked.
   - Calibration and test rows are reused unchanged for all fit fractions in an outer repetition.
   - Each training subset is sampled only from that repetition's proper-fit pool.
-  - Primary predictors remain unapproved until ex-ante feature timing is resolved.
+  - CHN-R1 is approved only for retrospective use; strict ex-ante predictors remain zero.

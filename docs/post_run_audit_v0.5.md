@@ -1,16 +1,17 @@
 # EstiCalibre v0.5 Post-Run Audit
 
 **Review date:** 2026-12-05
-**Scope reviewed:** standard 11-panel retrospective model batch, local run artifacts, and supplied post-run summaries.
-**Disposition:** the standard model matrix is complete; the full frozen v0.5 analysis plan is not yet complete.
+**Scope reviewed:** standard 11-panel retrospective model batch, completed China Section 11 experiment, post hoc primary-panel paired inference, local run artifacts, and supplied post-run summaries.
+**Disposition:** the user-directed core analyses are complete. The paired inference is post hoc and familywise-adjusted, not prospective preregistration or untouched confirmatory evidence.
 
 ## Executive summary
 
 - All 11 approved feature panels completed their standard point-model, tuning, calibration, and held-out scoring runs.
 - The saved standard-run artifacts have 10 outer splits per panel, with non-overlapping fit/calibration/test partitions and the expected sample counts. The importance-stability summary supplied for review has 44 rows and matches the local run-level importance summaries and rank-correlation files.
 - Severe but finite predictions occur in `log1p` Linear and Ridge fits on China and NASA93. Exact-split diagnostic refits reproduced the saved predictions. Affected projects lie well outside the training feature range, supporting high-leverage extrapolation after inverse transformation. The original predictions and metrics remain unchanged.
-- Protocol Section 11's China data-availability experiment is absent. Its local config is still marked `draft`, and the section does not specify which China panel(s) to include. Consequently, describe the 11-panel standard batch as complete, but do not describe the entire frozen v0.5 analysis plan as complete.
-- No paired-comparison p-values were calculated. The proposed 75-contrast family in the supplied review is not adopted here; it would be a post-results analysis plan because test outputs were already inspected.
+- The China Section 11 experiment is complete under a dated, user-approved plan lock: CHN-R1 (`AFP`) only, all results descriptive. The 300 reduced subsets use the existing full-pool reference after source/configuration/split/output identity checks. All fit sizes and fixed test/calibration memberships passed review. See the detailed [Section 11 report](results/china_training_availability_v0.5.md) and its point/interval summaries.
+- The reduced-fit experiment produced more extreme but finite `log1p` Linear/Ridge extrapolations: 217 predictions were at least `1e9` hours, 85 at least `1e12`, and the maximum was `3.574e19` hours. Project 435 remains far outside reduced-subset AFP ranges. Original standard outputs and all new predictions remain unmodified; no upper cap was applied.
+- The user formally adopted a 75-test held-out MAE family after standard test results were inspected. Prediction completeness and pairing audits passed; global Holm adjustment retained 32/75 hypotheses at `alpha=0.05`. Results are explicitly post hoc, familywise-adjusted inference. See [the paired-inference report](results/primary_paired_inference_v0.5.md), [all 75 results](results/paired_primary_75_results_v0.5.csv), and [the input audit](results/paired_primary_input_audit_v0.5.json).
 - Fit-detail files preserve selected parameters but omit CV scores, realized fold counts, full candidate tables, and a per-fit warning ledger. Historical Git revisions remain uncaptured.
 
 ## Standard batch and split audit
@@ -88,20 +89,30 @@ All historical manifests have `git_revision: null`. Do not backfill a commit SHA
 
 ### China data-availability experiment
 
-Protocol Section 11 prescribes a full proper-fit pool and 75%, 50%, and 25% subsamples, with ten subsamples at each reduced fraction and fixed calibration/test rows. No corresponding run artifacts exist; the available config at `configs/experiments/china_training_availability.yaml` remains `draft`. The section does not specify whether to apply this experiment to CHN-R1 alone or all four China panels. Keep this experiment marked **not executed** until its panel scope and status are resolved. The supplied review recommends CHN-R1 only; that remains a proposal.
+The user's 2026-12-05 decision resolves the scope: run CHN-R1 (`AFP`) only; do not combine the three secondary feature sensitivities with the primary training-size comparison. Retain ten outer seeds, the existing full proper-fit CHN-R1 runs as reference, and 75%, 50%, and 25% reduced subsets with ten subsamples each, sampled without replacement. Calibration and test memberships remain fixed within each outer repetition. This is a post-results plan-locked descriptive analysis, not a prospective preregistration; no significance tests are planned.
+
+Before the new run, an identity gate verified the existing full-pool reference: the source and CHN-R1 config hashes match; all ten seeds have identical regenerated fit/calibration/test row positions and IDs; and all 100 expected seed/model/target-scale combinations have predictions and point metrics. The prior exact-split diagnostic investigation was rechecked: seed 1004 Project 435 has AFP 17,518 against a fit range of 9-3,471, with leverage 3.50; the saved Linear (`1.554e13`) and Ridge (`7.387e12`) predictions remain untouched.
+
+The completed run has 100 conditions at each fit fraction (75%, 50%, 25%), with 224, 149, and 74 fit rows, respectively. It produced 3,000 point metric rows, 300,000 predictions, 7,200 interval-metric rows, and 720,000 interval records. All checked numeric outputs are finite; predictions are nonnegative; intervals are not crossed. Calibration/test membership is fixed within each outer seed and the fit samples are without replacement. The largest new prediction is Project 435, seed 1004, 25% fraction, subsample 7: `3.574e19` hours from `log1p` Linear. Its subset AFP range is 32–1,463 versus test AFP 17,518 (one-feature leverage 38.57). These remain finite high-leverage extrapolations and were retained without clipping. Descriptive metric and interval tables are in `docs/results/` and the full local artifact set is under `outputs/experiments/china_training_availability-china-2026-12-05T052742+0000/`.
+
+The run manifest records the commit, branch, dirty-tree state, tracked-diff hash, source/config snapshot hash, dependency-file hashes, and hashes/identity of the full-pool reference. No historical run manifest was backfilled.
 
 ### Paired-comparison family
 
-The supplied review proposes 75 MAE contrasts: for each of CHN-R1, NASA-R1, and DES-R1, all ten model pairs on each of the raw and `log1p` scales plus five within-estimator transform comparisons, with one Holm adjustment over all 75 p-values. This is **not adopted by this audit**. Test results have already been inspected; if later accepted, characterize it as a post-results analysis-plan-locked analysis, not prospective preregistration. No p-values were calculated. Secondary panels and interval-method comparisons remain descriptive unless separately specified.
+The user adopted the exact 75-test held-out MAE family on 2026-12-05: 25 hypotheses each for CHN-R1, NASA-R1, and DES-R1, comprising ten raw model-class pairs, ten `log1p` model-class pairs, and five within-estimator transform pairs. One Holm step-down adjustment was applied to all 75 two-sided Wilcoxon signed-rank p-values. The analysis used project-level mean absolute losses across held-out appearances, complete paired projects only, and 2,000 paired-project bootstrap resamples for each mean difference. The global Holm procedure rejected 32 hypotheses at `alpha=0.05` (CHN-R1: 16, NASA-R1: 12, DES-R1: 4).
+
+Input audits found zero missing, duplicate, failed, or non-finite prediction records among expected test predictions. Complete paired samples were 443 China projects, 80 NASA93 projects, and 74 Desharnais projects; projects never appearing in any outer test set were counted and excluded. Zero differences were removed under Wilcox handling; tied nonzero absolute differences received average ranks. The CSV records per-contrast zero counts, tie counts, p-values, Holm values, paired N, mean/median difference, bootstrap interval, and seed. The complete method, timing disclosure, and limitations are in `docs/results/primary_paired_inference_v0.5.md`.
+
+This family was locked after test-output inspection, so do not describe the p-values as prospectively preregistered or untouched confirmatory evidence. Holm adjustment addresses multiplicity within the declared family but not result-informed analytical choices. Secondary panels, training fractions, interval methods, feature importance, and other metrics remain descriptive.
 
 ## Action register
 
 | Priority | Item | State | Next action |
 |---|---|---|---|
-| Critical | China fit-fraction experiment | Missing; config is draft | Decide panel scope and whether/how to execute or amend Section 11. |
+| Complete | China fit-fraction experiment | CHN-R1 only; 300 reduced subsets audited | Keep its results descriptive and disclose high-leverage `log1p` tails. |
 | High | Extreme `log1p` linear predictions | Reproduced; high-leverage extrapolation confirmed | Preserve original results, document affected runs, and decide whether a versioned sensitivity/rerun is warranted. |
-| High | Paired inference | Family not adopted; no p-values | Decide whether to adopt/revise the 75-contrast proposal; disclose post-results timing. |
+| Complete | Paired inference | 75-hypothesis family audited; 32 global Holm rejections | Preserve post hoc timing disclosure; no family expansion without a further dated amendment. |
 | High | Fit-detail trace | Selected parameters only | Retain limitation; record CV results/folds and per-fit warnings on future runs. |
-| High | Source revision | Not captured historically | Do not backfill; add revision and working-tree metadata before future runs. |
+| High | Historical source revision | Null in standard-run manifests | Do not backfill; current Section 11 run captures Git and dirty-tree provenance. |
 | Medium | Data quality and importance | Reviewed; flags retained | Keep diagnostics descriptive and non-causal; no row removal. |
 | Out of v0.5 | COCOMO81, DES-S2, Kitchenham, ISBSG | Excluded/held/deferred | Reassess only under the relevant evidence gates and a later protocol decision. |
