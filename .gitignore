@@ -19,7 +19,11 @@ build/
 dist/
 *.egg-info/
 
-# Generated experiment artifacts (keep dataset audit reports tracked)
+# Raw benchmark data are obtained locally and are never committed or bundled.
+data/raw/*
+!data/raw/.gitkeep
+
+# Derived data and generated research outputs
 data/processed/
 outputs/experiments/
 outputs/paired_primary_inference_v0.5/

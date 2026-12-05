@@ -15,27 +15,20 @@ An auditable research pipeline for retrospective effort prediction, prediction i
 </div>
 
 > [!IMPORTANT]
-> **The standard 11-panel v0.5 model batch, the CHN-R1 Section 11 training-data availability experiment, and the 75-comparison primary-panel analysis are complete.** Training-size results remain descriptive. The paired inference was fixed after test outputs were inspected, so it is reported only as post hoc, familywise-adjusted inference—not prospective preregistration or untouched confirmatory evidence. This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
+> **The standard 11-panel v0.5 model batch, the CHN-R1 Section 11 training-data availability experiment, and the 75-comparison primary-panel analysis are complete.** Training-size results remain descriptive. The paired inference was fixed after test outputs were inspected, so it is reported only as **post hoc, familywise-adjusted inference**—not prospective preregistration or untouched confirmatory evidence. This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
 
 ---
 
 ## Contents
 
-<table>
-  <tr>
-    <td width="50%">
-      <a href="#study-scope">Study scope</a><br>
-      <a href="#methods">Methods</a><br>
-      <a href="#current-status-and-results">Current status and results</a>
-    </td>
-    <td width="50%">
-      <a href="#quick-start">Quick start</a><br>
-      <a href="#data-and-provenance">Data and provenance</a><br>
-      <a href="#repository-map">Repository map</a><br>
-      <a href="#research-safeguards">Research safeguards</a>
-    </td>
-  </tr>
-</table>
+- [Study scope](#study-scope)
+- [Methods](#methods)
+- [Current status and results](#current-status-and-results)
+- [Quick start](#quick-start)
+- [Data and provenance](#data-and-provenance)
+- [Code licensing](#code-licensing)
+- [Repository map](#repository-map)
+- [Research safeguards](#research-safeguards)
 
 ## Study scope
 
@@ -55,7 +48,7 @@ The exact feature membership is recorded in the [approved feature matrix](EstiCa
 |---|---|---|
 | COCOMO81 | Excluded | Rights and source-version questions remain open. |
 | DES-S2 | Excluded | The `PointsAjust` source discrepancy remains unresolved. |
-| Kitchenham | On hold | Chronology and reuse-term questions remain unresolved. |
+| Kitchenham | On hold | Reuse-term and chronology questions remain unresolved. |
 | ISBSG | Deferred | Access and terms have not been established. |
 
 ## Methods
@@ -81,7 +74,7 @@ EstiCalibre evaluates point predictions and prediction intervals while preservin
 
 ### Reproducibility
 
-Each run records manifests, split membership, row IDs, data/configuration hashes, and package versions.
+Each run records manifests, split membership, row IDs, data/configuration hashes, and package versions. Historical standard-run manifests do not contain Git revisions; this limitation is documented and must not be backfilled. Future runs should capture the full commit and working-tree state, CV details, and per-fit warnings.
 
 ### Analysis pipeline
 
@@ -114,7 +107,7 @@ A post-run audit checked run artifacts, source/configuration hashes, row filters
 The 75-test primary-panel family was fixed after the standard held-out results had been inspected. Results are **post hoc, familywise-adjusted inference**, not prospective preregistration or untouched confirmatory evidence. One global Holm adjustment retained 32 of 75 hypotheses at `alpha=0.05`; see the [paired-inference report](docs/results/primary_paired_inference_v0.5.md) and full [results table](docs/results/paired_primary_75_results_v0.5.csv). Secondary-panel and training-size comparisons remain descriptive.
 
 > [!NOTE]
-> Run outputs are excluded from Git by `.gitignore`. Keep the generated `outputs/experiments/` folders with the analysis workspace when reproducing or reviewing the saved results.
+> Run outputs are excluded from Git. Keep the generated `outputs/experiments/` folders with the analysis workspace when reproducing or reviewing the saved results.
 
 ## Quick start
 
@@ -131,9 +124,11 @@ python -m pip install -e .
 
 **Requirement:** Python 3.11 or newer. The package entry points are `esticalibre-run` and `esticalibre-readiness`.
 
-### 2. Add the source data locally
+### 2. Acquire permitted source data locally
 
-Dataset files are **not bundled** with the repository. Obtain the approved China, NASA93, and Desharnais source variants, then place them at these paths:
+**Raw benchmark datasets are excluded from the current tree after the distribution-cleanup change and must not be committed in new changes.** Important: earlier public commits still contain the five previously tracked snapshots unless and until a separately approved Git-history rewrite is completed. A normal clone that includes history may therefore still contain those older blobs. Review [`DATA_DISTRIBUTION.md`](DATA_DISTRIBUTION.md) before cloning for redistribution, creating a source archive, or acquiring data. Use only exact approved source variants and retain the listed checksums and attribution.
+
+The v0.5 local paths expected by the readiness configuration are:
 
 ```text
 data/raw/china.arff
@@ -141,7 +136,11 @@ data/raw/nasa93.arff
 data/raw/desharnais.csv
 ```
 
-Use the exact variants and terms recorded in [`source_register.csv`](source_register.csv). The readiness command checks the local file hashes against that register.
+China and NASA93 have exact Zenodo source records and variant-specific rights notes in the source register. For Desharnais, the v0.5 CSV mirror does not carry an independently identified licence; the documented analysis/derived-results basis is the content-equivalent DASE source, with an upstream-rights caveat. Do not assume that a publicly accessible mirror is licensed. Obtain a copy on a basis that permits your intended use, and document any conversion from the canonical DASE ARFF before using the CSV path. If you cannot establish a permitted basis for the exact copy, do not use or redistribute that mirror.
+
+**COCOMO81 and Kitchenham are not v0.5 inputs.** COCOMO81 is excluded and its exact rights scope remains unresolved; Kitchenham is on hold and its reuse terms remain unverified. ISBSG is deferred. If historical local copies already exist, the distribution script preserves them on disk while removing them from Git tracking. Keep them ignored and out of active v0.5 configurations; preferably store archival copies outside `data/raw/` so there is no ambiguity about executable inputs.
+
+The `data/raw/` directory is intentionally ignored by Git. The readiness command checks the local files against the expected hashes in the source register; a matching hash establishes file identity, not a licence.
 
 ### 3. Check readiness
 
@@ -174,18 +173,20 @@ esticalibre-run `
 
 ## Data and provenance
 
-Source URLs, selected variants, retrieval details, SHA-256 checksums, and rights notes are maintained in [`source_register.csv`](source_register.csv).
+[`source_register.csv`](source_register.csv) records exact source URLs, selected variants, retrieval details, SHA-256 checksums, and rights notes. The more detailed [`dataset rights and reuse review`](docs/data_dictionaries/licensing_review.md) distinguishes analysis clearance, derived-results publication, and redistribution. These are not interchangeable permissions.
 
-Feature timing and licensing decisions are documented separately in [`docs/data_dictionaries/`](docs/data_dictionaries/) and the frozen protocol.
+The intended current-tree distribution contains source code, configurations, documentation, metadata, checksums, and non-raw research summaries, but no raw benchmark datasets. Earlier public Git commits still contain the five previously tracked raw snapshots until any separately approved history cleanup is completed; see [`DATA_DISTRIBUTION.md`](DATA_DISTRIBUTION.md). The repository does not grant rights to any dataset; users must check the terms for the exact copy and intended activity before acquisition, use, or redistribution.
 
-> The repository does not grant rights to any dataset. Check the terms for the exact source variant before using or redistributing data. In particular, v0.5 does not authorize COCOMO81 analysis or redistribution.
+## Code licensing
+
+EstiCalibre's code is licensed under the [MIT License](LICENSE), copyright © 2026 Rejuan Ahmed Ruhan. This licence applies to the project code; it does not grant rights to any dataset. Review each dataset's exact source terms separately before acquiring, using, or redistributing its data.
 
 ## Repository map
 
 ```text
 configs/approved_panels/   Frozen YAML configuration for the 11 approved panels
 configs/datasets/          Dataset schemas and candidate feature definitions
-data/raw/                  Local source data; not distributed with the repository
+data/raw/                  Local source data only; ignored by Git; not distributed
 data/processed/            Local derived data; excluded from Git
 docs/                      Protocol, execution review, provenance, and decisions
 outputs/experiments/       Generated run artifacts; excluded from Git
@@ -200,14 +201,16 @@ src/effort_estimation/     Data, models, intervals, inference, diagnostics, and 
 - [Dataset manifest](dataset_manifest.csv)
 - [Temporal provenance register](EstiCalibre_Complete_Field_Level_Temporal_Provenance_Register_v1.1.csv)
 - [Feature risk register](feature_risk_register.csv)
+- [Data distribution policy](DATA_DISTRIBUTION.md)
 
 ## Research safeguards
 
 1. Describe all v0.5 results as **retrospective**; do not call them project-start or strict ex-ante predictions.
-2. Preserve the raw files. Desharnais `-1` experience sentinels are normalized in analysis pipelines; DES-S1-CC and DES-S1-IMP are distinct approved handling panels.
+2. Preserve local source files unchanged. Keep only the three approved v0.5 input variants in the ignored `data/raw/` paths used by the approved configurations. If historical COCOMO81 or Kitchenham copies already exist, keep them ignored and outside active configurations; preferably move archival copies outside `data/raw/` after confirming a backup. The untracking script does not delete local copies. Normalize documented Desharnais `-1` experience sentinels only in derived analysis copies; DES-S1-CC and DES-S1-IMP are distinct approved handling panels.
 3. Keep data splits, feature sets, and model preprocessing fixed to the frozen protocol. Any design change requires a versioned amendment.
 4. Treat permutation importance as a model association, not a causal explanation. Correlated predictors can share or obscure importance.
 5. Conformal coverage is marginal under exchangeability; it is not a guarantee of conditional coverage for every project or of future performance under distribution shift.
+6. Never commit raw benchmark data, credentials, restricted artifacts, or unlicensed copies to this repository.
 
 ---
 
