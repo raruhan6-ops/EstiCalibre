@@ -4,7 +4,7 @@ Updated: 2026-12-05
 
 ## Current position
 
-Protocol v0.5 is frozen for 11 retrospective panels across China, NASA93, and Desharnais. All approved fitting, tuning, calibration, and confirmatory scoring runs completed successfully on 2026-12-05. Artifact and provenance review is recorded in `docs/execution_review_v0.5.md`. Strict ex-ante predictors remain zero; COCOMO81 and DES-S2 remain excluded.
+Protocol v0.5 is frozen for 11 retrospective panels across China, NASA93, and Desharnais. The standard 11-panel model matrix completed and was artifact-audited. **The full frozen v0.5 analysis plan is not yet complete:** the China data-availability experiment in Section 11 has no run artifacts, and its panel scope is unspecified. A post-run diagnostic also confirmed severe, finite `log1p` Linear/Ridge extrapolations in China and NASA93. See `docs/post_run_audit_v0.5.md` and `docs/execution_review_v0.5.md`. Strict ex-ante predictors remain zero; COCOMO81 and DES-S2 remain excluded.
 
 **User direction:** Kitchenham-specific licensing follow-up, chronological design/implementation, and empirical analysis are on hold. Continue independent work on the four core datasets.
 
@@ -33,14 +33,15 @@ Protocol v0.5 is frozen for 11 retrospective panels across China, NASA93, and De
 | 2026-12-05 | Retrospective panel proposal | Prepared for review; not approved | Preserved the v0.1 feature plan and 140-row matrix. China, NASA93, and Desharnais panels are schema-ready; COCOMO81 panels are conditional. Updated v0.5 as a proposal only; no freeze or model authorization. |
 | 2026-12-05 | Protocol v0.5 freeze decision | Approved for retrospective execution; 3 datasets, 11 panels | Recorded the supplied decision: China, NASA93, Desharnais only; primary CHN-R1/NASA-R1/DES-R1 plus eight approved secondary panels. COCOMO81 and DES-S2 excluded, not cleared. Created plan v1.0, 88-entry feature matrix, frozen protocol snapshot, decision log, and 11 approved panel configs. Updated readiness/runner to preserve strict ex-ante=false while allowing named retrospective approval; added complete-case filtering and row IDs. Model runs have not started at freeze time. |
 | 2026-12-05 | Approved v0.5 execution and post-run audit | Runs complete; descriptive outcomes reviewed | All 11 panel runs exited successfully. Audited 1,100 point-metric rows, 2,640 interval-metric rows, 125,760 interval records, and 52,400 predictions. Config and data hashes match manifests; finite core metrics/predictions and valid interval bounds. Desharnais complete-case/imputed row counts are 77/81 as specified. Added `docs/execution_review_v0.5.md`; no protocol settings changed after test-result review. |
+| 2026-12-05 | Supplied post-run audit reconciliation | Standard matrix reviewed; full v0.5 analysis remains open | Independently confirmed the supplied 44-row importance summary against local outputs. Reviewed split counts, data-quality flags, and fit-detail fields. Refit selected affected Linear/Ridge configurations on their saved splits: extreme predictions reproduce exactly (or within floating-point tolerance) and show out-of-training-range, high-leverage inputs before `expm1`. No original outputs changed. China Section 11 fit-fraction artifacts are absent; experiment config is still draft. No inferential p-values calculated. See `docs/post_run_audit_v0.5.md`. |
 
 ## Active next actions
 
-1. Before reporting inferential claims, document the paired-comparison family (model pairs, raw/log target handling, and Holm scope) independently of the observed outcomes; otherwise keep pairwise summaries descriptive. The frozen protocol names paired tests but does not fully enumerate this family.
-2. Review and summarize importance-rank stability, fit details, and panel-level data-quality diagnostics from the completed artifacts.
-3. Preserve run artifacts outside Git (already covered by `.gitignore`) and record a commit/source snapshot before any rerun; current manifests have null `git_revision`, while data and config hashes are present.
-4. Keep COCOMO81 and DES-S2 excluded. Re-entry requires a protocol amendment; the rights request remains unsent.
-5. Keep Kitchenham on hold and ISBSG deferred. Use 1988 as the preferred working thesis year while disclosing the DASE 1989 discrepancy; primary UQAM verification remains a bibliography task, not an execution gate.
+1. Resolve whether and how to execute protocol Section 11's China fit-data availability experiment; it is absent, and its panel scope is not specified. Keep `configs/experiments/china_training_availability.yaml` marked draft until the scope is recorded.
+2. Decide whether to adopt the proposed 75-contrast primary-panel family for a post-results, plan-locked inferential analysis. No p-values have been calculated; do not describe any later decision as prospective preregistration.
+3. Preserve and disclose the original extreme transformed-target predictions. The targeted refits reproduced them and indicate high-leverage extrapolation; any changed handling requires a dated amendment and new run IDs.
+4. Retain the reviewed feature-importance and data-quality summaries in `docs/post_run_audit_v0.5.md` and `docs/results/EstiCalibre_Importance_Stability_Summary_v0.5.csv`. Fit-detail omissions and historical null Git revisions remain reproducibility limitations; do not backfill the old manifests.
+5. Keep COCOMO81 and DES-S2 excluded, Kitchenham on hold, and ISBSG deferred. Use 1988 as the preferred working thesis year while disclosing the DASE 1989 discrepancy; primary UQAM verification remains a bibliography task, not an execution gate.
 
 ## Decisions and findings
 

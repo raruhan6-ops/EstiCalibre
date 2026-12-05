@@ -198,7 +198,9 @@ Do not advance a dataset past its gate by silently assuming a source version, un
 
 1. Resolve COCOMO81's upstream-rights authority for the DASE repository-level CC0 declaration; keep analysis/publication gated. The Zenodo 268424 CC BY 4.0 deposit `coc81-dem.arff` is a separate schema and requires a full exact-file comparison and rights-scope review; it does not automatically cover the local COCOMO-I CSV.
 2. Project 32 DATA/CPLX (`1.08`/`0.85`) have been independently cross-checked against Kelly (1993), Appendix A, transcribed from Boehm (1981, p. 496). Keep the version provisional; direct primary-source inspection remains optional evidence strengthening. Prioritize exact-file reuse rights, provenance, and feature-timing gates before any confirmatory COCOMO81 use.
-3. The frozen v0.5 execution is complete. Before making inferential claims, specify the paired-comparison family and Holm scope without using observed outcomes to choose contrasts. Until then, keep model comparisons descriptive.
-4. Review feature-importance stability, fit details, and data-quality diagnostics across the completed runs. Preserve zero strict ex-ante approval status and label every result retrospective.
-5. Defer ISBSG pending institutional support, acceptable access terms/budget, and sample-dictionary review.
-6. Keep bootstrap predictive intervals optional until their algorithm and target coverage claim are specified; the current bootstrap is for paired metric uncertainty only.
+3. The standard 11-panel v0.5 model batch is complete, but the full frozen plan is not: resolve the panel scope for the China data-availability experiment in Section 11 and execute it or amend it out.
+4. Preserve and disclose the reproduced extreme `log1p` Linear/Ridge extrapolations; any changed model handling requires a dated amendment and new run IDs.
+5. Before inferential claims, decide whether to adopt the proposed 75-contrast family for a post-results analysis-plan-locked analysis. Until then, keep comparisons descriptive and do not calculate p-values.
+6. Importance and data-quality reviews are recorded in `docs/post_run_audit_v0.5.md`; retain strict ex-ante approval at zero and label every result retrospective.
+7. Defer ISBSG pending institutional support, acceptable access terms/budget, and sample-dictionary review. Keep COCOMO81/DES-S2 excluded and Kitchenham on hold.
+8. Keep bootstrap predictive intervals optional until their algorithm and target coverage claim are specified; the current bootstrap is for paired metric uncertainty only.

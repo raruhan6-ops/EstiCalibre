@@ -15,7 +15,7 @@ An auditable research pipeline for retrospective effort prediction, prediction i
 </div>
 
 > [!IMPORTANT]
-> **Protocol v0.5 is frozen, and all 11 approved panels have been run.** This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
+> **The standard 11-panel v0.5 model batch is complete.** The separate China fit-data availability experiment specified in Section 11 has not been run, so the full frozen analysis plan is not yet complete. This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
 
 ---
 
@@ -103,9 +103,9 @@ The frozen specification is [EstiCalibre Analysis Protocol v0.5](EstiCalibre_Ana
 ## Current status and results
 
 <details open>
-<summary><strong>Execution status: all 11 approved runs completed</strong></summary>
+<summary><strong>Execution status: standard 11-panel batch completed; full v0.5 plan remains open</strong></summary>
 
-A post-run audit checked run artifacts, source/configuration hashes, row filters, finite metrics and predictions, and interval bounds. The [execution review](docs/execution_review_v0.5.md) includes descriptive performance and coverage summaries and reproducibility limitations.
+A post-run audit checked run artifacts, source/configuration hashes, row filters, finite metrics and predictions, and interval bounds. It also found severe but finite `log1p` Linear/Ridge extrapolations in China and NASA93; original outputs remain unchanged. The China fit-fraction experiment is not present, and the exact panel scope still needs a decision. See the [execution review](docs/execution_review_v0.5.md) and [post-run audit](docs/post_run_audit_v0.5.md) for details.
 
 </details>
 
