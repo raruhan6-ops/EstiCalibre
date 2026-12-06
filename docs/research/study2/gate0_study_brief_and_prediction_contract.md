@@ -2,7 +2,7 @@
 
 **Workstream:** Study 2, planning-stage effort estimation, separate from frozen EstiCalibre v0.5
 **Implements:** Gate 0 of `docs/research/implementation_plan_planning_stage_study_2026-12-06.md`
-**Status:** Decisions D0–D7 APPROVED by the researcher on 2026-12-06 (see §8). D8 is partly open. This is not a protocol, and Gate 0 stays open until D8 is settled.
+**Status:** Decisions D0–D7 approved 2026-12-06 (§8). **Amendment 1 (§8A), 2026-12-06:** the study switches to the free SiP dataset at task level; D9–D15 approved. With ISBSG dropped, D7–D8 apply only to the ISBSG record. This is not a protocol.
 **Governance context:** Personal, independent research project (confirmed 2026-12-06). There is no supervisor, coauthor, institution, ethics office or funder; the researcher is the sole approver.
 **Prepared:** 2026-12-06
 
@@ -108,6 +108,44 @@ Decisions approved by the researcher in one session on 2026-12-06. At that point
 | D8 | Governance answers in §7 | Open: publication terms and the budget decision are still pending | — |
 
 Any change to D1–D6 after Gate 2 data are seen must be a dated amendment that states the reason, and must happen before any held-out result is examined.
+
+## 8A. Amendment 1 — switch to free data (SiP), 2026-12-06
+
+The researcher directed on 2026-12-06 that the study must use free datasets. The comparison of options is in `free_dataset_options_2026-12-06.md`.
+
+| ID | Decision | Outcome | Date |
+|---|---|---|---|
+| D9 | Drop the paid ISBSG route | Approved. ISBSG material stays only as a record of the dropped route | 2026-12-06 |
+| D10 | Primary dataset | Approved: **SiP** (Software in Partnership task effort data, CC BY-NC-ND 4.0) | 2026-12-06 |
+| D11 | Amend D1 and D2 to task level | Approved (wording below) | 2026-12-06 |
+| D12 | Kitchenham | Stays on hold | 2026-12-06 |
+
+**D1 as amended (cutoff):** the moment a task's effort estimate is recorded (SiP `EstimateOn`). Only information recorded by then may be a predictor.
+
+**D2 as amended (unit):** one SiP task (`TaskNumber`). SiP stores one row per developer for multi-developer tasks; these are collapsed to one record per task. Tasks are nested in projects (`ProjectCode`), and the split design must respect that nesting (D13).
+
+**D3 as amended (target):** the task's total actual hours, `HoursActual`. The SiP profile shows it is constant across a task's rows and equals the sum of `DeveloperHoursActual`.
+
+**Planning baseline:** `HoursEstimate`, the developer's recorded task estimate in hours. Conditions A, A\*, B and C, the primary contrast (D4), Condition A's interval (D5) and the endpoints (D6) are unchanged.
+
+**Revised claim:** using only information recorded when a task was estimated, we predict the task's actual effort, give a prediction interval, and compare both with the estimate recorded for the same task, in one software company's task records from 2004 to 2014.
+
+### Decisions raised by the SiP profile (D13–D15 approved 2026-12-06)
+
+**Outcomes:**
+- **D13:** chronological split by `EstimateOn` is the primary design; a project-grouped split is a sensitivity analysis.
+- **D14:** the primary population is tasks estimated on or before their start date. The 786 tasks estimated strictly earlier form a sensitivity subset. The 45 tasks estimated after they started are excluded.
+- **D15:** keep COMPLETED, FINISHED and RELEASED; exclude CANCELLED, ESTIMATED, AUTHORISE and TEMPLATE. **CHRONICLE is resolved as excluded** (2026-12-06), following the rule approved with D15. Jones & Cullum (2019, arXiv:1901.01621v1, §2.2.1) give the lifecycle as CREATED → ESTIMATED → AUTHORISE → CHRONICLE → COMPLETED → RELEASED → FINISHED. They define CHRONICLE as the stage in which staff are still recording actuals, and §1.3 reports 1,848 tasks "still under development" at the snapshot, which matches the 1,847 CHRONICLE tasks. Their actual hours are therefore incomplete and cannot serve as a target.
+
+The options as they were presented:
+
+The profile (Gate 1 register §3.3) covered counts and dates only; no accuracy was computed. It shows 10,266 tasks in 20 projects. One project (PC2) holds 40% of tasks, and only 11 projects have at least 100 tasks. The estimate date precedes the start date for 786 tasks, matches it for 9,133, and is later for 45.
+
+| ID | Decision | Options | Recommendation |
+|---|---|---|---|
+| D13 | Primary split design | (a) **Chronological**: fit on earlier-estimated tasks, calibrate on the next period, test on the latest period, all by `EstimateOn`. (b) Project-grouped random split. (c) Both, one primary | **(a) primary, (b) as sensitivity.** All data come from one company over 11 years, so "estimate future tasks from past ones" is the realistic use, and `EstimateOn` gives a genuine time order. With 20 very unequal projects, a project-grouped split gives unstable test sets: any fold containing PC2 is dominated by it. Under (a), project code is a legitimate predictor because past tasks of the same project are genuinely known at estimate time |
+| D14 | Timing population | (a) Primary = tasks with estimate date **on or before** start date (about 9,900); the 786 strictly earlier tasks are a sensitivity subset. (b) Primary = the 786 strict tasks only | **(a)**, with claim wording "estimate recorded no later than the task's start date (date precision)". Option (b) gives too few tasks (61% from PC2, only 6 projects with ≥30 tasks). The 45 tasks estimated after they started are excluded in both options |
+| D15 | Task status filter | Which statuses count as completed work with valid actual hours | Keep COMPLETED, FINISHED and RELEASED. Exclude CANCELLED, ESTIMATED, AUTHORISE and TEMPLATE. Treat **CHRONICLE** (1,847 tasks) as unresolved until its meaning is checked in Jones & Cullum (2019) |
 
 ## 9. Boundary
 

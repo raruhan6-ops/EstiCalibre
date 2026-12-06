@@ -1,7 +1,7 @@
 # Study 2 Gate 1 Release and Access Register
 
 **Implements:** Gate 1 of `docs/research/implementation_plan_planning_stage_study_2026-12-06.md`
-**Status:** OPEN. Free sample P1 obtained and profiled on 2026-12-06 (inadequate for Gate 2). No purchase and no contact made.
+**Status:** The ISBSG route was dropped on 2026-12-06 (Amendment 1, decision D9); §1–§2 and §3.1 are kept as its record. **The active package is P4, SiP (§3.3)**: obtained, licence read, profiled. Gate 1 is passed for SiP: the exact version is pinned, the terms are read, and inspection is lawful. No purchase was made and no one was contacted.
 **Last updated:** 2026-12-06
 
 Gate 1 exits only when the exact release, its matching dictionary, and its terms are identified and lawfully inspectable. Rows below are filled with what is publicly observable now; everything else stays `pending` until a real package is in hand.
@@ -54,6 +54,29 @@ Gate 1 exits only when the exact release, its matching dictionary, and its terms
 **What P1 establishes:**
 - The release schema carries planning-estimate fields and an estimate-date field. If that date field is populated in the full data, it could give row-level timing evidence that the plan's Class A/B scheme did not anticipate.
 - The free sample cannot answer the Gate 2 questions. Those questions need the full release (P2), its field descriptions PDF, and its licence terms, or a written answer from ISBSG.
+
+### 3.3 P4 — SiP task effort dataset (primary dataset after Amendment 1)
+
+| Item | Value |
+|---|---|
+| Package ID | P4-SiP-fed32c6 |
+| Source | https://github.com/Derek-Jones/SiP_dataset, pinned at commit `fed32c65e974bdcabd417c695508fed05f93c215` (2026-10-06, "Added LICENSE.md file") |
+| Retrieval | 2026-12-06T12:21Z, raw.githubusercontent.com at the pinned commit |
+| Files (bytes, SHA-256) | `Sip-task-info.csv` 1,699,689 `28621aa8b0ce05c270085a78e96a4d37f1bb39c1a5d260059ff3c197de961a4a`; `est-act-dates.csv` 409,164 `4d5a5ea633969dd782ab3d6b2b0c6cf2fcc65d9bb1c22f332ac7d9abf5ead1e9`; `LICENSE.md` `12058cb83e65ea2a3010c376b817cd95c027093fe2e01a7a790169b96e94745c`; `README.md` `b5b78d2cfa3c9d0307e73f481ab726353b11ef60064e9dbc9e4e523db4ba1f5a`; `code/Sip-task-info.R` `759e4db933ba72c63de585005c458f88824ac8e5aefcaad2bf49974af451e2c5`; `code/README.md` `7f94806a8e8bb8c32300e1721cc28a1a51c1182cf02146e8abd2ba81c0569b42` |
+| Encoding | `Sip-task-info.csv` is Windows-1252 and fails to read as UTF-8; `est-act-dates.csv` is ASCII. Dates use the format `dd-Mon-yy` |
+| Storage | `data/raw/sip/` (git-ignored) |
+| Licence | **CC BY-NC-ND 4.0** (LICENSE.md). Analysis and publication of findings are explicitly permitted. Non-commercial use only. **No distribution of modified or derived versions of the dataset**, so processed tables must never be committed or published; publish code and aggregate results only. Attribution text is required: "SiP Task Effort Estimation, 2019, Dr Stephen Cullum / Software in Partnership Limited. Licensed under CC BY-NC-ND 4.0", with a link to the repository and a citation of arXiv:1901.01621. Re-identification attempts are prohibited. The README asks users to tell the authors when the data is used in a paper |
+| Dictionary | No formal dictionary. Field meanings come from Jones & Cullum (2019), arXiv:1901.01621v1 (HTML version), read 2026-12-06. The opening sections were read verbatim; later sections only as a summary. Established: the status lifecycle (§2.2.1); CHRONICLE means actuals are still being recorded; the estimate is made by the responsible developer and "locked" on approval before work starts (§1.1). Still unconfirmed: that the stored estimate is the original value; the meaning of TEMPLATE; whether Priority changed over time |
+| Structure | 12,299 rows × 17 columns, describing **10,266 unique tasks**. A multi-developer task has one row per developer; task-level fields are identical across those rows, and `DeveloperHoursActual` sums to `HoursActual` for all 1,384 multi-row tasks. `est-act-dates.csv` has the same 12,299 rows, with dates identical within each task |
+| Projects / people | 20 projects (`ProjectCode`), 77 breakdown codes, 22 developers. Tasks per project are very unequal: PC2 4,126, PC18 2,299, PC9 1,255; 11 projects have ≥100 tasks |
+| Estimate / target | `HoursEstimate` and `HoursActual` are complete for all tasks, with no zero or negative values |
+| Dates | `EstimateOn` complete for all tasks, covering 2004-02-26 to 2014-12-05; `StartedOn` missing for 302 tasks; `CompletedOn` missing for 2,070 |
+| Estimate vs start order (tasks with a start date, n = 9,964) | earlier: **786**; same day: **9,133 (91.7%)**; later: **45** |
+| Strict subset (estimate earlier) | 786 tasks in 16 projects, 61% from PC2; 6 projects have ≥30 such tasks; median gap 5 days |
+| Status | COMPLETED 4,049; FINISHED 3,867; CHRONICLE 1,847; RELEASED 259; CANCELLED 166; ESTIMATED 75; AUTHORISE 2; TEMPLATE 1 |
+| Not computed | No estimate-versus-actual error or accuracy statistic has been calculated. That is a Study 2 result and waits until the protocol is locked |
+| Adequacy | **Adequate for Study 2 at task level**, subject to decisions D13–D15 and the field audit in `gate2_sip_field_audit_register.csv` |
+| Gate 2 outcome (2026-12-06) | **GO.** Target and baseline are defined and compatible (hours, task scope). The baseline has process-documented pre-work timing, from the locked estimate and `EstimateOn`. The primary population is 8,023 tasks. The rolling-origin design gives 1,808 test tasks with calibration sets of 292 or more per origin. The licence permits analysis and publication. Remaining limitations: day-precision timing for 91.7% of tasks; predictor values are snapshots that may postdate estimation (Class B); the stored estimate is not confirmed to be the original. Sample flow and design are in `Study2_SiP_Protocol_v1.0.md` (locked 2026-12-06) §2.1 and §4 |
 
 ### 3.2 Template for further packages
 
