@@ -15,9 +15,16 @@ dependencies = [
   "PyYAML>=6.0,<7",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+
 [project.scripts]
 esticalibre-run = "effort_estimation.cli:main"
 esticalibre-readiness = "effort_estimation.readiness:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

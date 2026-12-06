@@ -18,6 +18,7 @@ TABLE_ARTIFACTS = {
     "importance_rank_summary": "importance_rank_summary.csv",
     "importance_rank_pairs": "importance_rank_pairs.csv",
     "diagnostics_table": "diagnostics.csv",
+    "cv_results": "cv_results.csv",
 }
 
 

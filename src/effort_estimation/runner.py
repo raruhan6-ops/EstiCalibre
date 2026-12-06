@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import warnings
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -259,6 +260,8 @@ def run_dataset(
     interval_rows: list[dict[str, Any]] = []
     interval_metric_rows: list[dict[str, Any]] = []
     fit_details: list[dict[str, Any]] = []
+    cv_result_rows: list[dict[str, Any]] = []
+    warning_records: list[dict[str, Any]] = []
     importance_rows: list[dict[str, Any]] = []
 
     for split in splits:
@@ -277,6 +280,14 @@ def run_dataset(
                 )
                 grid = point_model_grid(model_name, log_target=log_target)
                 best_params: dict[str, Any] = {}
+                cv_metadata: dict[str, Any] = {
+                    "tuning_status": "not applicable",
+                    "fold_count": None,
+                    "scoring": None,
+                    "candidate_count": 0,
+                    "best_score": None,
+                    "selected_parameters": {},
+                }
                 if grid:
                     folds = min(inner_folds, max(2, len(fit_idx) // 2))
                     search = GridSearchCV(
@@ -288,14 +299,50 @@ def run_dataset(
                         n_jobs=1,
                         error_score="raise",
                     )
-                    search.fit(X_fit, y_fit)
+                    with warnings.catch_warnings(record=True) as caught:
+                        warnings.simplefilter("always")
+                        search.fit(X_fit, y_fit)
+                    warning_records.extend(_warning_entries(caught, common={"model": model_name, "outer_seed": split.seed, "target_transform": transform_name}, stage="fit"))
                     fitted = search.best_estimator_
                     best_params = search.best_params_
+                    cv_metadata = {
+                        "tuning_status": "tuned",
+                        "fold_count": int(folds),
+                        "scoring": "neg_mean_absolute_error",
+                        "candidate_count": int(len(search.cv_results_["params"])),
+                        "best_score": float(search.best_score_),
+                        "selected_parameters": best_params,
+                    }
+                    for candidate_index, candidate in enumerate(search.cv_results_["params"]):
+                        cv_result_rows.append({
+                            "dataset": dataset, "outer_seed": int(split.seed), "model": model_name,
+                            "target_transform": transform_name, "candidate_index": candidate_index,
+                            "fold_count": int(folds), "scoring": "neg_mean_absolute_error",
+                            "candidate_count": int(len(search.cv_results_["params"])),
+                            "best_score": float(search.best_score_), "is_best": candidate_index == search.best_index_,
+                            "selected_parameters": json.dumps(best_params, sort_keys=True),
+                            "candidate_parameters": json.dumps(candidate, sort_keys=True),
+                            "mean_test_score": float(search.cv_results_["mean_test_score"][candidate_index]),
+                            "std_test_score": float(search.cv_results_["std_test_score"][candidate_index]),
+                        })
                 else:
-                    fitted = estimator.fit(X_fit, y_fit)
+                    cv_result_rows.append({
+                        "dataset": dataset, "outer_seed": int(split.seed), "model": model_name,
+                        "target_transform": transform_name, "candidate_index": None,
+                        "fold_count": None, "scoring": "not applicable", "candidate_count": 0,
+                        "best_score": None, "is_best": False, "selected_parameters": "{}",
+                        "candidate_parameters": "not applicable", "mean_test_score": None, "std_test_score": None,
+                    })
+                    with warnings.catch_warnings(record=True) as caught:
+                        warnings.simplefilter("always")
+                        fitted = estimator.fit(X_fit, y_fit)
+                    warning_records.extend(_warning_entries(caught, common={"model": model_name, "outer_seed": split.seed, "target_transform": transform_name}, stage="fit"))
 
-                pred_cal = predict_effort(fitted, X_cal)
-                pred_test = predict_effort(fitted, X_test)
+                with warnings.catch_warnings(record=True) as caught:
+                    warnings.simplefilter("always")
+                    pred_cal = predict_effort(fitted, X_cal)
+                    pred_test = predict_effort(fitted, X_test)
+                warning_records.extend(_warning_entries(caught, common={"model": model_name, "outer_seed": split.seed, "target_transform": transform_name}, stage="predict"))
                 common = {
                     "dataset": dataset,
                     "panel_id": panel_id,
@@ -338,7 +385,7 @@ def run_dataset(
                     importance_frame["fit_fraction"] = getattr(split, "fit_fraction", np.nan)
                     importance_frame["subsample"] = getattr(split, "subsample", np.nan)
                     importance_rows.extend(importance_frame.to_dict("records"))
-                fit_details.append({**common, "best_params": best_params})
+                fit_details.append({**common, "best_params": best_params, "cv": cv_metadata})
 
                 for coverage in (0.80, 0.90):
                     lo, hi, calibration = split_conformal_intervals(
@@ -371,9 +418,21 @@ def run_dataset(
                     estimator="gradient_boosting",
                     random_state=split.seed,
                 )
-                q_model.fit(X_fit, y_fit)
-                q_cal = np.maximum(q_model.predict(X_cal), 0.0)
-                q_test = np.maximum(q_model.predict(X_test), 0.0)
+                warning_context = {
+                    "model": "gradient_boosting_quantile",
+                    "outer_seed": int(split.seed),
+                    "target_transform": "raw",
+                    "quantile": float(quantile),
+                }
+                with warnings.catch_warnings(record=True) as caught:
+                    warnings.simplefilter("always")
+                    q_model.fit(X_fit, y_fit)
+                warning_records.extend(_warning_entries(caught, common=warning_context, stage="fit"))
+                with warnings.catch_warnings(record=True) as caught:
+                    warnings.simplefilter("always")
+                    q_cal = np.maximum(q_model.predict(X_cal), 0.0)
+                    q_test = np.maximum(q_model.predict(X_test), 0.0)
+                warning_records.extend(_warning_entries(caught, common=warning_context, stage="predict"))
                 quantile_predictions[quantile] = (q_cal, q_test)
             cal_lower, test_lower = quantile_predictions[q_low]
             cal_upper, test_upper = quantile_predictions[q_high]
@@ -449,6 +508,11 @@ def run_dataset(
         "point_metrics": point_metric_rows,
         "interval_metrics": interval_metric_rows,
     }
+    tables["cv_results"] = pd.DataFrame(cv_result_rows, columns=[
+        "dataset", "outer_seed", "model", "target_transform", "candidate_index",
+        "fold_count", "scoring", "candidate_count", "best_score", "is_best",
+        "selected_parameters", "candidate_parameters", "mean_test_score", "std_test_score",
+    ])
     if importance_rows:
         importance_frame = pd.DataFrame(importance_rows)
         tables["feature_importance"] = importance_frame
@@ -465,7 +529,9 @@ def run_dataset(
         tables["importance_rank_summary"] = pd.concat(summaries, ignore_index=True)
         tables["importance_rank_pairs"] = pd.concat(pairs, ignore_index=True)
 
-    write_experiment_artifacts(
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        artifact_index = write_experiment_artifacts(
         run_dir,
         tables=tables,
         json_artifacts={
@@ -473,6 +539,7 @@ def run_dataset(
             "sentinel_replacements.json": sentinel_counts,
             "row_filter.json": row_filter_info,
             "fit_details.json": fit_details,
+            "warning_records.json": warning_records,
             "data_quality_report.json": data_quality_report(
                 frame,
                 target=target,
@@ -481,7 +548,13 @@ def run_dataset(
                 categorical_columns=categorical,
             ),
         },
-    )
+        )
+    warning_records.extend(_warning_entries(caught, common={}, stage="artifact_write"))
+    if caught:
+        warning_path = run_dir / "warning_records.json"
+        warning_path.write_text(json.dumps(warning_records, indent=2, sort_keys=True), encoding="utf-8")
+        artifact_index["warning_records"] = "warning_records.json"
+        (run_dir / "artifact_index.json").write_text(json.dumps(artifact_index, indent=2, sort_keys=True), encoding="utf-8")
     return run_dir
 
 
@@ -528,6 +601,17 @@ def _append_intervals(
     )
 
 
+def _warning_entries(caught: Sequence[warnings.WarningMessage], *, common: dict[str, Any], stage: str) -> list[dict[str, Any]]:
+    """Serialize warnings with the runner stage and model context that emitted them."""
+    return [
+        {
+            **common,
+            "stage": stage,
+            "category": item.category.__name__,
+            "message": str(item.message),
+        }
+        for item in caught
+    ]
 def _verify_full_pool_reference(
     reference_run_dir: str | Path,
     *,
