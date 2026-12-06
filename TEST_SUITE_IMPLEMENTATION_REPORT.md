@@ -7,7 +7,7 @@
 
 ## Executive summary
 
-The repository now has a synthetic-data `pytest` suite, a GitHub Actions workflow, and additional local changes that record model tuning and warnings as run artifacts. The complete local test suite passes: **39 passed**. `git diff --check` also passes.
+The repository now has a synthetic-data `pytest` suite, a GitHub Actions workflow, and additional local changes that record model tuning and warnings as run artifacts. The complete suite passes in an isolated Python 3.13 environment: **39 passed**. Current whole-package coverage is **50%**. `git diff --check` also passes.
 
 The original test-suite commit is pushed to the maintenance branch. Subsequent changes—including CV results, structured warnings for main and quantile estimators, and additional tests—remain uncommitted and unpushed. The initial GitHub Actions run on the pushed commit failed, and its job log could not be retrieved through `gh`. No Actions run has verified the later changes.
 
@@ -15,7 +15,7 @@ The original test-suite commit is pushed to the maintenance branch. Subsequent c
 
 The work is software maintenance using temporary, invented data. The tests do not read benchmark files or make network calls. No frozen v0.5 protocol, historical research output, approved panel, or real raw benchmark dataset has been changed as part of the committed test suite or provenance work.
 
-The local working diff includes a 62-line ARFF row-width validation change in `src/effort_estimation/data.py`; this was present as an uncommitted workspace edit when the subsequent provenance task began. It is included in the current working tree but was not part of commit `1c00a77`.
+The local working diff includes an ARFF row-width validation change in `src/effort_estimation/data.py`. **Decision: include it in this maintenance update.** The implementation guide explicitly calls for malformed ARFF and schema-mismatch tests, and SciPy can silently accept extra dense row values. The change validates field count while respecting quoted commas and has targeted synthetic tests. It is relevant to the accepted test-suite scope and does not change research protocol or benchmark content. It remains uncommitted with the rest of the current working diff.
 
 ## Implemented test suite
 
@@ -46,11 +46,12 @@ Changes in `src/effort_estimation/runner.py` and `src/effort_estimation/reportin
 
 ## Verification
 
-Latest verification was run from the repository root using the available system Python 3.13 environment, with `PYTHONPATH=src`:
+Latest verification was run from the repository root using an isolated Python 3.13 virtual environment created outside the repository at `C:\Users\Ruhan\AppData\Local\Temp\esticalibre-tests-venv`. The environment has project dependencies, pytest, and pytest-cov installed. Editable installation encountered a Windows access-denied error while updating `src/esticalibre.egg-info`, so the run used `PYTHONPATH=src` to import the working tree without modifying package metadata:
 
 ```text
-python -m pytest -q
-39 passed in 4.21s
+python -m pytest --cov=effort_estimation --cov-report=term-missing -q
+39 passed in 14.03s
+Total package coverage: 50%
 ```
 
 Whitespace validation:
@@ -60,9 +61,9 @@ git diff --check
 passed
 ```
 
-Earlier coverage for the original test suite was **48% overall**. Coverage was not recalculated after the latest additions; the coverage figure should therefore be treated as the baseline for the earlier suite, not the current working tree.
+Coverage increased from the earlier 48% baseline to **50%** after the latest additions. Module coverage is: data 71%, splits 95%, intervals 92%, metrics 91%, preprocessing 88%, runner 59%, and inference 35%. Overall coverage includes application modules outside this test suite's initial scope, which account for most uncovered lines.
 
-An isolated `.venv-test` was attempted because the shared Python 3.11 environment has incompatible NumPy requirements. Its package installation did not complete: editable installation encountered a Windows access-denied error while writing `src/esticalibre.egg-info`, and the subsequent dependency installation encountered a locked package file. The final 39-test run therefore used the available system Python rather than that isolated environment.
+The shared Python 3.11 environment was not modified. A first in-repository virtual environment attempt encountered a locked file. The successful isolated environment is external to the repository; only editable package registration failed due the Windows egg-info access issue, so tests used the explicit source import path.
 
 ## CI and Git status
 
@@ -87,16 +88,16 @@ At report preparation, the branch was `maintenance/add-pytest-suite`, tracking `
  M tests/unit/test_intervals_metrics.py
 ```
 
-These changes were not committed or pushed in this work. The original commit remains at `1c00a77`, and no commit, push, merge, or history rewrite was performed for the new local changes.
+These changes were not committed or pushed in this work. The ARFF validation is considered in scope for this update because it closes the malformed ARFF/schema validation acceptance item. The original commit remains at `1c00a77`, and no commit, push, merge, or history rewrite was performed for the new local changes.
 
 ## Remaining work
 
 1. Inspect the complete final diff and determine which pre-existing workspace edits should be included in a follow-up commit.
-2. Run the suite in a clean isolated environment with dependencies installed successfully; ideally verify Python 3.11 and 3.13.
+2. If desired, resolve the Windows editable-install egg-info access issue and rerun through `pip install -e .`; the isolated source-tree test run already passes.
 3. Diagnose the failed GitHub Actions run using the GitHub UI or another method that exposes its logs.
 4. Commit and push the reviewed provenance/test updates to the maintenance branch, then verify the resulting Actions run.
 5. Recalculate the coverage report after the final changes.
 
 ## Conclusion
 
-The local suite currently passes all 39 tests, and the runner now includes synthetic coverage for CV provenance and warning attribution through quantile model fits and predictions. The maintenance branch contains the initial test-suite commit, while the latest provenance improvements remain only in the working tree. The work is not yet CI-verified or fully finalized on the remote branch.
+The isolated local suite passes all 39 tests at 50% overall package coverage. The runner now includes synthetic coverage for CV provenance and warning attribution through quantile model fits and predictions. The ARFF validator belongs in this maintenance update because it directly supports the guide's malformed-input requirement. The maintenance branch contains the initial test-suite commit, while the latest changes remain only in the working tree. The work is not yet CI-verified or fully finalized on the remote branch.
