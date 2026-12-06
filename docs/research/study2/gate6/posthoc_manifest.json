@@ -1,0 +1,56 @@
+{
+  "label": "post-hoc descriptive (not prespecified)",
+  "full_run_id": "study2-sip-v1-full-20261206T143857594695Z",
+  "full_run_fingerprint": {
+    "task_info_sha256": "28621aa8b0ce05c270085a78e96a4d37f1bb39c1a5d260059ff3c197de961a4a",
+    "dates_sha256": "4d5a5ea633969dd782ab3d6b2b0c6cf2fcc65d9bb1c22f332ac7d9abf5ead1e9",
+    "protocol_sha256": "590369d50491f0f8f6def480b7db4a5ca2f99a5505d4fbe6dccfb7e66b0afe8c",
+    "config_sha256": "31d57fd6a63e217aa5614e00310740ce74e99f54ed9beb88cf245f425e4f1360",
+    "code_commit": "86180a98b9ecd8380ecb0a9422606ddea2abdf81",
+    "code_dirty": false,
+    "components": [
+      "primary",
+      "strict_timing",
+      "seen_projects",
+      "project_grouped",
+      "raw_hours",
+      "extended_predictors",
+      "fixed_learner",
+      "training_size",
+      "importance",
+      "seed_diagnostics"
+    ]
+  },
+  "min_cell": 30,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261206,
+    "strata": "test year"
+  },
+  "estimate_bins_hours": [
+    "<=1 h",
+    "1-2 h",
+    "2-4 h",
+    "4-8 h",
+    "8-16 h",
+    ">16 h"
+  ],
+  "attribution": "SiP Task Effort Estimation, 2019, Dr Stephen Cullum / Software in Partnership Limited. Licensed under CC BY-NC-ND 4.0. https://github.com/Derek-Jones/SiP_dataset ; Jones & Cullum (2019), arXiv:1901.01621.",
+  "python": "3.13.7",
+  "packages": {
+    "numpy": "2.4.2",
+    "pandas": "2.2.3"
+  },
+  "outputs_sha256": {
+    "error_by_group.csv": "6ce9cf476d4723d1eec2d762033138f8e10f41c9828437364bed5396bcf4818e",
+    "coverage_by_group.csv": "a5546c270e2bc93863c8d90dda109889e1bc2c2238f8f4dd074fdcfce09383f9",
+    "calibration_by_estimate_bin.csv": "1adfca2a80a122adf14ba6449867868bfdc8093d47833f1e615a87df7ca8362d",
+    "a_star_coefficients.csv": "52978b4946e6e8d0cfc1ca52b85fda24767ad61c164ec11c79e8901a838ac696",
+    "importance_summary.csv": "d25611a8e96d6fccf28f3e56e523ebd6f0ba680328fb1bce705b3f3f69f0f976",
+    "fig1_error_by_estimate_bin.png": "8076e4fdc1335ff8a4aaff0de3e12fd0978899b236b0e5ef4117cc794368941f",
+    "fig2_coverage_by_estimate_bin.png": "96baa3798dee445af7d20a3ab27b2c5112e12c8bc9cc7ba6b13acd9f5c7adb28",
+    "fig3_coverage_by_year.png": "f77b6d95a71f7903603676e06642b17980ac52851155cb4d0bf81aace8691473",
+    "fig4_calibration_by_estimate_bin.png": "995cb3dce4abaf9b5cf4ff641b8a5eb35e5f3aea6ad5abc9e741621b0f7ce009",
+    "fig5_permutation_importance.png": "cc0c8c54c4dcf36b859e1bdc031b5c6675288a615ae7ecda0bd69f36bfecf4a2"
+  }
+}
