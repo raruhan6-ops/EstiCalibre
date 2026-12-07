@@ -1,10 +1,10 @@
 # Does Task Metadata Improve on a Calibrated Developer Estimate? A Prespecified Rolling-Origin Study of Task Effort Prediction and Prediction Intervals
 
-**Draft v0.1, 2026-12-07.** Paper B of the EstiCalibre programme (Study 2). Not yet submitted.
+**Draft v0.2, 2026-12-07** (v0.2: related work from literature search). Paper B of the EstiCalibre programme (Study 2). Not yet submitted.
 
 > **Drafting notes (remove before submission)**
 > - Every number comes from `docs/research/study2/gate5_results_record.md` (prespecified analyses) or `gate6_posthoc_analysis.md` (post hoc, labelled as such). Re-check against those records after any edit.
-> - The related-work section is a skeleton. Its citations are leads that still need a literature search, and all bibliographic metadata must be verified before submission (see the References note).
+> - Related work was drafted from a literature search on 2026-12-07 (§2 marks which sources were read in full ✓ and which only via abstract or metadata ◐). The ◐ sources must be read in full, and all bibliographic metadata verified, before submission.
 > - "Prespecified" means locked and hash-recorded in the project repository before any outcome was computed. The protocol was **not** registered with an external registry. Keep this wording.
 > - Author, affiliation and venue are still to be decided. Candidates: Empirical Software Engineering, Information and Software Technology, or PROMISE.
 
@@ -29,7 +29,7 @@ Intervals were built by split conformal prediction and conformalised quantile re
 - **Metadata alone:** B was about 2 h per task worse than A\*.
 - **Robustness:** the result held across five seeds and four of six sensitivity analyses. The remaining two are uninformative: a weaker raw-hours baseline, and a 25-task subset.
 - **Intervals:** split-conformal intervals reached nominal coverage pooled across years. Post hoc analysis showed they over-cover small tasks and under-cover large ones; CQR reduced this.
-- **Data feature:** 36% of test tasks record actual hours exactly equal to the estimate.
+- **Data feature:** 36% of test tasks record actual hours exactly equal to the estimate, in line with an earlier report on SiP.
 
 **Conclusion.** In this organisation, a two-parameter correction of the developer's estimate captured essentially all of the accuracy that task metadata and ML could add. Evaluations of ML estimators should include a calibrated-estimate baseline, and should report interval coverage conditional on task size.
 
@@ -39,7 +39,7 @@ Intervals were built by split conformal prediction and conformalised quantile re
 
 ## 1. Introduction
 
-Effort estimates for software tasks are routinely produced by the developers who will do the work. Expert judgement remains the dominant estimation practice in industry, and a long line of research asks whether formal models can do better [Jørgensen 2004; Jørgensen & Shepperd 2007 — *verify*].
+Effort estimates for software tasks are routinely produced by the developers who will do the work. Expert judgement remains the dominant estimation practice in industry, and a long line of research asks whether formal models can do better [Jørgensen 2004 ◐; Jørgensen 2007 ✓; Sarro et al. ✓].
 
 Comparisons between ML estimators and expert estimates often have one or more of the following features:
 - they use the raw expert estimate as the baseline;
@@ -53,35 +53,91 @@ Each choice can flatter the model:
 
 This study asks a narrower question, which we think is more useful in practice: **once the developer's estimate has been bias-corrected, does task metadata recorded at estimation time add predictive accuracy?** We also ask whether calibrated prediction intervals can be attached to these predictions.
 
-We answer on the SiP dataset, a public record of 10,266 tasks from one UK software company [Jones & Cullum 2019]. It contains, for each task, the developer's estimate, the actual hours, and the dates the task was estimated, started and completed. Those dates allow a design in which each prediction uses only information that existed at the time.
+We answer on the SiP dataset, a public record of 10,266 tasks from one UK software company [Jones & Cullum 2019]. It contains, for each task, the developer's estimate, the actual hours, and the dates the task was estimated, started and completed. Those dates allow a design in which each prediction uses only information that existed at the time. The dataset's original analysis fitted actual effort to the estimate in-sample and found project and developer effects [Jones & Cullum 2019]. It did not test whether those effects improve prediction.
 
 The contributions are:
 1. A prespecified, rolling-origin comparison of a raw estimate, a calibrated estimate, metadata-only ML and metadata-plus-estimate ML, scored on identical tasks with paired inference.
 2. A clear negative result: metadata plus ML did not improve on the calibrated estimate. The confidence interval excludes gains above about 4% of MAE, and the result is robust to learner choice, seeds, predictor set and evaluation design.
 3. An evaluation of log-scale split conformal and CQR intervals in a temporal setting. Post hoc analysis shows that pooled coverage hides strong dependence on task size.
-4. A data observation relevant to every SiP analysis: over a third of tasks record actual hours exactly equal to the estimate.
+4. A size profile of SiP's known exact-match property, in which over a third of tasks record actual hours equal to the estimate [Jones 2022], and a demonstration of how it changes which condition wins under different losses.
 5. An open, tested pipeline in which an integrity run must pass before any held-out result can be computed.
 
 ## 2. Background and related work
 
-*Skeleton: each theme still needs a literature search; cited works are leads to verify.*
+*Status (2026-12-07): sources marked ✓ were read in full text or on their official landing page; sources marked ◐ were checked only via abstract, metadata or a secondary summary. Every entry still needs a final bibliographic check (§References).*
 
-**Expert estimation and its bias.** Reviews of expert estimation [Jørgensen 2004 — *verify*] report systematic over-optimism and a dependence of error on task size. Regression-based correction of expert estimates is an old idea. *To do: locate prior work on statistical calibration or "debiasing" of expert estimates and position A\* against it.*
+### 2.1 Expert estimates versus formal models
 
-**ML versus expert estimates.** *To do: summarise comparative studies, noting which used the expert estimate as an input, which used temporal validation, and which used a corrected estimate as the baseline.*
+Jørgensen reviewed sixteen studies comparing expert judgement with formal effort models [Jørgensen 2007 ✓]. Expert estimates were more accurate on average in ten of them. Two conditions favoured experts:
+- models that were not calibrated to the organisation using them;
+- context known to the experts but not captured by the model.
 
-**Temporal validity.** Effort models evaluated with random splits can overstate performance relative to time-ordered evaluation [Bosu, MacDonell & Whigham 2020 — *verify*]. Rolling-origin evaluation is standard in forecasting [Tashman 2000 — *verify*].
+In the four studies that combined judgement and a model, the combination was about as accurate as the best single method. An earlier review describes typical biases in expert estimates [Jørgensen 2004 ◐]. Expert-stated 90% prediction intervals have been reported to contain the actual effort only 60–70% of the time (Jørgensen, Teigen et al. 2004, as cited in [Jørgensen 2007 ✓]).
 
-**Accuracy measures.** Ratio-based measures such as MMRE are known to be biased toward under-prediction [Kitchenham et al. 2001; Shepperd & MacDonell 2012 — *verify*]. We use absolute error in hours as the primary loss, with absolute log error as a key secondary.
+Our design takes up both of those conditions. A\* is calibrated to the organisation. Condition C gives a model the expert's estimate together with the recorded context, to test whether that context adds information.
 
-**Prediction intervals and conformal prediction.**
-- Split conformal prediction gives finite-sample marginal coverage under exchangeability [Vovk et al. 2005; Lei et al. 2018 — *verify*].
-- CQR adapts interval width to the input [Romano, Patterson & Candès 2019 — *verify*].
-- Coverage is marginal, not conditional, and time-ordered data violate exchangeability. Both points matter in §5.4 and §6.
+### 2.2 Correcting expert estimates statistically
 
-**The SiP dataset.** SiP was released with an analysis of estimation behaviour in the company [Jones & Cullum 2019]. *To do: summarise what that analysis reports about rounding and estimate–actual equality, and make sure §5.6 does not claim novelty for something they already describe.*
+Several lines of work adjust an expert's estimate rather than replace it:
+- **Regression toward the mean.** An early proposal adjusts estimates by analogy toward the productivity of average projects [Jørgensen, Indahl & Sjøberg 2003 ◐].
+- **Learning From Mistakes (LFM).** LFM learns to predict the type, severity and magnitude of experts' past misestimates, then uses those predictions to adjust new estimates [Sarro, Moussa, Petrozziello & Harman ✓]. On 402 industrial projects, it beat random guessing, the experts and traditional machine learners in 31 of 36 cases.
+- **Concurrent preprint (not peer reviewed).** Liu & Liu compare three ways of correcting recorded estimates on 4,294 Jira maintenance tasks: contextual correction, two-parameter local calibration, and direct regression [Liu & Liu 2026 ◐]. In their two prespecified primary comparisons, the contextual model did not achieve lower MAE than calibration on held-out projects or on a sequential split.
+- **Combining estimators.** On four public project datasets, a recent preprint found that combination rules rarely produced reliable gains [Ihsine & Ihsine 2026 ◐]. In the one dataset with a recorded human estimate, equal-weight combination was clearly worse than the human estimate alone.
 
-**Relation to Study 1.** A companion study (Paper A) benchmarks retrospective effort models and intervals on small public project-level datasets, where the timing of predictors cannot be verified. This study differs in four ways: task-level data, dated records, a planning-time prediction contract, and a calibrated-estimate baseline. Its results do not depend on Paper A's.
+A\* is the simplest member of this family: a two-parameter log-linear correction fitted on the organisation's own history. Relative to LFM and to contextual correction, our question is whether *any* model that also uses recorded task context beats that minimal correction, when evaluated in time order and under a locked protocol.
+
+### 2.3 Simple baselines
+
+Effort-estimation research has repeatedly found that sophisticated models fail to beat simple baselines:
+- Whigham, Owen and MacDonell proposed an automatically transformed linear model (ATLM) as a default baseline [Whigham et al. 2015 ◐].
+- Sarro and Petrozziello proposed a linear-programming baseline, LP4EE [Sarro & Petrozziello 2018 ◐].
+- In agile story-point estimation, a replication found that a deep-learning estimator rarely beat mean or median guessing [Tawosi, Moussa & Sarro 2022 ◐].
+
+The calibrated estimate plays the same role for estimate-based prediction that these baselines play for size-based prediction.
+
+### 2.4 Time-aware evaluation
+
+**Chronological evaluation.** Chronological splits restrict training data to projects completed before the one being predicted [Lokan & Mendes 2014 ◐]. Moving-window studies give mixed evidence on whether recent data alone predicts better. Bosu, MacDonell and Whigham argue for time-aware models and evaluation [Bosu et al. 2020 ◐].
+
+**Change over time.** Minku and Yao frame effort estimation as learning in a non-stationary environment [Minku & Yao 2017 ◐]. Rolling-origin evaluation is standard in forecasting [Tashman 2000 ◐].
+
+**Our design.** We use rolling annual origins with an explicit rule that only labels known by each origin may be used.
+
+### 2.5 Accuracy measures
+
+Ratio-based measures such as MMRE are biased toward models that under-predict [Kitchenham et al. 2001 ◐; Shepperd & MacDonell 2012 ◐]. We therefore use absolute error in hours as the primary loss, and absolute log error as a key secondary loss. §6 shows that these two losses can rank the conditions differently.
+
+### 2.6 Prediction intervals and conformal prediction
+
+**Split conformal prediction** gives finite-sample marginal coverage under exchangeability [Vovk, Gammerman & Shafer 2005 ◐; Lei et al. 2018 ◐].
+- **CQR** adapts interval width to the inputs [Romano, Patterson & Candès 2019 ◐].
+- **Mondrian conformal prediction** calibrates separately within categories, giving coverage within each category [Vovk et al. 2005 ◐].
+
+**In effort estimation,** conformal predictors were proposed early on, using ridge regression [Papadopoulos, Papatheocharous & Andreou 2009 ◐]. Bootstrap and Bayesian interval methods have also been studied [Song, Minku & Yao ◐]. Model-based intervals nevertheless remain rare in effort-estimation evaluations.
+
+**Two caveats apply here.** Coverage is marginal, not conditional. Time-ordered data also break exchangeability. §5.4 and §5.6 show both effects.
+
+### 2.7 The SiP dataset and earlier analysis
+
+**What the original analysis found.** SiP was released with an analysis by the company's director and an external analyst [Jones & Cullum 2019 ✓]. It is in-sample and explanatory; the authors state that prediction was not their aim. Their main findings:
+- A log–log fit gives HoursActual ≈ 1.1 × HoursEstimate^0.87, explaining over 70% of the variance. Small estimates tend to be exceeded and larger estimates are biased toward overestimation.
+- Adding project, developer and team-size effects improves in-sample fit, but only modestly.
+- Estimates cluster on round numbers and on whole days (7, 14, 21, 28 h).
+- About 90% of tasks were estimated and started on the same day.
+- Actuals were entered at the end of the day, with seven hours to account for each day.
+
+**Exact matches.** A later blog analysis of 8,252 unique tasks reported that 37% of estimates exactly equal the actual, 30% are underestimates and 33% overestimates [Jones 2022 ✓].
+
+**How our study builds on this.**
+- **A\*.** Our A\* has the same functional form as the original in-sample model. We fit it out of sample at each origin and get similar coefficients (slope 0.885–0.890).
+- **Our question.** Our contribution is the predictive test that the original analysis did not attempt: does the in-sample explanatory value of project, person and task type turn into out-of-sample accuracy beyond the calibrated estimate?
+- **Exact matches.** We report the exact-match rate as a known property of SiP. Our additions are its size profile and its consequences for evaluation metrics.
+
+**Contrast with the laboratory literature.** The size pattern in SiP, with small tasks overrun and large tasks overestimated, runs opposite to the pattern often reported in judgement research. There, small tasks tend to be overestimated and large ones underestimated [Halkjelsvik & Jørgensen 2012 ◐]. Organisational context, such as fixed-price client estimates and estimates locked at authorisation, may explain this. We do not test that.
+
+### 2.8 Relation to Study 1
+
+A companion study (Paper A) benchmarks retrospective effort models and intervals on small public project-level datasets, where the timing of predictors cannot be verified. This study differs in four ways: task-level data, dated records, a planning-time prediction contract, and a calibrated-estimate baseline. Its results do not depend on Paper A's.
 
 ## 3. Research questions
 
@@ -171,7 +227,7 @@ Intervals were evaluated by:
 - empirical coverage (PICP);
 - mean width (MPIW);
 - width normalised by the fit-set median;
-- the interval score [Gneiting & Raftery 2007 — *verify*].
+- the interval score [Gneiting & Raftery 2007 ◐].
 
 ### 4.5 Endpoints and inference
 
@@ -314,10 +370,10 @@ The following analyses were added after the results above were seen. They involv
 - The raw estimate had the lowest MAE in every bin up to 16 h. Calibration helped only above 16 h.
 
 **Many actuals equal the estimate.**
-- 36% of test tasks, and 37.5% of the population, record actual hours exactly equal to the estimate.
+- 36% of test tasks, and 37.5% of the population, record actual hours exactly equal to the estimate. This agrees with the 37% reported earlier for 8,252 SiP tasks [Jones 2022].
 - The share is 43–53% for tasks estimated at 4 h or less, and 25–50% in every year from 2004 to 2014.
 - This explains why the raw estimate has the lowest median and log error: any adjustment moves these tasks away from their recorded value.
-- We cannot tell whether this reflects accurate small-task estimation or a recording practice in which time was booked to match the estimate.
+- We cannot tell whether this reflects accurate small-task estimation or a recording practice in which time was booked to match the estimate. The original analysis notes that actuals were entered at the end of the day and that seven hours had to be accounted for daily [Jones & Cullum 2019]. That makes booking to the estimate plausible, but does not show it.
 
 **Bias depends on task size** ([Figure 4](../study2/gate6/fig4_calibration_by_estimate_bin.png)).
 - The geometric mean of actual ÷ estimate is about 1.08–1.10 for tasks up to 4 h and 0.55 for tasks above 16 h.
@@ -336,7 +392,7 @@ The following analyses were added after the results above were seen. They involv
 
 The importance results explain why. Once the estimate is known, the metadata carries little additional information about effort. Without the estimate, metadata alone is far worse: the developer's estimate already encodes most of what the categorical fields could tell a model, and more.
 
-If a study reports that ML "beats the expert" against the raw estimate, part of that gain may simply be bias correction. Here, C's mean advantage over the raw estimate (+0.38 h) is about the same as A\*'s (+0.43 h). We recommend that comparisons of ML estimators with expert estimates include a calibrated-estimate baseline.
+If a study reports that ML "beats the expert" against the raw estimate, part of that gain may simply be bias correction. This complements work that improves expert estimates by learning their errors [Sarro et al. ✓]: in SiP, a two-parameter version of that idea already captured the available gain. A concurrent task-level study on Jira data reached a similar conclusion for contextual correction versus calibration [Liu & Liu 2026 ◐]. Here, C's mean advantage over the raw estimate (+0.38 h) is about the same as A\*'s (+0.43 h). We recommend that comparisons of ML estimators with expert estimates include a calibrated-estimate baseline.
 
 **Mean and typical-task accuracy disagree.** Calibration improved mean and squared error but worsened median and log error. Under a skewed effort distribution, the choice of loss changes the winner. The primary endpoint (absolute error in hours) weights large tasks heavily, and those tasks hold most of the error. The exact-match phenomenon makes the disagreement sharper. Readers interested in typical-task accuracy will reach a different practical conclusion than readers interested in total hours.
 
@@ -349,13 +405,13 @@ CQR largely corrected this at the cost of wider intervals. Size-conditional (Mon
 2. report a CQR interval around it;
 3. flag large estimates and new projects, where intervals are least reliable.
 
-ML on task metadata is not justified by these data.
+ML on task metadata is not justified by these data. This echoes the repeated finding that simple baselines are hard to beat in effort estimation (§2.3).
 
 ## 7. Threats to validity
 
 **Construct validity.**
 - `HoursActual` is recorded effort, and the 36% exact-match share suggests some actuals may be bookings to the estimate rather than measurements. If so, error is understated for all conditions, most of all for the raw estimate.
-- The prediction moment is the estimate date, at day precision. Nearly all estimates share a date with the task start, so we cannot rule out that some were revised after work began.
+- The prediction moment is the estimate date, at day precision. Nearly all estimates share a date with the task start (about 90%, as also reported in [Jones & Cullum 2019]). The company's workflow locked the estimate once the client approved the task [Jones & Cullum 2019], which argues against later revision. We still cannot verify the order of events within a day.
 
 **Internal validity.**
 - Leakage was controlled by the label-availability rule, by fitting and tuning inside each origin, and by synthetic tests.
@@ -398,28 +454,43 @@ The study uses a public, anonymised dataset under its licence terms. People appe
 
 ## References
 
-*All entries must be checked against the original sources before submission (authors, titles, venues, years and identifiers). Entries marked *verify* in the text are leads from memory or from project documents and have not been confirmed.*
+*Search and verification status, 2026-12-07.*
+- ✓ means the full text or official landing page was read for this draft.
+- ◐ means the source was checked only by abstract, metadata or a secondary summary; read it in full before submission.
+- Volume and page details marked "verify" have not been confirmed.
 
-- Bosu, M. F., MacDonell, S. G., & Whigham, P. A. (2020). Time-aware models for software effort estimation. arXiv:2012.01596.
-- Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. *Journal of the American Statistical Association*, 102(477).
-- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2).
-- Jones, D. M., & Cullum, S. (2019). SiP effort estimation dataset analysis. arXiv:1901.01621. *[verify exact title]*
-- Jones, D. M., & Nichols, W. R. (2021). The CESAW dataset: a conversation. arXiv:2106.03679.
-- Jørgensen, M. (2004). A review of studies on expert estimation of software development effort. *Journal of Systems and Software*, 70(1–2).
-- Jørgensen, M., & Shepperd, M. (2007). A systematic review of software development cost estimation studies. *IEEE Transactions on Software Engineering*, 33(1).
-- Kitchenham, B. A., Pickard, L. M., MacDonell, S. G., & Shepperd, M. J. (2001). What accuracy statistics really measure. *IEE Proceedings – Software*, 148(3).
-- Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J., & Wasserman, L. (2018). Distribution-free predictive inference for regression. *Journal of the American Statistical Association*, 113(523).
-- Romano, Y., Patterson, E., & Candès, E. J. (2019). Conformalized quantile regression. *Advances in Neural Information Processing Systems 32*.
-- Shepperd, M., & MacDonell, S. (2012). Evaluating prediction systems in software project estimation. *Information and Software Technology*, 54(8).
-- SiP dataset repository. https://github.com/Derek-Jones/SiP_dataset (commit `fed32c65e974bdcabd417c695508fed05f93c215`).
-- Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: an analysis and review. *International Journal of Forecasting*, 16(4).
-- Vovk, V., Gammerman, A., & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer.
-- *To add:* scikit-learn (Pedregosa et al. 2011); random forests (Breiman 2001); gradient boosting (Friedman 2001); bootstrap (Efron & Tibshirani 1993); Wilcoxon (1945); Mondrian conformal prediction; prior work on calibrating expert estimates.
+- Bosu, M. F., MacDonell, S. G., & Whigham, P. A. (2020). Time-aware models for software effort estimation. arXiv:2012.01596. ◐
+- Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. *Journal of the American Statistical Association*, 102(477). ◐ verify
+- Halkjelsvik, T., & Jørgensen, M. (2012). From origami to software development: A review of studies on judgment-based predictions of performance time. *Psychological Bulletin*, 138(2), 238–271. ◐
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2), 65–70. ◐ verify
+- Ihsine, A., & Ihsine, S. (2026). When does combining software-effort estimates help? Evidence from four public project datasets. arXiv:2611.06948 (preprint). ◐
+- Jones, D. M. (2022, June 19). Over/under estimation factor for "most estimates". *The Shape of Code* (blog). https://shape-of-code.com/2022/06/19/over-under-estimation-factor-for-most-estimates/ ✓
+- Jones, D. M., & Cullum, S. (2019). A conversation around the analysis of the SiP effort estimation dataset. arXiv:1901.01621. ✓
+- Jones, D. M., & Nichols, W. R. (2021). The CESAW dataset: a conversation. arXiv:2106.03679. ◐
+- Jørgensen, M. (2004). A review of studies on expert estimation of software development effort. *Journal of Systems and Software*, 70(1–2), 37–60. ◐ verify pages
+- Jørgensen, M. (2007). Forecasting of software development work effort: Evidence on expert judgement and formal models. *International Journal of Forecasting*, 23(3), 449–462. ✓ (author's preprint read; verify volume and pages)
+- Jørgensen, M., Indahl, U., & Sjøberg, D. (2003). Software effort estimation by analogy and "regression toward the mean". *Journal of Systems and Software*, 68(3). ◐ verify authors and volume
+- Kitchenham, B. A., Pickard, L. M., MacDonell, S. G., & Shepperd, M. J. (2001). What accuracy statistics really measure. *IEE Proceedings – Software*, 148(3). ◐
+- Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J., & Wasserman, L. (2018). Distribution-free predictive inference for regression. *Journal of the American Statistical Association*, 113(523). ◐
+- Liu, Y., & Liu, Z. (2026). Correcting recorded software effort estimates: An empirical comparison of contextual correction, local calibration, and direct regression. Zenodo preprint, doi:10.5281/zenodo.24531049 (not peer reviewed). ◐
+- Lokan, C., & Mendes, E. (2014). Investigating the use of duration-based moving windows to improve software effort prediction: A replicated study. *Information and Software Technology*, 56(9). doi:10.1016/j.infsof.2014.02.008. ◐
+- Minku, L. L., & Yao, X. (2017). Which models of the past are relevant to the present? A software effort estimation approach to exploiting useful past models. *Automated Software Engineering*, 24. doi:10.1007/s10515-016-0209-7. ◐ verify volume
+- Papadopoulos, H., Papatheocharous, E., & Andreou, A. S. (2009). Reliable confidence intervals for software effort estimation. ◐ verify authors, venue and year
+- Romano, Y., Patterson, E., & Candès, E. J. (2019). Conformalized quantile regression. *Advances in Neural Information Processing Systems 32*. ◐
+- Sarro, F., Moussa, R., Petrozziello, A., & Harman, M. Learning from mistakes: Machine learning enhanced human expert effort estimates. *IEEE Transactions on Software Engineering*. ✓ (accepted manuscript read; verify year, volume and DOI)
+- Sarro, F., & Petrozziello, A. (2018). Linear programming as a baseline for software effort estimation. *ACM Transactions on Software Engineering and Methodology*, 27(3). ◐ verify
+- Shepperd, M., & MacDonell, S. (2012). Evaluating prediction systems in software project estimation. *Information and Software Technology*, 54(8). ◐
+- SiP dataset repository. https://github.com/Derek-Jones/SiP_dataset (commit `fed32c65e974bdcabd417c695508fed05f93c215`). ✓
+- Song, L., Minku, L. L., & Yao, X. Software effort interval prediction via Bayesian inference and synthetic bootstrap resampling. *ACM TOSEM*. ◐ verify title, year and venue
+- Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: An analysis and review. *International Journal of Forecasting*, 16(4). ◐
+- Tawosi, V., Moussa, R., & Sarro, F. (2022). Deep learning for agile effort estimation: Have we solved the problem yet? *IEEE Transactions on Software Engineering* (arXiv:2201.05401). ◐ verify
+- Vovk, V., Gammerman, A., & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer. ◐
+- Whigham, P. A., Owen, C. A., & MacDonell, S. G. (2015). A baseline model for software effort estimation. *ACM Transactions on Software Engineering and Methodology*, 24(3), Article 20. doi:10.1145/2738037. ◐
+- *Still to add, with verified metadata:* scikit-learn (Pedregosa et al. 2011), random forests (Breiman 2001), gradient boosting (Friedman 2001), bootstrap (Efron & Tibshirani 1993), Wilcoxon (1945), and Jørgensen & Shepperd (2007), the systematic review of cost-estimation studies.
 
 ---
 
 ### Appendix A. Figures
-
 1. [Error by estimate size and the C vs A\* gain by size](../study2/gate6/fig1_error_by_estimate_bin.png)
 2. [Split-conformal coverage by estimate size](../study2/gate6/fig2_coverage_by_estimate_bin.png)
 3. [Split-conformal coverage by test year](../study2/gate6/fig3_coverage_by_year.png)
