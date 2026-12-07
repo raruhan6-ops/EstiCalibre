@@ -1,6 +1,6 @@
 # Does Task Metadata Improve on a Calibrated Developer Estimate? A Prespecified Rolling-Origin Study of Task Effort Prediction and Prediction Intervals
 
-**Draft v0.3, 2026-12-07** (v0.3: citations checked against full texts). Paper B of the EstiCalibre programme (Study 2). Not yet submitted.
+**Draft v0.4, 2026-12-07** (v0.4: method references added). Paper B of the EstiCalibre programme (Study 2). Not yet submitted.
 
 > **Drafting notes (remove before submission)**
 > - Every number comes from `docs/research/study2/gate5_results_record.md` (prespecified analyses) or `gate6_posthoc_analysis.md` (post hoc, labelled as such). Re-check against those records after any edit.
@@ -220,15 +220,16 @@ Models are refitted at each origin. Test tasks never enter fitting, tuning or ca
 **Fitting and back-transformation.** A\*, B and C were fitted on log hours and back-transformed by exponentiation, with no smearing correction. This targets the conditional median, which minimises absolute error.
 
 **Model selection for B and C.** At each origin, B and C were selected separately, inside the fit set:
-- **Candidates:** ridge regression, random forests and gradient boosting, over a small fixed grid.
+- **Candidates:** ridge regression [Hoerl & Kennard 1970], random forests [Breiman 2001] and gradient boosting [Friedman 2001], over a small fixed grid.
 - **Validation:** a three-fold expanding-window split ordered by estimate date, scored on back-transformed MAE.
 - **Encoding:** categorical inputs were one-hot encoded, with categories seen fewer than 10 times, or never seen, mapped to an "infrequent" level.
+- **Implementation:** Python 3.13.7 with scikit-learn 1.9.1 [Pedregosa et al. 2011], NumPy 2.5.5, pandas 3.1.2 and SciPy 1.18.1, as recorded in the run manifest.
 
 ### 4.4 Prediction intervals
 
 Nominal levels were 80% and 90%. Three methods were used, all on the log scale:
 - **Split conformal:** absolute log residuals on the calibration set, giving multiplicative intervals [ŷ·e^−q, ŷ·e^q], with q the ⌈(m+1)(1−α)⌉-th smallest score.
-- **CQR:** gradient-boosting quantile models for B and C, and linear quantile regression for A\*.
+- **CQR:** gradient-boosting quantile models for B and C [Friedman 2001], and linear quantile regression for A\* [Koenker & Bassett 1978].
 - **Uncorrected quantile regression:** the same quantile models without the conformal correction.
 
 Intervals were evaluated by:
@@ -240,12 +241,12 @@ Intervals were evaluated by:
 ### 4.5 Endpoints and inference
 
 **Primary endpoint.** The mean paired difference d̄ = mean(AE_A\* − AE_C) over the 1,808 test tasks, where AE is absolute error in hours. Positive values favour C.
-- **Confidence interval:** a 95% percentile bootstrap with 10,000 resamples, resampling tasks within test years.
+- **Confidence interval:** a 95% percentile bootstrap [Efron & Tibshirani 1993] with 10,000 resamples, resampling tasks within test years.
 - **Decision rule:** C is "more accurate" if the lower bound exceeds 0, "less accurate" if the upper bound is below 0, and otherwise there is "no demonstrated difference".
-- **Robustness:** a bootstrap over (project × year) clusters.
-- **Descriptive support:** a Wilcoxon signed-rank test.
+- **Robustness:** a bootstrap over (project × year) clusters [Field & Welsh 2007].
+- **Descriptive support:** a Wilcoxon signed-rank test [Wilcoxon 1945].
 
-**Key secondary endpoints**, with Holm adjustment over the two:
+**Key secondary endpoints**, with Holm adjustment over the two [Holm 1979]:
 - (a) AE_A − AE_C;
 - (b) the A\* − C difference in absolute log error.
 
@@ -466,12 +467,18 @@ The study uses a public, anonymised dataset under its licence terms. People appe
 *Verification status, 2026-12-07.*
 - ✓ means the full text was read from a local copy and the claim the draft cites it for was checked against it. DOIs come from Crossref or from the article itself.
 - ◐ means the source was checked only by its abstract or metadata.
+- ● marks a standard method reference, cited only for the method or software used. Its bibliographic details were confirmed via Crossref or the publisher page, but the full text was not re-read.
 - Local copies of the PDFs are kept in `docs/research/References/`, which is git-ignored because of publisher copyright.
 
 - Bosu, M. F., MacDonell, S. G., & Whigham, P. A. (2020). Time-aware models for software effort estimation. In *Proc. 32nd Int. Conf. on Software Engineering and Knowledge Engineering (SEKE 2020)*, 164–167. https://doi.org/10.18293/SEKE2020-083 (also arXiv:2012.01596) ✓
+- Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324 ●
+- Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall/CRC. https://doi.org/10.1201/9780429246593 ●
+- Field, C. A., & Welsh, A. H. (2007). Bootstrapping clustered data. *Journal of the Royal Statistical Society: Series B*, 69(3), 369–390. https://doi.org/10.1111/j.1467-9868.2007.00593.x ●
+- Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *The Annals of Statistics*, 29(5), 1189–1232. https://doi.org/10.1214/aos/1013203451 ●
 - Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. *Journal of the American Statistical Association*, 102(477), 359–378. https://doi.org/10.1198/016214506000001437 ✓
 - Halkjelsvik, T., & Jørgensen, M. (2012). From origami to software development: A review of studies on judgment-based predictions of performance time. *Psychological Bulletin*, 138(2), 238–271. https://doi.org/10.1037/a0025996 ✓
-- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2), 65–70. (no DOI) ✓
+- Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. *Technometrics*, 12(1), 55–67. https://doi.org/10.1080/00401706.1970.10488634 ●
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6, 65–70. (no DOI) ✓
 - Ihsine, A., & Ihsine, S. (2026). When does combining software-effort estimates help? Evidence from four public project datasets. arXiv:2611.06948 (preprint). https://doi.org/10.48550/arXiv.2611.06948 ✓
 - Jones, D. M. (2022, June 19). Over/under estimation factor for "most estimates". *The Shape of Code* (blog). https://shape-of-code.com/2022/06/19/over-under-estimation-factor-for-most-estimates/ ✓
 - Jones, D. M., & Cullum, S. (2019). A conversation around the analysis of the SiP effort estimation dataset. arXiv:1901.01621. https://doi.org/10.48550/arXiv.1901.01621 ✓
@@ -480,15 +487,17 @@ The study uses a public, anonymised dataset under its licence terms. People appe
 - Jørgensen, M. (2007). Forecasting of software development work effort: Evidence on expert judgement and formal models. *International Journal of Forecasting*, 23, 449–462. https://doi.org/10.1016/j.ijforecast.2007.05.008 ✓
 - Jørgensen, M., Indahl, U., & Sjøberg, D. (2003). Software effort estimation by analogy and "regression toward the mean". *Journal of Systems and Software*, 68, 253–262. https://doi.org/10.1016/S0164-1212(03)00066-9 ✓
 - Kitchenham, B. A., Pickard, L. M., MacDonell, S. G., & Shepperd, M. J. (2001). What accuracy statistics really measure. *IEE Proceedings – Software*, 148(3), 81–85. https://doi.org/10.1049/ip-sen:20010506 ✓
+- Koenker, R., & Bassett, G. (1978). Regression quantiles. *Econometrica*, 46(1), 33–50. https://doi.org/10.2307/1913643 ● (verify end page)
 - Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J., & Wasserman, L. (2018). Distribution-free predictive inference for regression. *Journal of the American Statistical Association*, 113, 1094–1111. https://doi.org/10.1080/01621459.2017.1307116 ✓
 - Liu, Y., & Liu, Z. (2026). Correcting recorded software effort estimates: An empirical comparison of contextual correction, local calibration, and direct regression. Zenodo preprint (not peer reviewed). https://doi.org/10.5281/zenodo.24531049 ◐ (abstract only; full text not in the local folder)
 - Lokan, C., & Mendes, E. (2014). Investigating the use of duration-based moving windows to improve software effort prediction: A replicated study. *Information and Software Technology*, 56(9), 1063–1075. https://doi.org/10.1016/j.infsof.2014.02.008 ◐ (the local file of the same name is Nguyen et al. 2019, not this paper)
 - Minku, L. L., & Yao, X. (2017). Which models of the past are relevant to the present? A software effort estimation approach to exploiting useful past models. *Automated Software Engineering*, 24, 499–542. https://doi.org/10.1007/s10515-016-0209-7 ✓
 - Nguyen, V., Huynh, T., Boehm, B., Huang, L., & Truong, T. (2019). Investigating the use of duration-based windows and estimation by analogy for COCOMO. *Journal of Software: Evolution and Process*. https://doi.org/10.1002/smr.2176 ✓ (verify volume and article number)
 - Papadopoulos, H., Papatheocharous, E., & Andreou, A. S. (2009). Reliable confidence intervals for software effort estimation. In *AIAI-2009 Workshops Proceedings*, 211–220. (no DOI found) ✓
+- Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12(85), 2825–2830. (no DOI; https://jmlr.org/papers/v12/pedregosa11a.html) ●
 - Romano, Y., Patterson, E., & Candès, E. J. (2019). Conformalized quantile regression. In *Advances in Neural Information Processing Systems 32 (NeurIPS 2019)*. (no DOI) ✓
-- Sarro, F., Moussa, R., Petrozziello, A., & Harman, M. (2022). Learning from mistakes: Machine learning enhanced human expert effort estimates. *IEEE Transactions on Software Engineering*, 48, 1868–1882. https://doi.org/10.1109/TSE.2020.3040793 ✓
 - Sarro, F., & Petrozziello, A. (2018). Linear programming as a baseline for software effort estimation. *ACM Transactions on Software Engineering and Methodology*, 27(3), Article 12. https://doi.org/10.1145/3234940 ✓
+- Sarro, F., Moussa, R., Petrozziello, A., & Harman, M. (2022). Learning from mistakes: Machine learning enhanced human expert effort estimates. *IEEE Transactions on Software Engineering*, 48, 1868–1882. https://doi.org/10.1109/TSE.2020.3040793 ✓
 - Shepperd, M., & MacDonell, S. (2012). Evaluating prediction systems in software project estimation. *Information and Software Technology*, 54, 820–827. https://doi.org/10.1016/j.infsof.2011.12.008 ✓
 - SiP dataset repository. https://github.com/Derek-Jones/SiP_dataset (commit `fed32c65e974bdcabd417c695508fed05f93c215`). ✓
 - Song, L., Minku, L. L., & Yao, X. (2019). Software effort interval prediction via Bayesian inference and synthetic bootstrap resampling. *ACM Transactions on Software Engineering and Methodology*, 28(1), Article 5. https://doi.org/10.1145/3295700 ✓
@@ -496,7 +505,7 @@ The study uses a public, anonymised dataset under its licence terms. People appe
 - Tawosi, V., Moussa, R., & Sarro, F. (2023). Agile effort estimation: Have we solved the problem yet? Insights from a replication study. *IEEE Transactions on Software Engineering*, 49(4), 2677–2697. https://doi.org/10.1109/TSE.2022.3228739 ✓
 - Vovk, V., Gammerman, A., & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer. https://doi.org/10.1007/b106715 ✓
 - Whigham, P. A., Owen, C. A., & MacDonell, S. G. (2015). A baseline model for software effort estimation. *ACM Transactions on Software Engineering and Methodology*, 24(3), Article 20. https://doi.org/10.1145/2738037 ✓
-- *Still to add, with verified metadata:* scikit-learn (Pedregosa et al. 2011), random forests (Breiman 2001), gradient boosting (Friedman 2001), bootstrap (Efron & Tibshirani 1993), and Wilcoxon (1945).
+- Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin*, 1(6), 80–83. https://doi.org/10.2307/3001968 ● (verify end page)
 
 ---
 
