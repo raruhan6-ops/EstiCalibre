@@ -1,0 +1,640 @@
+{
+  "task_rows": 61817,
+  "task_columns": [
+    "project_key",
+    "person_key",
+    "team_key",
+    "wbs_element_key",
+    "plan_item_key",
+    "task_actual_start_date",
+    "task_actual_complete_date",
+    "task_actual_time_minutes",
+    "task_plan_time_minutes",
+    "phase_key",
+    "phase_short_name",
+    "process_name"
+  ],
+  "missing_by_column": {
+    "project_key": 0,
+    "person_key": 0,
+    "team_key": 0,
+    "wbs_element_key": 0,
+    "plan_item_key": 0,
+    "task_actual_start_date": 842,
+    "task_actual_complete_date": 585,
+    "task_actual_time_minutes": 0,
+    "task_plan_time_minutes": 0,
+    "phase_key": 40,
+    "phase_short_name": 40,
+    "process_name": 40
+  },
+  "exact_duplicate_rows": 0,
+  "duplicated_on_plan_item_key": 10235,
+  "duplicated_on_plan_item_key+person_key": 0,
+  "duplicated_on_plan_item_key+phase_key": 10235,
+  "duplicated_on_plan_item_key+phase_key+person_key": 0,
+  "plan": {
+    "na": 0,
+    "zero": 692,
+    "negative": 0,
+    "positive": 61125
+  },
+  "actual": {
+    "na": 0,
+    "zero": 0,
+    "negative": 0,
+    "positive": 61817
+  },
+  "start_unparsed_nonmissing": 0,
+  "complete_unparsed_nonmissing": 0,
+  "start_na": 842,
+  "complete_na": 585,
+  "start_after_complete": 1635,
+  "start_range": [
+    "0016-01-11 16:22:26",
+    "2017-07-05 16:39:00"
+  ],
+  "complete_range": [
+    "2010-05-24 15:46:00",
+    "2017-07-05 16:39:00"
+  ],
+  "multi_person_plan_items": {
+    "items": 6538,
+    "rows": 16773,
+    "max_rows_per_item": 18,
+    "share_items_plan_identical_across_rows": 0.686,
+    "share_items_actual_identical_across_rows": 0.086,
+    "share_items_single_phase": 1.0
+  },
+  "projects_in_task_fact_not_in_time_fact": [
+    57,
+    73,
+    80,
+    81,
+    85,
+    100
+  ],
+  "candidate_rows_plan_pos_actual_pos_dates_ok": 58126,
+  "time_log_rows_missing_org": 29,
+  "projects_with_multiple_orgs": 0,
+  "task_rows_without_org": 389,
+  "unique_projects": {
+    "task_fact": 45,
+    "time_fact": 39,
+    "size_facts": 41,
+    "project_summary": 36
+  },
+  "projects_per_org_task_fact": {
+    "A": 5,
+    "B": 16,
+    "C": 15,
+    "D": 3
+  },
+  "candidate_rows_by_org": {
+    "A": 28006,
+    "B": 8187,
+    "C": 15718,
+    "D": 5907
+  },
+  "candidate_rows_by_org_year": {
+    "A": {
+      "16.0": 1,
+      "2008.0": 1,
+      "2010.0": 1812,
+      "2011.0": 3404,
+      "2012.0": 2561,
+      "2013.0": 3123,
+      "2014.0": 3691,
+      "2015.0": 4739,
+      "2016.0": 5727,
+      "2017.0": 2947
+    },
+    "B": {
+      "2011.0": 807,
+      "2012.0": 4563,
+      "2013.0": 2817
+    },
+    "C": {
+      "2011.0": 54,
+      "2012.0": 1972,
+      "2013.0": 5985,
+      "2014.0": 7343,
+      "2015.0": 364
+    },
+    "D": {
+      "2012.0": 2149,
+      "2013.0": 3758
+    }
+  },
+  "start_range_by_org": {
+    "A": [
+      "0016-01-11 16:22:26",
+      "2017-07-05 16:39:00"
+    ],
+    "B": [
+      "2011-08-19 08:13:00",
+      "2013-08-17 05:55:00"
+    ],
+    "C": [
+      "2011-09-16 01:31:00",
+      "2015-01-26 17:49:00"
+    ],
+    "D": [
+      "2012-06-19 08:07:00",
+      "2013-07-11 07:33:00"
+    ]
+  },
+  "candidate_rows_per_project": [
+    {
+      "org": "A",
+      "project_key": 615,
+      "rows": 13518
+    },
+    {
+      "org": "A",
+      "project_key": 612,
+      "rows": 4536
+    },
+    {
+      "org": "D",
+      "project_key": 95,
+      "rows": 3808
+    },
+    {
+      "org": "A",
+      "project_key": 617,
+      "rows": 3717
+    },
+    {
+      "org": "A",
+      "project_key": 614,
+      "rows": 3457
+    },
+    {
+      "org": "A",
+      "project_key": 613,
+      "rows": 2778
+    },
+    {
+      "org": "C",
+      "project_key": 456,
+      "rows": 2247
+    },
+    {
+      "org": "C",
+      "project_key": 461,
+      "rows": 2167
+    },
+    {
+      "org": "C",
+      "project_key": 460,
+      "rows": 2107
+    },
+    {
+      "org": "D",
+      "project_key": 101,
+      "rows": 1972
+    },
+    {
+      "org": "C",
+      "project_key": 171,
+      "rows": 1741
+    },
+    {
+      "org": "C",
+      "project_key": 458,
+      "rows": 1717
+    },
+    {
+      "org": "B",
+      "project_key": 181,
+      "rows": 1196
+    },
+    {
+      "org": "B",
+      "project_key": 184,
+      "rows": 1130
+    },
+    {
+      "org": "C",
+      "project_key": 459,
+      "rows": 1056
+    },
+    {
+      "org": "B",
+      "project_key": 180,
+      "rows": 916
+    },
+    {
+      "org": "C",
+      "project_key": 416,
+      "rows": 835
+    },
+    {
+      "org": "C",
+      "project_key": 419,
+      "rows": 757
+    },
+    {
+      "org": "B",
+      "project_key": 50,
+      "rows": 745
+    },
+    {
+      "org": "C",
+      "project_key": 79,
+      "rows": 694
+    },
+    {
+      "org": "C",
+      "project_key": 455,
+      "rows": 585
+    },
+    {
+      "org": "B",
+      "project_key": 606,
+      "rows": 568
+    },
+    {
+      "org": "B",
+      "project_key": 49,
+      "rows": 519
+    },
+    {
+      "org": "C",
+      "project_key": 415,
+      "rows": 515
+    },
+    {
+      "org": "C",
+      "project_key": 420,
+      "rows": 501
+    },
+    {
+      "org": "C",
+      "project_key": 418,
+      "rows": 490
+    },
+    {
+      "org": "B",
+      "project_key": 56,
+      "rows": 437
+    },
+    {
+      "org": "B",
+      "project_key": 183,
+      "rows": 387
+    },
+    {
+      "org": "B",
+      "project_key": 48,
+      "rows": 375
+    },
+    {
+      "org": "B",
+      "project_key": 70,
+      "rows": 374
+    },
+    {
+      "org": "B",
+      "project_key": 83,
+      "rows": 327
+    },
+    {
+      "org": "B",
+      "project_key": 182,
+      "rows": 287
+    },
+    {
+      "org": "B",
+      "project_key": 71,
+      "rows": 264
+    },
+    {
+      "org": "C",
+      "project_key": 449,
+      "rows": 252
+    },
+    {
+      "org": "B",
+      "project_key": 47,
+      "rows": 236
+    },
+    {
+      "org": "B",
+      "project_key": 84,
+      "rows": 224
+    },
+    {
+      "org": "B",
+      "project_key": 72,
+      "rows": 202
+    },
+    {
+      "org": "D",
+      "project_key": 97,
+      "rows": 127
+    },
+    {
+      "org": "C",
+      "project_key": 23,
+      "rows": 54
+    }
+  ],
+  "projects_with_at_least_100_candidate_rows": 38,
+  "largest_project_share": 0.234,
+  "distinct": {
+    "person_key": 247,
+    "team_key": 10,
+    "wbs_element_key": 7605,
+    "plan_item_key": 51582,
+    "phase_short_name": 99,
+    "process_name": 4
+  },
+  "candidate_rows_by_phase_top20": {
+    "Code Inspect": 4941,
+    "Test": 4345,
+    "Reqts Inspect": 3938,
+    "Design Inspect": 3826,
+    "Misc": 3398,
+    "Code Review": 3075,
+    "Code": 3010,
+    "Ident Inspect": 2853,
+    "Inspect - Others": 2519,
+    "Inspect - Author": 1960,
+    "Planning": 1900,
+    "Design": 1881,
+    "Int Test": 1789,
+    "Ident": 1657,
+    "Postmortem": 1595,
+    "Work": 1556,
+    "Design Review": 1479,
+    "HLD Inspect": 1411,
+    "IT": 1233,
+    "Documentation": 1107
+  },
+  "candidate_rows_by_process": {
+    "Process-A": 28006,
+    "TSP(SM)": 22554,
+    "Process-D": 5945,
+    "Process-B": 1620
+  },
+  "project_summary": [
+    {
+      "Org": "A",
+      "project key": "615",
+      "team size": "48",
+      "Start Date": "8-Sep",
+      "End Date": "14-Oct"
+    },
+    {
+      "Org": "A",
+      "project key": "613",
+      "team size": "35",
+      "Start Date": "13-May",
+      "End Date": "16-Mar"
+    },
+    {
+      "Org": "A",
+      "project key": "614",
+      "team size": "30",
+      "Start Date": "14-Jun",
+      "End Date": "15-Jul"
+    },
+    {
+      "Org": "A",
+      "project key": "612",
+      "team size": "36",
+      "Start Date": "15-Jul",
+      "End Date": "16-Nov"
+    },
+    {
+      "Org": "A",
+      "project key": "617",
+      "team size": "41",
+      "Start Date": "16-Apr",
+      "End Date": "17-Jul"
+    },
+    {
+      "Org": "B",
+      "project key": "180",
+      "team size": "16",
+      "Start Date": "11-Jun",
+      "End Date": "12-Feb"
+    },
+    {
+      "Org": "B",
+      "project key": "49",
+      "team size": "11",
+      "Start Date": "12-Jan",
+      "End Date": "12-Dec"
+    },
+    {
+      "Org": "B",
+      "project key": "181",
+      "team size": "8",
+      "Start Date": "12-Jan",
+      "End Date": "13-Jul"
+    },
+    {
+      "Org": "B",
+      "project key": "47",
+      "team size": "13",
+      "Start Date": "12-Jul",
+      "End Date": "12-Aug"
+    },
+    {
+      "Org": "B",
+      "project key": "48",
+      "team size": "13",
+      "Start Date": "12-Jul",
+      "End Date": "12-Aug"
+    },
+    {
+      "Org": "B",
+      "project key": "606",
+      "team size": "12",
+      "Start Date": "12-Jul",
+      "End Date": "12-Oct"
+    },
+    {
+      "Org": "B",
+      "project key": "50",
+      "team size": "15",
+      "Start Date": "12-Aug",
+      "End Date": "14-Dec"
+    },
+    {
+      "Org": "B",
+      "project key": "56",
+      "team size": "4",
+      "Start Date": "12-Sep",
+      "End Date": "13-Feb"
+    },
+    {
+      "Org": "B",
+      "project key": "182",
+      "team size": "7",
+      "Start Date": "12-Sep",
+      "End Date": "12-Nov"
+    },
+    {
+      "Org": "B",
+      "project key": "183",
+      "team size": "9",
+      "Start Date": "12-Nov",
+      "End Date": "13-Jul"
+    },
+    {
+      "Org": "B",
+      "project key": "184",
+      "team size": "7",
+      "Start Date": "12-Nov",
+      "End Date": "13-Aug"
+    },
+    {
+      "Org": "B",
+      "project key": "70",
+      "team size": "10",
+      "Start Date": "13-Feb",
+      "End Date": "13-May"
+    },
+    {
+      "Org": "B",
+      "project key": "71",
+      "team size": "6",
+      "Start Date": "13-Feb",
+      "End Date": "13-May"
+    },
+    {
+      "Org": "B",
+      "project key": "72",
+      "team size": "5",
+      "Start Date": "13-Feb",
+      "End Date": "13-May"
+    },
+    {
+      "Org": "B",
+      "project key": "83",
+      "team size": "11",
+      "Start Date": "13-Apr",
+      "End Date": "13-Aug"
+    },
+    {
+      "Org": "B",
+      "project key": "84",
+      "team size": "4",
+      "Start Date": "13-May",
+      "End Date": "13-Aug"
+    },
+    {
+      "Org": "C",
+      "project key": "23",
+      "team size": "3",
+      "Start Date": "11-Sep",
+      "End Date": "11-Oct"
+    },
+    {
+      "Org": "C",
+      "project key": "456",
+      "team size": "22",
+      "Start Date": "12-Feb",
+      "End Date": "13-Jul"
+    },
+    {
+      "Org": "C",
+      "project key": "455",
+      "team size": "19",
+      "Start Date": "12-Dec",
+      "End Date": "13-Dec"
+    },
+    {
+      "Org": "C",
+      "project key": "458",
+      "team size": "20",
+      "Start Date": "13-Jul",
+      "End Date": "13-Nov"
+    },
+    {
+      "Org": "C",
+      "project key": "415",
+      "team size": "5",
+      "Start Date": "13-Sep",
+      "End Date": "14-Mar"
+    },
+    {
+      "Org": "C",
+      "project key": "459",
+      "team size": "20",
+      "Start Date": "13-Nov",
+      "End Date": "14-Apr"
+    },
+    {
+      "Org": "C",
+      "project key": "416",
+      "team size": "8",
+      "Start Date": "14-Jan",
+      "End Date": "14-Apr"
+    },
+    {
+      "Org": "C",
+      "project key": "419",
+      "team size": "7",
+      "Start Date": "14-Jul",
+      "End Date": "14-Oct"
+    },
+    {
+      "Org": "C",
+      "project key": "420",
+      "team size": "8",
+      "Start Date": "14-Nov",
+      "End Date": "15-Jan"
+    },
+    {
+      "Org": "C",
+      "project key": "171",
+      "team size": "19",
+      "Start Date": "12-Jul",
+      "End Date": "12-Dec"
+    },
+    {
+      "Org": "C",
+      "project key": "79",
+      "team size": "9",
+      "Start Date": "13-Jan",
+      "End Date": "13-May"
+    },
+    {
+      "Org": "C",
+      "project key": "449",
+      "team size": "11",
+      "Start Date": "14-Jan",
+      "End Date": "14-Nov"
+    },
+    {
+      "Org": "C",
+      "project key": "418",
+      "team size": "8",
+      "Start Date": "14-Apr",
+      "End Date": "14-Jul"
+    },
+    {
+      "Org": "C",
+      "project key": "460",
+      "team size": "25",
+      "Start Date": "14-Apr",
+      "End Date": "14-Oct"
+    },
+    {
+      "Org": "C",
+      "project key": "461",
+      "team size": "25",
+      "Start Date": "14-Sep",
+      "End Date": "15-Jan"
+    }
+  ],
+  "size_measurement_types": {
+    "Plan": 12510,
+    "Actual": 3432
+  }
+}
