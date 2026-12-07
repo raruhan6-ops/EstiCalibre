@@ -1,10 +1,10 @@
 # Does Task Metadata Improve on a Calibrated Developer Estimate? A Prespecified Rolling-Origin Study of Task Effort Prediction and Prediction Intervals
 
-**Draft v0.4, 2026-12-07** (v0.4: method references added). Paper B of the EstiCalibre programme (Study 2). Not yet submitted.
+**Draft v0.5, 2026-12-07** (v0.5: all related-work sources checked against full texts; method-reference page ranges confirmed). Paper B of the EstiCalibre programme (Study 2). Not yet submitted.
 
 > **Drafting notes (remove before submission)**
 > - Every number comes from `docs/research/study2/gate5_results_record.md` (prespecified analyses) or `gate6_posthoc_analysis.md` (post hoc, labelled as such). Re-check against those records after any edit.
-> - Related work was checked against full texts on 2026-12-07 (✓ = read in full, ◐ = abstract only). Two sources remain ◐: Lokan & Mendes (2014) and Liu & Liu (2026). Issue numbers are given only where they could be confirmed; final formatting should follow the target venue's style.
+> - Related work was checked against full texts on 2026-12-07 (✓ = read in full, ◐ = abstract only). All related-work sources are now ✓. Issue numbers are given only where they could be confirmed; final formatting should follow the target venue's style.
 > - "Prespecified" means locked and hash-recorded in the project repository before any outcome was computed. The protocol was **not** registered with an external registry. Keep this wording.
 > - Author, affiliation and venue are still to be decided. Candidates: Empirical Software Engineering, Information and Software Technology, or PROMISE.
 
@@ -64,7 +64,7 @@ The contributions are:
 
 ## 2. Background and related work
 
-*Source status (2026-12-07): ✓ = full text read and the cited claim checked against it; ◐ = checked only via abstract or metadata. Only Lokan & Mendes (2014) and Liu & Liu (2026) remain ◐.*
+*Source status (2026-12-07): ✓ = full text read and the cited claim checked against it; ◐ = checked only via abstract or metadata. All sources in this section are ✓.*
 
 ### 2.1 Expert estimates versus formal models
 
@@ -81,7 +81,7 @@ Our design takes up both of those conditions. A\* is calibrated to the organisat
 Several lines of work adjust an expert's estimate rather than replace it:
 - **Regression toward the mean (RTM).** Jørgensen, Indahl and Sjøberg proposed adjusting analogy-based estimates toward the productivity of average projects, and found indications that this improves accuracy [Jørgensen, Indahl & Sjøberg 2003 ✓]. They also report that professionals' estimates are already RTM-adjusted to some extent.
 - **Learning From Mistakes (LFM).** LFM learns to predict the type, severity and magnitude of experts' past misestimates, then uses those predictions to adjust new estimates [Sarro, Moussa, Petrozziello & Harman 2022 ✓]. On 402 industrial projects, it beat random guessing, the experts and traditional machine learners in 31 of 36 cases.
-- **Concurrent preprint (not peer reviewed).** Liu & Liu compare three ways of correcting recorded estimates on 4,294 Jira maintenance tasks: contextual correction, two-parameter local calibration, and direct regression [Liu & Liu 2026 ◐]. In their two prespecified primary comparisons, the contextual model did not achieve lower MAE than calibration on held-out projects or on a sequential split.
+- **Concurrent preprint (not peer reviewed).** Liu & Liu compare three ways of correcting recorded estimates on 4,294 Jira maintenance tasks from 217 projects: contextual correction, two-parameter local calibration, and direct regression [Liu & Liu 2026 ✓]. In their two prespecified primary comparisons, the contextual model did not establish lower MAE than calibration on held-out projects or on a sequential split.
 - **Combining estimators.** On four public project datasets, a recent preprint found no combination gain that was statistically distinguishable from zero once the overlap between repeated splits was accounted for [Ihsine & Ihsine 2026 ✓]. In the one dataset with a recorded human estimate, equal-weight combination was significantly worse than the human estimate alone (mean test log-MAE 0.455 against 0.239).
 
 A\* is the simplest member of this family: a two-parameter log-linear correction fitted on the organisation's own history. Its slope below 1 makes it an RTM-type adjustment of the estimate itself. Relative to LFM and to contextual correction, our question is whether *any* model that also uses recorded task context beats that minimal correction, when evaluated in time order and under a locked protocol.
@@ -98,7 +98,7 @@ The calibrated estimate plays the same role for estimate-based prediction that t
 ### 2.4 Time-aware evaluation
 
 **Chronological evaluation.**
-- Chronological splits restrict training data to projects completed before the one being predicted. Moving-window studies give mixed evidence on whether recent data alone predicts better [Lokan & Mendes 2014 ◐].
+- Chronological splits restrict training data to projects completed before the one being predicted. Moving-window studies give mixed evidence on whether recent data alone predicts better [Lokan & Mendes 2014 ✓].
 - Using COCOMO and NASA data, Nguyen et al. found that, given enough calibration data, recently completed projects within short windows gave more accurate estimates than all historical data [Nguyen et al. 2019 ✓].
 - Bosu, MacDonell and Whigham argue that models should be built only from projects already completed, preferring recent ones [Bosu et al. 2020 ✓].
 
@@ -402,7 +402,7 @@ The following analyses were added after the results above were seen. They involv
 
 The importance results explain why. Once the estimate is known, the metadata carries little additional information about effort. Without the estimate, metadata alone is far worse: the developer's estimate already encodes most of what the categorical fields could tell a model, and more.
 
-If a study reports that ML "beats the expert" against the raw estimate, part of that gain may simply be bias correction. This complements work that improves expert estimates by learning their errors [Sarro et al. 2022 ✓]: in SiP, a two-parameter version of that idea already captured the available gain. A concurrent task-level study on Jira data reached a similar conclusion for contextual correction versus calibration [Liu & Liu 2026 ◐]. Here, C's mean advantage over the raw estimate (+0.38 h) is about the same as A\*'s (+0.43 h). We recommend that comparisons of ML estimators with expert estimates include a calibrated-estimate baseline.
+If a study reports that ML "beats the expert" against the raw estimate, part of that gain may simply be bias correction. This complements work that improves expert estimates by learning their errors [Sarro et al. 2022 ✓]: in SiP, a two-parameter version of that idea already captured the available gain. A concurrent task-level study on Jira data reached a similar conclusion for contextual correction versus calibration [Liu & Liu 2026 ✓]. Here, C's mean advantage over the raw estimate (+0.38 h) is about the same as A\*'s (+0.43 h). We recommend that comparisons of ML estimators with expert estimates include a calibrated-estimate baseline.
 
 **Mean and typical-task accuracy disagree.** Calibration improved mean and squared error but worsened median and log error. Under a skewed effort distribution, the choice of loss changes the winner. The primary endpoint (absolute error in hours) weights large tasks heavily, and those tasks hold most of the error. The exact-match phenomenon makes the disagreement sharper. Readers interested in typical-task accuracy will reach a different practical conclusion than readers interested in total hours.
 
@@ -487,10 +487,10 @@ The study uses a public, anonymised dataset under its licence terms. People appe
 - Jørgensen, M. (2007). Forecasting of software development work effort: Evidence on expert judgement and formal models. *International Journal of Forecasting*, 23, 449–462. https://doi.org/10.1016/j.ijforecast.2007.05.008 ✓
 - Jørgensen, M., Indahl, U., & Sjøberg, D. (2003). Software effort estimation by analogy and "regression toward the mean". *Journal of Systems and Software*, 68, 253–262. https://doi.org/10.1016/S0164-1212(03)00066-9 ✓
 - Kitchenham, B. A., Pickard, L. M., MacDonell, S. G., & Shepperd, M. J. (2001). What accuracy statistics really measure. *IEE Proceedings – Software*, 148(3), 81–85. https://doi.org/10.1049/ip-sen:20010506 ✓
-- Koenker, R., & Bassett, G. (1978). Regression quantiles. *Econometrica*, 46(1), 33–50. https://doi.org/10.2307/1913643 ● (verify end page)
+- Koenker, R., & Bassett, G. (1978). Regression quantiles. *Econometrica*, 46(1), 33–50. https://doi.org/10.2307/1913643 ●
 - Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J., & Wasserman, L. (2018). Distribution-free predictive inference for regression. *Journal of the American Statistical Association*, 113, 1094–1111. https://doi.org/10.1080/01621459.2017.1307116 ✓
-- Liu, Y., & Liu, Z. (2026). Correcting recorded software effort estimates: An empirical comparison of contextual correction, local calibration, and direct regression. Zenodo preprint (not peer reviewed). https://doi.org/10.5281/zenodo.24531049 ◐ (abstract only; full text not in the local folder)
-- Lokan, C., & Mendes, E. (2014). Investigating the use of duration-based moving windows to improve software effort prediction: A replicated study. *Information and Software Technology*, 56(9), 1063–1075. https://doi.org/10.1016/j.infsof.2014.02.008 ◐ (the local file of the same name is Nguyen et al. 2019, not this paper)
+- Liu, Y., & Liu, Z. (2026). Correcting recorded software effort estimates: An empirical comparison of contextual correction, local calibration, and direct regression. Zenodo preprint (not peer reviewed). Version 1, 25 November 2026. https://doi.org/10.5281/zenodo.24531049 ✓
+- Lokan, C., & Mendes, E. (2014). Investigating the use of duration-based moving windows to improve software effort prediction: A replicated study. *Information and Software Technology*, 56(9), 1063–1075. https://doi.org/10.1016/j.infsof.2014.02.008 ✓ (local copy is the in-press version; volume and pages from Crossref)
 - Minku, L. L., & Yao, X. (2017). Which models of the past are relevant to the present? A software effort estimation approach to exploiting useful past models. *Automated Software Engineering*, 24, 499–542. https://doi.org/10.1007/s10515-016-0209-7 ✓
 - Nguyen, V., Huynh, T., Boehm, B., Huang, L., & Truong, T. (2019). Investigating the use of duration-based windows and estimation by analogy for COCOMO. *Journal of Software: Evolution and Process*. https://doi.org/10.1002/smr.2176 ✓ (verify volume and article number)
 - Papadopoulos, H., Papatheocharous, E., & Andreou, A. S. (2009). Reliable confidence intervals for software effort estimation. In *AIAI-2009 Workshops Proceedings*, 211–220. (no DOI found) ✓
@@ -505,7 +505,7 @@ The study uses a public, anonymised dataset under its licence terms. People appe
 - Tawosi, V., Moussa, R., & Sarro, F. (2023). Agile effort estimation: Have we solved the problem yet? Insights from a replication study. *IEEE Transactions on Software Engineering*, 49(4), 2677–2697. https://doi.org/10.1109/TSE.2022.3228739 ✓
 - Vovk, V., Gammerman, A., & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer. https://doi.org/10.1007/b106715 ✓
 - Whigham, P. A., Owen, C. A., & MacDonell, S. G. (2015). A baseline model for software effort estimation. *ACM Transactions on Software Engineering and Methodology*, 24(3), Article 20. https://doi.org/10.1145/2738037 ✓
-- Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin*, 1(6), 80–83. https://doi.org/10.2307/3001968 ● (verify end page)
+- Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin*, 1(6), 80–83. https://doi.org/10.2307/3001968 ●
 
 ---
 
