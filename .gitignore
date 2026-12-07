@@ -42,3 +42,6 @@ Desktop.ini
 # Temporary files
 *.tmp
 *.bak
+
+# Third-party reference PDFs (publisher copyright): keep local, never commit
+docs/research/References/
