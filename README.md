@@ -2,9 +2,9 @@
 
 # EstiCalibre
 
-### Uncertainty-aware software effort estimation
+### Statistics and data science on software engineering data
 
-An auditable research pipeline for effort prediction, prediction intervals and prespecified, gated empirical studies.
+Uncertainty-aware effort prediction for software tasks, using conformal intervals, bootstrap inference and prespecified studies, in a tested and reproducible Python pipeline.
 
 <br>
 
@@ -15,7 +15,9 @@ An auditable research pipeline for effort prediction, prediction intervals and p
 
 </div>
 
-EstiCalibre has two parts:
+EstiCalibre is an applied statistics and data science project on a software engineering problem: predicting how long software work will take, and how sure we can be. The data come from software projects and issue trackers. The analysis uses statistical learning, conformal prediction and resampling inference. The code is built with software engineering practice: tests, CI, versioned configuration and auditable runs.
+
+It has two parts:
 
 1. **Study 1 (protocol v0.5).** A retrospective benchmark on three project-level datasets: China, NASA93 and Desharnais. It is complete. Most of this README describes it.
 2. **Studies 2–4.** Three prespecified rolling-origin studies at task level: SiP, CESAW and JOSSE. They ask whether ML models using task context beat a recorded estimate after a simple log-scale bias correction. All three are complete and are written up as Paper B. See [Studies 2–4](#studies-24-calibrated-estimate-vs-task-context).
@@ -27,6 +29,7 @@ EstiCalibre has two parts:
 
 ## Contents
 
+- [Methods at a glance](#methods-at-a-glance)
 - [Studies 2–4: calibrated estimate vs task context](#studies-24-calibrated-estimate-vs-task-context)
 - [Study scope](#study-scope)
 - [Methods](#methods)
@@ -37,6 +40,17 @@ EstiCalibre has two parts:
 - [Code licensing](#code-licensing)
 - [Repository map](#repository-map)
 - [Research safeguards](#research-safeguards)
+
+## Methods at a glance
+
+| Statistics and data science | Software engineering |
+|---|---|
+| **Prediction intervals.** Split conformal and conformalised quantile regression (CQR), on the raw and log scales, with coverage checked by subgroup. [`intervals.py`](src/effort_estimation/intervals.py), [`study2/intervals_log.py`](src/effort_estimation/study2/intervals_log.py) | **Domain.** Effort prediction for software tasks and Jira issues, using issue-tracker change histories to establish what was known at estimation time. [`scripts/study4/`](scripts/study4/) |
+| **Inference.** Cluster and stratified bootstrap of paired error differences, Wilcoxon tests and Holm adjustment. [`study2/inference.py`](src/effort_estimation/study2/inference.py), [`study3/inference.py`](src/effort_estimation/study3/inference.py), [`inference.py`](src/effort_estimation/inference.py) | **Package and CLI.** An installable package (`pyproject.toml`) with command-line runners for each study. [`src/effort_estimation/`](src/effort_estimation/) |
+| **Models.** Log-scale OLS and median (quantile) regression to calibrate the estimate, tree ensembles with inner-fold tuning, and a rule that picks the calibration by validation error. [`study4/conditions.py`](src/effort_estimation/study4/conditions.py) | **Testing and CI.** 140 tests on synthetic data, run by GitHub Actions on every push. [`tests/`](tests/), [`.github/workflows/tests.yml`](.github/workflows/tests.yml) |
+| **Validation design.** Rolling-origin (time-ordered) evaluation by year or quarter, so models only see the past. [`study3/design.py`](src/effort_estimation/study3/design.py), [`study4/design.py`](src/effort_estimation/study4/design.py) | **Reproducibility.** Locked, hash-recorded protocols and configs; an integrity run whose fingerprint the full run must match; checkpointed, resumable runs. [`study3/runner.py`](src/effort_estimation/study3/runner.py) |
+| **Interpretation.** Permutation importance in hours, with stability across origins. [`study2/importance.py`](src/effort_estimation/study2/importance.py) | **Data engineering.** Rate-limited fetchers, checksummed sources, licence and provenance registers. [`source_register.csv`](source_register.csv), [`DATA_DISTRIBUTION.md`](DATA_DISTRIBUTION.md) |
+| **Data quality and privacy.** Leakage and timing audits per field, and suppression of group cells under 30 in published tables. [`docs/research/study4/gate2_josse_field_and_timing_audit.md`](docs/research/study4/gate2_josse_field_and_timing_audit.md) | **Change control.** Gated workflow with dated protocol amendments, and post hoc work labelled as such. [`configs/study4/josse_v1.yaml`](configs/study4/josse_v1.yaml) |
 
 ## Studies 2–4: calibrated estimate vs task context
 

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "esticalibre"
 version = "0.1.0"
-description = "Reproducible research tools for uncertainty-aware software effort estimation"
+description = "Statistics and data science for software effort estimation: conformal prediction intervals, bootstrap inference and prespecified rolling-origin studies"
 requires-python = ">=3.11"
 dependencies = [
   "pandas>=2.2,<4",
