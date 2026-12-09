@@ -1,10 +1,10 @@
 # Study 4 configuration: implements docs/research/study4/Study4_JOSSE_Protocol_v1.0.md.
-# DRAFT until the protocol is locked; protocol_sha256 is filled in at the lock.
+# Protocol locked 2026-12-09 (see Study4_JOSSE_Protocol_v1.0_lock_record.md).
 # After the lock, any change to a value the protocol fixes requires a dated amendment and a new run ID.
 study: study4_josse
 protocol: docs/research/study4/Study4_JOSSE_Protocol_v1.0.md
-protocol_sha256: null
-status: draft
+protocol_sha256: 03c19865e2890c9a383abaa1e36a2e6039bb83fb30a262b17cc1d8e9fc8f9170
+status: locked
 amendments: []
 
 data:                             # protocol §2

@@ -1,6 +1,6 @@
-# Study 4 Analysis Protocol: JOSSE issue-level estimation with verified estimate timing (v1.0, DRAFT)
+# Study 4 Analysis Protocol: JOSSE issue-level estimation with verified estimate timing (v1.0, LOCKED)
 
-**Status:** **DRAFT for the researcher's review.** On approval it is locked, and its SHA-256 and commit are recorded in `Study4_JOSSE_Protocol_v1.0_lock_record.md`. After the lock, any change requires a dated amendment and new run IDs (§13). No estimate-versus-actual statistic has been computed on JOSSE by this project. Everything below was fixed using counts, dates, completeness, structure and timing checks only.
+**Status:** **LOCKED** by the researcher on 2026-12-09, as drafted, with no changes. The hash and commit are recorded in `Study4_JOSSE_Protocol_v1.0_lock_record.md`. From here on, any change requires a dated amendment and new run IDs (§13). No estimate-versus-actual statistic has been computed on JOSSE by this project. Everything below was fixed using counts, dates, completeness, structure and timing checks only.
 **Prepared:** 2026-12-09
 **Governing decisions:**
 - `gate0_study_brief_and_prediction_contract.md` §9 (S4-D0 to S4-D9);
@@ -236,7 +236,7 @@ These are as in Study 3:
 | Item | Value |
 |---|---|
 | Locked by | The researcher (sole approver, personal project) |
-| Lock date | (on approval) |
+| Lock date | 2026-12-09 |
 | Protocol SHA-256 at lock | Recorded in `Study4_JOSSE_Protocol_v1.0_lock_record.md` |
-| Code commit at lock | (on approval; data and audit scripts only, no Study 4 pipeline code) |
+| Code commit at lock | `6f6992c` (data, timing and audit scripts only; no Study 4 pipeline code existed at lock) |
 | Pre-lock data exposure | Counts, dates, completeness, structure and timing checks of JOSSE only (Gates 1–2). The only computation involving the target was actual against actual: work-log sum against Time Spent. No estimate-versus-actual metric was computed. Published JOSSE results by Liu & Liu (2026) are known (Gate 0, §7) |
