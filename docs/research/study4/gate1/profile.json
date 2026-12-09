@@ -1,0 +1,192 @@
+{
+  "n_csv_rows": 21645,
+  "duplicate_issue_keys": {
+    "keys_seen_more_than_once": 0,
+    "extra_rows": 0
+  },
+  "by_family": {
+    "Apache": {
+      "issues": 15876,
+      "time_spent_pos": 15875,
+      "orig_est_pos": 1164,
+      "both_pos": 1164,
+      "both_with_worklog_entries": 1134,
+      "both_story_points_present": 0,
+      "both_is_subtask_or_has_parent": 194,
+      "both_resolution_set": 1164,
+      "both_created_parsed": 1163
+    },
+    "JBoss": {
+      "issues": 3964,
+      "time_spent_pos": 3964,
+      "orig_est_pos": 2123,
+      "both_pos": 2123,
+      "both_with_worklog_entries": 2099,
+      "both_story_points_present": 24,
+      "both_is_subtask_or_has_parent": 364,
+      "both_resolution_set": 2122,
+      "both_created_parsed": 2123
+    },
+    "Spring": {
+      "issues": 1805,
+      "time_spent_pos": 1805,
+      "orig_est_pos": 1007,
+      "both_pos": 1007,
+      "both_with_worklog_entries": 943,
+      "both_story_points_present": 0,
+      "both_is_subtask_or_has_parent": 203,
+      "both_resolution_set": 1007,
+      "both_created_parsed": 1007
+    }
+  },
+  "estimated": {
+    "n": 4294,
+    "projects": 217,
+    "issues_per_project": {
+      "p0": 1,
+      "p25": 1,
+      "p50": 3,
+      "p75": 11,
+      "p100": 530
+    },
+    "projects_with_ge_20": 38,
+    "share_in_top10_projects": 0.581,
+    "created_by_year": {
+      "2004": 20,
+      "2005": 378,
+      "2006": 262,
+      "2007": 166,
+      "2008": 777,
+      "2009": 585,
+      "2010": 398,
+      "2011": 339,
+      "2012": 245,
+      "2013": 269,
+      "2014": 194,
+      "2015": 80,
+      "2016": 73,
+      "2017": 76,
+      "2018": 354,
+      "2019": 77
+    },
+    "created_by_year_family": {
+      "Apache": {
+        "2004": 3,
+        "2005": 240,
+        "2006": 141,
+        "2007": 34,
+        "2008": 198,
+        "2009": 55,
+        "2010": 33,
+        "2011": 41,
+        "2012": 14,
+        "2013": 64,
+        "2014": 77,
+        "2015": 50,
+        "2016": 20,
+        "2017": 58,
+        "2018": 80,
+        "2019": 55
+      },
+      "JBoss": {
+        "2004": 17,
+        "2005": 138,
+        "2006": 118,
+        "2007": 61,
+        "2008": 127,
+        "2009": 305,
+        "2010": 232,
+        "2011": 275,
+        "2012": 163,
+        "2013": 190,
+        "2014": 104,
+        "2015": 26,
+        "2016": 53,
+        "2017": 18,
+        "2018": 274,
+        "2019": 22
+      },
+      "Spring": {
+        "2006": 3,
+        "2007": 71,
+        "2008": 452,
+        "2009": 225,
+        "2010": 133,
+        "2011": 23,
+        "2012": 68,
+        "2013": 15,
+        "2014": 13,
+        "2015": 4
+      }
+    },
+    "timing": {
+      "has_worklog_entries": 4176,
+      "worklog_sum_equals_time_spent": 4158,
+      "worklog_sum_below_time_spent": 5,
+      "no_worklog_entries": 118
+    },
+    "first_worklog_lag_days_after_created": {
+      "p10": 0.027083333333333334,
+      "p25": 0.8868055555555555,
+      "p50": 7.0,
+      "p75": 30.130555555555556,
+      "p90": 112.2076388888889
+    },
+    "n_worklog_entries_per_issue": {
+      "p0": 0,
+      "p25": 1,
+      "p50": 1,
+      "p75": 2,
+      "p100": 134
+    },
+    "orig_est_hours_quantiles": {
+      "p0": 0.016666666666666666,
+      "p25": 2.0,
+      "p50": 4.0,
+      "p75": 16.0,
+      "p100": 2880.0
+    },
+    "orig_est_whole_hours_share": 0.888,
+    "issue_type": {
+      "Bug": 1305,
+      "Task": 1036,
+      "Sub-task": 767,
+      "Improvement": 484,
+      "New Feature": 253,
+      "Feature Request": 227,
+      "Enhancement": 115,
+      "Refactoring": 25
+    },
+    "priority": {
+      "Major": 3058,
+      "Minor": 790,
+      "Critical": 204,
+      "Blocker": 107,
+      "Trivial": 89,
+      "Low": 20,
+      "Optional": 13,
+      "Normal": 11
+    },
+    "status": {
+      "Resolved": 2114,
+      "Closed": 2084,
+      "Done": 96
+    },
+    "resolution": {
+      "Done": 1985,
+      "Fixed": 1869,
+      "Complete": 198,
+      "Won't Fix": 71,
+      "Cannot Reproduce": 42,
+      "Out of Date": 33,
+      "Rejected": 16,
+      "Won't Do": 11
+    },
+    "components_zero_share": 0.309
+  },
+  "sqlite": {
+    "rows": 23186,
+    "both_pos": 4329,
+    "keys_in_csv": 21645
+  }
+}
