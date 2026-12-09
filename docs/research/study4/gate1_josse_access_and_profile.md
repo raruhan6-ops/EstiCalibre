@@ -1,7 +1,7 @@
 # Study 4 Gate 1: JOSSE Access and Profile
 
 **Implements:** S4-D9 (approved 2026-12-09). Download, verify, and profile counts, dates, field structure and estimate timing only.
-**Status:** Profile complete. Decision S4-D13 (change-history retrieval) and the deferred S4-D10 to S4-D12 await the researcher.
+**Status:** Profile complete. **S4-D13 option (a) approved 2026-12-09:** retrieve change histories. S4-D10 to S4-D12 remain deferred until Gate 2.
 **Prepared:** 2026-12-09
 **Result access:** No estimate-versus-actual statistic was computed. The only comparison involving the target was actual against actual: the sum of exported work-log entries against *Time Spent*, to check for truncation in the export.
 
@@ -90,7 +90,7 @@ No first log precedes creation. The lowest decile (first log within about 40 min
 | **(a) Retrieve** | Script requests the changelog for each of the 3,287 Apache and JBoss estimated issues from the public APIs. Anonymous, throttled to about 1 request per second, about 1 hour. **Stores only** issue key, creation time, estimate-change events (time, old, new), work-log and time-spent event times, and edit times of type, priority and component. Nothing else: no user names, comments or text. Kept in git-ignored `data/raw/josse/changelog/` with a hash manifest. Events after the 2019/2020 export date are ignored | Keeps the brief as approved: a Class A primary (§3.1), the estimate value *as it stood at the cutoff* as baseline, and predictors as at the cutoff. Issues returning 404 are reported as missing-timing and move to the secondary |
 | (b) Do not retrieve | Use the archive only | Timing stays Class B, as in CESAW. S4-D5 must switch the primary to all estimated issues, and Study 4's main reason (verified timing) is lost |
 
-**Recommendation: (a).** It is the reason Study 4 was chosen. The data are public issue-tracker records. The requests send only issue keys, with a generic User-Agent and no personal details. What is stored is restricted as above, under the S4-D8 handling rules. The API returns the current issue state, so a timestamp filter at the export date keeps the population as JOSSE recorded it.
+**Decision (approved 2026-12-09): option (a).** **Recommendation as presented: (a).** It is the reason Study 4 was chosen. The data are public issue-tracker records. The requests send only issue keys, with a generic User-Agent and no personal details. What is stored is restricted as above, under the S4-D8 handling rules. The API returns the current issue state, so a timestamp filter at the export date keeps the population as JOSSE recorded it.
 
 **Caveat:** change histories also include time-spent events, which are actual effort. They will be used only for timing (times), never compared with the estimate before the lock.
 
@@ -109,3 +109,44 @@ These are proposals only. They are finalised in the Gate 2 audit, once the chang
 ## 6. Boundary
 
 This record authorises nothing beyond S4-D9. Retrieving change histories needs S4-D13. Gate 2 (field and timing audit) follows that decision.
+
+## 7. Retrieval note (2026-12-09, during the S4-D13 fetch)
+
+- `issues.redhat.com` now redirects to Red Hat's Jira Cloud site (`redhat.atlassian.net`). Most JBoss projects are served there anonymously.
+- Some projects return 404 as a whole: **EXOJCR** (eXo JCR, 530 estimated issues, the largest project in JOSSE) and **BPEL** (22), plus single issues from AJSF, BLACKTIE and ERT.
+- The researcher checked EXOJCR and BPEL while logged in to a Red Hat account and could not see them either. They are treated as **not retrievable**.
+- Their issues keep timing class "unverified" and stay in the all-estimated secondary population. Gate 2 compares the verified and unverified issues by family, project, year and estimate size, because the loss is by project, not at random.
+
+## 8. Retrieval outcome and timing classes (2026-12-09)
+
+**Fetch.** Finished 2026-12-09T04:55:51Z (`scripts/study4/fetch_changelogs.py`). Output `data/raw/josse/changelog/changelogs.jsonl` (git-ignored), SHA-256 `895fb3fe4abdf096fe93ea595a7d42353140b8be3b9e1d1baf4a15feeaa38711`.
+
+| Family | Requested | History returned | Restricted (401) | Not found (404) |
+|---|---|---|---|---|
+| Apache | 1,164 | 1,162 | 2 | 0 |
+| JBoss | 2,123 | 682 (1 truncated) | 0 | 1,441 |
+
+The JBoss 404s are whole archived community projects that Red Hat did not carry over to its Jira Cloud site. Among them: EXOJCR (530), GTNPORTAL (180), and many older `JB*` projects.
+
+**Timing classes** (`scripts/study4/timing_josse.py`; aggregates in `gate2/timing_summary.json`). Events after each issue's export time are ignored.
+
+| Class | Apache | JBoss | Spring | Total |
+|---|---|---|---|---|
+| A, verified: estimate set before the first work and unchanged after | 1,110 | 665 | 0 | **1,775** |
+| C, estimate set after work began | 38 | 8 | 0 | 46 |
+| C, estimate changed after work began | 6 | 2 | 0 | 8 |
+| Unverified: no or incomplete history | 10 | 1,448 | 1,007 | 2,465 |
+
+- **When the estimate was first set** (1,843 complete histories): at creation for 943 (51%), and later but before the first work for most of the other 900.
+- **Class C is 3% of complete histories**, against Liu & Liu's 0.7%. The rule here is stricter: the first work time is the earliest of the work-log *start* date (minute precision, and it can be backdated) and the change-history record time.
+- **The estimate before work differs from the exported value** for 141 issues (75 Apache, 66 JBoss). That is 8% of complete histories. The baseline should be the estimate *at the cutoff* (S4-D4 wording to be confirmed at Gate 2).
+- **First work within 1 hour of creation:** 260 of the Class A issues (177 Apache, 83 JBoss). These feed the planned sensitivity check.
+- **Class A spans 153 projects.** By year of creation:
+
+| Year | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Class A | 8 | 248 | 154 | 49 | 209 | 124 | 45 | 42 | 64 | 136 | 82 | 73 | 65 | 60 | 339 | 76 |
+
+  2010–2012 are thin (42–64 a year). 2018 is dominated by JBoss (263).
+
+**Implication for S4-D5.** Class A gives 1,775 issues, about the size of Study 2's test set and of Liu & Liu's verified set (1,837). The Gate 2 audit compares Class A with the rest by family, project, year and *estimate* size, and sets the split (S4-D10) on these counts. No accuracy has been computed.
