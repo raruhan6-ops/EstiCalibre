@@ -1,0 +1,63 @@
+{
+  "label": "post-hoc descriptive (not prespecified)",
+  "full_run_id": "study3-cesaw-v1-full-20261208T223401578949Z",
+  "full_run_fingerprint": {
+    "task_file_sha256": "0edeb3885ecb2fcecd598fda235b013be19593491e484b1a9edf2556f6180734",
+    "time_file_sha256": "4d26674c0530651baa51b945945de18697ffe64074ae35bcfe5127c4ba607b98",
+    "protocol_sha256": "a22811a6e1bcb22457e7fa3d81ad1a190e06f2113ea872b664a860220924006e",
+    "config_sha256": "3957a35c107eccb6c62f2319270f66fbaa4c7236becb3b301a48c360bb8ba50f",
+    "code_commit": "e84fa5fe129d4fa9eaf6a98ff8c4a584e86e7816",
+    "code_dirty": false,
+    "components": [
+      "primary",
+      "annual_origins",
+      "project_grouped",
+      "raw_hours",
+      "history_predictors",
+      "seen_projects",
+      "fixed_learner",
+      "single_person",
+      "organisation_a",
+      "plan_equals_actual",
+      "training_size",
+      "importance",
+      "seed_diagnostics"
+    ]
+  },
+  "min_cell": 30,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261207,
+    "clusters": "project x quarter",
+    "strata": "test quarter"
+  },
+  "plan_bins_hours": [
+    "<=1 h",
+    "1-2 h",
+    "2-4 h",
+    "4-8 h",
+    "8-16 h",
+    ">16 h"
+  ],
+  "attribution": "Nichols, W. R. (2019). CESAW Project Data Fact sheets [Data set]. Carnegie Mellon University. https://doi.org/10.1184/R1/9922697.v1. Licensed under CC BY 4.0. Companion paper: Jones, D. M., & Nichols, W. R. (2021). The CESAW dataset: a conversation. arXiv:2106.03679.",
+  "python": "3.13.7",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "outputs_sha256": {
+    "error_by_group.csv": "81ee3f15d5dd50f27ccd184bd361f08dd4fb42205e3d293428ee7b9d22793864",
+    "coverage_by_group.csv": "ed597613afc552792b485d8f23d4ceb56494218624655899ada2b73341ab65b9",
+    "calibration_by_plan_bin.csv": "617987ad7f192978b5c4f6aef75f872c0488c2f3eaaa841753df5b88936f5121",
+    "a_star_coefficients.csv": "9c8f566f46f3b8b251158492df56ee20785b1ac6fb893fd6e1100a7b121600fd",
+    "importance_summary.csv": "2d27cba3e7da91da1052584442d1afcff739a4f189ec565850c9731bde03aa3c",
+    "training_size_summary.csv": "6d26642747c49248aeb80f1353bd22b761d802ccd750fd40dcb56a8a631bcd6e",
+    "fig1_error_by_estimate_bin.png": "3510b6bcd7325c098a3bfff4c49cfc3308ad8b326e04d8c0f6934c36060336cb",
+    "fig2_coverage_by_plan_bin.png": "8308d64638394d88ff59ae000699ab095bfa3021e0eb269f8d76edb6995e39f0",
+    "fig3_coverage_by_quarter.png": "ff972f11f7c97fc9365888a92941c1345b2f1cd645b0977fe6298faee429355c",
+    "fig6_coverage_by_organisation.png": "efdde2999093913aa5118f1cf57a2c8bf473390aecde2b7db69639574218f97c",
+    "fig4_calibration_by_estimate_bin.png": "7181dcad456dcbd8618c7481343731ea342233eca75ba44da2c384fb20aec810",
+    "fig5_permutation_importance.png": "cc54fdede6e1e2df671a9d29afafecec55b378cc0ca04afe22246fc60c2748e1"
+  },
+  "figures_python": "3.13.7"
+}
