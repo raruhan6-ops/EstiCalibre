@@ -155,3 +155,11 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def iso_any(s: str) -> datetime:
+    """Parse an ISO time written by this script (datetime.isoformat) or by Jira."""
+    try:
+        return datetime.fromisoformat(s)
+    except ValueError:
+        return iso(s)

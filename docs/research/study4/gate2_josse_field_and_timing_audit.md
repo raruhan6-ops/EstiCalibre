@@ -1,7 +1,7 @@
 # Study 4 Gate 2: JOSSE Field and Timing Audit
 
 **Implements:** Gate 2 of the gated plan. Builds on the Gate 1 record and its timing classes (§8 there).
-**Status:** **Draft for approval.** Decisions S4-D10, S4-D11, S4-D12, S4-D14 and S4-D15 (§7) await the researcher.
+**Status:** **Approved 2026-12-09.** The researcher approved S4-D10, S4-D11, S4-D12, S4-D14 and S4-D15 option (a) (§7) as recommended.
 **Prepared:** 2026-12-09
 **Result access:** No estimate-versus-actual statistic has been computed. Time Spent was read only for the eligibility rule (> 0) and the actual-against-actual export check at Gate 1.
 **Scripts and outputs:**
@@ -133,16 +133,38 @@ The expected precision is similar to Study 2's 1,808 test tasks, but the interva
 
 ## 7. Decisions needed
 
-| ID | Decision | Recommendation |
-|---|---|---|
-| **S4-D10** | Evaluation design as §5: annual origins 2008–2019; test = Class A by cutoff year; fit and calibration from all estimated issues resolved before the origin, calibration = the most recent 300 | Approve |
-| **S4-D11** | Inclusion: all 4,294 estimated issues are eligible for training; primary test = Class A. Secondary test populations: (i) all estimated issues, which is the Liu & Liu replication; (ii) all estimated issues in retrievable projects, which separates timing from project loss. Prespecified sensitivities: exclude non-completion resolutions; exclude sub-tasks; exclude issues with first work within 1 h of creation (14.6% of Class A); train on Class A only | Approve |
-| **S4-D12** | Family is a predictor. Spring enters training and secondary population (i) only. Clusters are project × test year | Approve |
-| **S4-D14** | Baseline = Original Estimate at the cutoff (from the history for Class A; the exported value otherwise). This resolves S4-D4 | Approve |
-| **S4-D15** | Predictor values at the cutoff for type, priority and component count. **(a)** Fetch the old and new *values* of these three fields only, for the issues with such edits. About 420 Class A issues, roughly 30–40 minutes at the same throttle. The values are category names, not personal data. This is an addendum to S4-D13's storage rule. **(b)** Use the exported values, with a sensitivity excluding the 23.5% of Class A issues edited after the cutoff | **(a)**. It avoids leakage in the primary analysis at small cost. Under (b), the primary would knowingly use post-cutoff values for a quarter of the test issues |
+| ID | Decision | Recommendation | Outcome |
+|---|---|---|---|
+| **S4-D10** | Evaluation design as §5: annual origins 2008–2019; test = Class A by cutoff year; fit and calibration from all estimated issues resolved before the origin, calibration = the most recent 300 | Approve | Approved 2026-12-09 |
+| **S4-D11** | Inclusion: all 4,294 estimated issues are eligible for training; primary test = Class A. Secondary test populations: (i) all estimated issues, which is the Liu & Liu replication; (ii) all estimated issues in retrievable projects, which separates timing from project loss. Prespecified sensitivities: exclude non-completion resolutions; exclude sub-tasks; exclude issues with first work within 1 h of creation (14.6% of Class A); train on Class A only | Approve | Approved 2026-12-09 |
+| **S4-D12** | Family is a predictor. Spring enters training and secondary population (i) only. Clusters are project × test year | Approve | Approved 2026-12-09 |
+| **S4-D14** | Baseline = Original Estimate at the cutoff (from the history for Class A; the exported value otherwise). This resolves S4-D4 | Approve | Approved 2026-12-09 |
+| **S4-D15** | Predictor values at the cutoff for type, priority and component count. **(a)** Fetch the old and new *values* of these three fields only, for the issues with such edits. About 420 Class A issues, roughly 30–40 minutes at the same throttle. The values are category names, not personal data. This is an addendum to S4-D13's storage rule. **(b)** Use the exported values, with a sensitivity excluding the 23.5% of Class A issues edited after the cutoff | **(a)**. It avoids leakage in the primary analysis at small cost. Under (b), the primary would knowingly use post-cutoff values for a quarter of the test issues | Approved 2026-12-09: (a) |
 
 Under (a), training issues keep their exported values. They are complete before the origin, so their final values are legitimate information at that point.
 
 ## 8. Boundary
 
 With §7 approved, the next step is the Study 4 protocol draft and lock (Gate 3). Under S4-D15 (a), the value fetch and an updated audit come first. No accuracy has been or will be computed before the lock.
+
+## 9. S4-D15 (a) carried out (2026-12-09)
+
+`scripts/study4/fetch_field_values.py` retrieved the type, priority and component *values* for the 418 Class A issues with edits after the cutoff. All 418 came back with complete histories. It then reconstructed the values at the cutoff for all 1,775 Class A issues. Only category names and event times are stored.
+
+| Item | Count |
+|---|---|
+| Class A issues with no structural edit after the cutoff (exported values used) | 1,357 |
+| Reconstructed from the history | 418 (none missing) |
+| Value at the cutoff differs from the export: issue type | 65 |
+| Value at the cutoff differs from the export: priority | 101 |
+| Value at the cutoff differs from the export: component count | 194 |
+| Value at the cutoff differs from the export: any of the three | **318** (17.9% of Class A) |
+
+The other 100 edited issues had edits that ended at the same value. Outputs are git-ignored:
+
+| File | SHA-256 |
+|---|---|
+| `data/raw/josse/changelog/field_values.jsonl` | `b3943bc7c390c108d2f2da99decbdf777e155a637fe06cbb2fa14cbe8cb22255` |
+| `data/raw/josse/derived/cutoff_values.csv` | `788f81d3f451e440a9ca518aba0bae347b705f8ea4003699a0a749d4d9fdae31` |
+
+Gate 2 is complete. Next: the Study 4 protocol draft (Gate 3).
