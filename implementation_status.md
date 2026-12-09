@@ -1,6 +1,6 @@
 # Implementation Status
 
-Updated: 2026-12-05
+Updated: 2026-12-09
 
 ## Current position
 
@@ -37,6 +37,11 @@ Protocol v0.5 is frozen for 11 retrospective panels across China, NASA93, and De
 | 2026-12-05 | Section 11 scope decision | Plan-locked; descriptive experiment authorized | User selected CHN-R1 (`AFP`) only. Use ten outer seeds, the existing full-pool runs as verified references, and 75%, 50%, 25% fits with ten subsamples each (300 reduced subsets), sampling without replacement and holding calibration/test rows fixed. No inference or significance claims. Verified source/config hashes, exact full/calibration/test memberships and row IDs, and all 100 baseline seed/model/scale combinations. Rechecked the prior extreme-prediction investigation; original outputs remain untouched. |
 | 2026-12-05 | Section 11 run and audit | Complete | 300 reduced subsets (100 per fraction: 75%, 50%, 25%) completed using the verified full-pool reference. Audited 3,000 point metrics, 300,000 predictions, 7,200 interval-metric rows, and 720,000 interval records; fixed calibration/test rows, fit subset membership/counts, finite values, nonnegative predictions, and interval ordering all verified. Added descriptive point/interval/tail summaries and documented additional extreme high-leverage `log1p` extrapolations without clipping. Full report: `docs/results/china_training_availability_v0.5.md`. |
 | 2026-12-05 | Primary paired family and Holm analysis | Complete; post hoc | Locked 75 MAE hypotheses across CHN-R1, NASA-R1, and DES-R1, 25 per panel, with one global Holm adjustment at 0.05. Prediction completeness passed (0 missing/failed records); project-level losses were averaged across held-out appearances. Ran two-sided Wilcoxon tests and 2,000 paired-project bootstrap intervals with recorded per-contrast seeds. 32/75 contrasts passed global Holm adjustment. Full method, caveats, audit, project counts, and results: `docs/results/primary_paired_inference_v0.5.md`. |
+| 2026-12-06 | Study 2 (SiP) | Complete | Gates 0–6. Records in `docs/research/study2/`. ISBSG route dropped (Amendment 1). |
+| 2026-12-07 to 2026-12-09 | Study 3 (CESAW) | Complete | Gates 0–6, Amendments 1–2. Records in `docs/research/study3/`. |
+| 2026-12-09 | Study 4 (JOSSE) | Complete | Gates 0–6, Amendment 1. Records in `docs/research/study4/`. |
+| 2026-12-09 | Paper B v1.0 | Drafted, not submitted | `docs/research/papers/paper_b_calibrated_estimate_draft.md`. All related-work citations checked against full texts. |
+| 2026-12-09 | Repository tidy | Complete | Duplicate Word copies removed; superseded root documents moved to `docs/archives/`; `.gitignore` tightened; README updated for Studies 2–4. |
 
 ## Active next actions
 

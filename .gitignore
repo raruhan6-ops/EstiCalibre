@@ -11,6 +11,7 @@ htmlcov/
 
 # Local Python environments
 .venv/
+.venv-*/
 venv/
 env/
 
@@ -28,11 +29,11 @@ data/processed/
 outputs/experiments/
 outputs/paired_primary_inference_v0.5/
 outputs/figures/
-outputs/EstiCalibre_v0.5_PostRun.zip
-outputs/EstiCalibre_v0.5_essential_files.zip
+outputs/*.zip
 
 # Local tooling and editor/OS files
 _tools/
+.claude/
 .vscode/
 .idea/
 .DS_Store
@@ -42,3 +43,12 @@ Desktop.ini
 # Temporary files
 *.tmp
 *.bak
+*.log
+~$*
+
+# Third-party reference PDFs (publisher copyright): keep local, never commit
+docs/research/References/
+
+# Local research scratch (fetch caches, notebooks checkpoints)
+.ipynb_checkpoints/
+scratch/

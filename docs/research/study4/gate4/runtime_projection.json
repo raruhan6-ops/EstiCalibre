@@ -1,0 +1,50 @@
+{
+ "timings_fit_size_seconds": [
+  [
+   775,
+   18.70262759993784
+  ],
+  [
+   2367,
+   21.351289900019765
+  ],
+  [
+   3708,
+   23.485927000059746
+  ]
+ ],
+ "primary_pass_hours": 0.07036200457468539,
+ "passes": {
+  "primary": 1,
+  "population_s1": 1,
+  "population_s2": 1,
+  "completed_only": 0.95,
+  "no_subtasks": 0.85,
+  "class_a_training": 0.4,
+  "exported_values": 1,
+  "raw_hours": 0.9,
+  "fixed_learner": 0.15,
+  "project_grouped": 0.25,
+  "seed_diagnostics": 5,
+  "training_size": 7.5
+ },
+ "projected_total_hours": 1.4072400914937078,
+ "components": [
+  "primary",
+  "population_s1",
+  "population_s2",
+  "completed_only",
+  "no_subtasks",
+  "not_logged_at_creation",
+  "class_a_training",
+  "exported_values",
+  "raw_hours",
+  "seen_projects",
+  "fixed_learner",
+  "project_grouped",
+  "apache_only",
+  "training_size",
+  "importance",
+  "seed_diagnostics"
+ ]
+}

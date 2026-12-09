@@ -1,0 +1,74 @@
+# Study 2 configuration: implements docs/research/study2/Study2_SiP_Protocol_v1.0.md (locked 2026-12-06).
+# Any change to a value below that the protocol fixes requires a dated protocol amendment and a new run ID.
+study: study2_sip
+protocol: docs/research/study2/Study2_SiP_Protocol_v1.0.md
+protocol_sha256: 590369d50491f0f8f6def480b7db4a5ca2f99a5505d4fbe6dccfb7e66b0afe8c
+status: locked
+
+data:
+  source: https://github.com/Derek-Jones/SiP_dataset
+  source_commit: fed32c65e974bdcabd417c695508fed05f93c215
+  task_info: data/raw/sip/Sip-task-info.csv
+  task_info_encoding: cp1252
+  task_info_sha256: 28621aa8b0ce05c270085a78e96a4d37f1bb39c1a5d260059ff3c197de961a4a
+  dates: data/raw/sip/est-act-dates.csv
+  dates_sha256: 4d5a5ea633969dd782ab3d6b2b0c6cf2fcc65d9bb1c22f332ac7d9abf5ead1e9
+  date_format: "%d-%b-%y"
+  attribution: >-
+    SiP Task Effort Estimation, 2019, Dr Stephen Cullum / Software in Partnership Limited.
+    Licensed under CC BY-NC-ND 4.0. https://github.com/Derek-Jones/SiP_dataset ;
+    Jones & Cullum (2019), arXiv:1901.01621.
+
+population:                       # protocol §2.1, decisions D14-D15
+  keep_statuses: [COMPLETED, FINISHED, RELEASED]
+  require_started_on: true
+  timing_rule: estimate_on_or_before_start   # D14 primary
+  strict_timing_rule: estimate_before_start  # sensitivity 1
+
+variables:                        # protocol §3
+  target: HoursActual
+  estimate: HoursEstimate
+  primary_categorical: [ProjectCode, Category, SubCategory, RaisedByID, AssignedToID]
+  sensitivity_categorical: [Priority, ProjectBreakdownCode]
+
+design:                           # protocol §4, decision D13
+  method: rolling_origin_annual
+  test_years: [2010, 2011, 2012, 2013, 2014]
+
+models:                           # protocol §5
+  random_seed: 20261206
+  diagnostic_seeds: [1, 2, 3, 4, 5]
+  encoder_min_frequency: 10
+  inner_time_series_folds: 3
+  candidate_grids:
+    ridge:
+      alpha: [0.1, 1.0, 10.0, 100.0]
+    random_forest:
+      n_estimators: [300]
+      max_depth: [6, 12, null]
+      min_samples_leaf: [5, 20]
+    gradient_boosting:
+      n_estimators: [200, 500]
+      learning_rate: [0.03, 0.1]
+      max_depth: [2, 3]
+  quantile_gradient_boosting:     # protocol §6, fixed (not tuned)
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 3
+    min_samples_leaf: 20
+
+intervals:                        # protocol §6
+  coverages: [0.8, 0.9]
+
+inference:                        # protocol §8
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20261206
+  confidence: 0.95
+
+training_size:                    # protocol §9 (descriptive)
+  fractions: [0.75, 0.5, 0.25]
+  seeds: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110]
+
+outputs:
+  root: outputs/experiments/study2
+  run_id_prefix: study2-sip-v1

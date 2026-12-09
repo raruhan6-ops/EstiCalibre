@@ -1,0 +1,87 @@
+# Study 3 configuration: implements docs/research/study3/Study3_CESAW_Protocol_v1.0.md (locked 2026-12-07).
+# Any change to a value below that the protocol fixes requires a dated protocol amendment and a new run ID.
+study: study3_cesaw
+protocol: docs/research/study3/Study3_CESAW_Protocol_v1.0.md
+protocol_sha256: a22811a6e1bcb22457e7fa3d81ad1a190e06f2113ea872b664a860220924006e
+status: locked
+amendments:                       # recorded in Study3_CESAW_Protocol_v1.0_lock_record.md
+  - id: 1
+    date: "2026-12-07"
+    summary: gradient boosting uses HistGradientBoostingRegressor (same settings, no early stopping)
+  - id: 2
+    date: "2026-12-07"
+    summary: "protocol 5.1 runtime rule triggered (109.6 h projected); Random Forest grid reduced to max_depth {12, None}, min_samples_leaf 20"
+
+data:
+  source: https://doi.org/10.1184/R1/9922697.v1
+  doi: 10.1184/R1/9922697.v1
+  task_file: data/raw/cesaw/CESAW_task_fact.csv
+  task_file_sha256: 0edeb3885ecb2fcecd598fda235b013be19593491e484b1a9edf2556f6180734
+  time_file: data/raw/cesaw/CESAW_time_fact.csv
+  time_file_sha256: 4d26674c0530651baa51b945945de18697ffe64074ae35bcfe5127c4ba607b98
+  attribution: >-
+    Nichols, W. R. (2019). CESAW Project Data Fact sheets [Data set]. Carnegie Mellon University.
+    https://doi.org/10.1184/R1/9922697.v1. Licensed under CC BY 4.0. Companion paper:
+    Jones, D. M., & Nichols, W. R. (2021). The CESAW dataset: a conversation. arXiv:2106.03679.
+
+population:                       # protocol §2.1, decision S3-D10
+  min_start_year: 2008
+
+variables:                        # protocol §3
+  primary_categorical: [Organisation, ProjectCode, Team, Person, Phase, Process]
+
+design:                           # protocol §4 (S3-D9) and §10 sensitivities 1-2
+  method: rolling_origin_quarterly
+  first_test_quarter: 2012Q1
+  last_test_quarter: 2017Q2
+  annual_test_years: [2012, 2013, 2014, 2015, 2016, 2017]
+  project_grouped_folds: 5
+
+sensitivities:                    # protocol §10.8 (S3-D11)
+  organisation_a: A
+
+models:                           # protocol §5
+  random_seed: 20261207
+  diagnostic_seeds: [1, 2, 3]     # protocol §12
+  encoder_min_frequency: 10
+  inner_time_series_folds: 3
+  gradient_boosting_implementation: histogram   # Amendment 1 (protocol §5.1 and §6 gradient boosting)
+  candidate_grids:
+    ridge:
+      alpha: [0.1, 1.0, 10.0, 100.0]
+    random_forest:
+      n_estimators: [300]
+      max_depth: [12, null]       # Amendment 2: protocol §5.1 runtime rule (was [6, 12, null])
+      min_samples_leaf: [20]      # Amendment 2 (was [5, 20])
+    gradient_boosting:
+      n_estimators: [200, 500]
+      learning_rate: [0.03, 0.1]
+      max_depth: [2, 3]
+  quantile_gradient_boosting:     # protocol §6, fixed (not tuned)
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 3
+    min_samples_leaf: 20
+
+intervals:                        # protocol §6
+  coverages: [0.8, 0.9]
+
+inference:                        # protocol §8
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20261207
+  confidence: 0.95
+
+reporting:                        # protocol §7 (S3-D11 cell rule; coverage by planned-hours band)
+  min_cell: 30
+  plan_band_edges: [1, 2, 4, 8, 16]
+
+training_size:                    # protocol §9 (Q1 origins only)
+  fractions: [0.75, 0.5, 0.25]
+  seeds: [101, 102, 103, 104, 105]
+
+importance:                       # protocol §11 (Q1 origins only)
+  repetitions: 10
+
+outputs:
+  root: outputs/experiments/study3
+  run_id_prefix: study3-cesaw-v1
