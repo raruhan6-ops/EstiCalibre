@@ -1,0 +1,559 @@
+{
+  "n_estimated": 4294,
+  "comparison": {
+    "A_verified": {
+      "n": 1775,
+      "projects": 153,
+      "family": {
+        "Apache": 1110,
+        "JBoss": 665
+      },
+      "order_year": {
+        "2004": 8,
+        "2005": 226,
+        "2006": 163,
+        "2007": 20,
+        "2008": 250,
+        "2009": 122,
+        "2010": 42,
+        "2011": 43,
+        "2012": 56,
+        "2013": 146,
+        "2014": 82,
+        "2015": 64,
+        "2016": 69,
+        "2017": 60,
+        "2018": 342,
+        "2019": 82
+      },
+      "estimate_hours": {
+        "p10": 0.5,
+        "p25": 2.0,
+        "p50": 4.0,
+        "p75": 16.0,
+        "p90": 40.0,
+        "n": 1775
+      },
+      "type_top": {
+        "Bug": 648,
+        "Task": 498,
+        "Improvement": 241,
+        "Sub-task": 215,
+        "New Feature": 63,
+        "Feature Request": 43
+      },
+      "priority_top": {
+        "Major": 1227,
+        "Minor": 281,
+        "Critical": 113,
+        "Blocker": 70,
+        "Trivial": 51
+      },
+      "subtask_share": 0.118,
+      "noncompletion_share": 0.052,
+      "project_size_of_issue": {
+        "p10": 5,
+        "p25": 17,
+        "p50": 51,
+        "p75": 124,
+        "p90": 203,
+        "n": 1775
+      }
+    },
+    "not_A": {
+      "n": 2519,
+      "projects": 90,
+      "family": {
+        "Apache": 54,
+        "JBoss": 1458,
+        "Spring": 1007
+      },
+      "order_year": {
+        "2004": 12,
+        "2005": 130,
+        "2006": 108,
+        "2007": 115,
+        "2008": 570,
+        "2009": 461,
+        "2010": 353,
+        "2011": 297,
+        "2012": 181,
+        "2013": 133,
+        "2014": 112,
+        "2015": 7,
+        "2016": 8,
+        "2017": 15,
+        "2018": 15,
+        "2019": 2
+      },
+      "estimate_hours": {
+        "p10": 1.0,
+        "p25": 2.0,
+        "p50": 4.0,
+        "p75": 16.0,
+        "p90": 24.0,
+        "n": 2519
+      },
+      "type_top": {
+        "Bug": 657,
+        "Sub-task": 552,
+        "Task": 538,
+        "Improvement": 243,
+        "New Feature": 190,
+        "Feature Request": 184
+      },
+      "priority_top": {
+        "Major": 1831,
+        "Minor": 509,
+        "Critical": 91,
+        "Trivial": 38,
+        "Blocker": 37
+      },
+      "subtask_share": 0.219,
+      "noncompletion_share": 0.044,
+      "project_size_of_issue": {
+        "p10": 22,
+        "p25": 62,
+        "p50": 322,
+        "p75": 429,
+        "p90": 530,
+        "n": 2519
+      }
+    },
+    "A_verified_Apache": {
+      "n": 1110,
+      "projects": 120,
+      "family": {
+        "Apache": 1110
+      },
+      "order_year": {
+        "2004": 3,
+        "2005": 198,
+        "2006": 146,
+        "2007": 3,
+        "2008": 236,
+        "2009": 53,
+        "2010": 29,
+        "2011": 41,
+        "2012": 14,
+        "2013": 64,
+        "2014": 75,
+        "2015": 49,
+        "2016": 20,
+        "2017": 46,
+        "2018": 76,
+        "2019": 57
+      },
+      "estimate_hours": {
+        "p10": 0.5,
+        "p25": 1.0,
+        "p50": 3.0,
+        "p75": 12.0,
+        "p90": 48.0,
+        "n": 1110
+      },
+      "type_top": {
+        "Bug": 491,
+        "Improvement": 241,
+        "Sub-task": 190,
+        "Task": 109,
+        "New Feature": 63,
+        "Test": 8
+      },
+      "priority_top": {
+        "Major": 707,
+        "Minor": 222,
+        "Critical": 60,
+        "Blocker": 50,
+        "Trivial": 42
+      },
+      "subtask_share": 0.164,
+      "noncompletion_share": 0.055,
+      "project_size_of_issue": {
+        "p10": 4,
+        "p25": 11,
+        "p50": 37,
+        "p75": 124,
+        "p90": 203,
+        "n": 1110
+      }
+    },
+    "not_A_Apache": {
+      "n": 54,
+      "projects": 21,
+      "family": {
+        "Apache": 54
+      },
+      "order_year": {
+        "2005": 20,
+        "2006": 5,
+        "2008": 4,
+        "2009": 1,
+        "2011": 6,
+        "2014": 1,
+        "2015": 2,
+        "2017": 9,
+        "2018": 5,
+        "2019": 1
+      },
+      "estimate_hours": {
+        "p10": 0.25,
+        "p25": 0.5,
+        "p50": 2.0,
+        "p75": 16.0,
+        "p90": 120.0,
+        "n": 54
+      },
+      "type_top": {
+        "Bug": 16,
+        "Improvement": 14,
+        "Sub-task": 12,
+        "Task": 9,
+        "New Feature": 2,
+        "Test": 1
+      },
+      "priority_top": {
+        "Major": 37,
+        "Minor": 9,
+        "Low": 4,
+        "Critical": 2,
+        "Blocker": 2
+      },
+      "subtask_share": 0.222,
+      "noncompletion_share": 0.074,
+      "project_size_of_issue": {
+        "p10": 2,
+        "p25": 12,
+        "p50": 32,
+        "p75": 124,
+        "p90": 124,
+        "n": 54
+      }
+    },
+    "A_verified_JBoss": {
+      "n": 665,
+      "projects": 33,
+      "family": {
+        "JBoss": 665
+      },
+      "order_year": {
+        "2004": 5,
+        "2005": 28,
+        "2006": 17,
+        "2007": 17,
+        "2008": 14,
+        "2009": 69,
+        "2010": 13,
+        "2011": 2,
+        "2012": 42,
+        "2013": 82,
+        "2014": 7,
+        "2015": 15,
+        "2016": 49,
+        "2017": 14,
+        "2018": 266,
+        "2019": 25
+      },
+      "estimate_hours": {
+        "p10": 1.0,
+        "p25": 4.0,
+        "p50": 8.0,
+        "p75": 16.0,
+        "p90": 24.0,
+        "n": 665
+      },
+      "type_top": {
+        "Task": 389,
+        "Bug": 157,
+        "Feature Request": 43,
+        "Enhancement": 38,
+        "Sub-task": 25,
+        "Patch": 6
+      },
+      "priority_top": {
+        "Major": 520,
+        "Minor": 59,
+        "Critical": 53,
+        "Blocker": 20,
+        "Trivial": 9
+      },
+      "subtask_share": 0.041,
+      "noncompletion_share": 0.047,
+      "project_size_of_issue": {
+        "p10": 10,
+        "p25": 34,
+        "p50": 71,
+        "p75": 192,
+        "p90": 192,
+        "n": 665
+      }
+    },
+    "not_A_JBoss": {
+      "n": 1458,
+      "projects": 49,
+      "family": {
+        "JBoss": 1458
+      },
+      "order_year": {
+        "2004": 12,
+        "2005": 110,
+        "2006": 100,
+        "2007": 44,
+        "2008": 114,
+        "2009": 235,
+        "2010": 220,
+        "2011": 268,
+        "2012": 113,
+        "2013": 118,
+        "2014": 98,
+        "2015": 1,
+        "2016": 8,
+        "2017": 6,
+        "2018": 10,
+        "2019": 1
+      },
+      "estimate_hours": {
+        "p10": 1.0,
+        "p25": 4.0,
+        "p50": 8.0,
+        "p75": 16.0,
+        "p90": 32.0,
+        "n": 1458
+      },
+      "type_top": {
+        "Task": 441,
+        "Bug": 377,
+        "Sub-task": 337,
+        "Feature Request": 184,
+        "Enhancement": 77,
+        "Release": 19
+      },
+      "priority_top": {
+        "Major": 1246,
+        "Minor": 109,
+        "Critical": 62,
+        "Blocker": 27,
+        "Optional": 9
+      },
+      "subtask_share": 0.231,
+      "noncompletion_share": 0.064,
+      "project_size_of_issue": {
+        "p10": 22,
+        "p25": 60,
+        "p50": 268,
+        "p75": 530,
+        "p90": 530,
+        "n": 1458
+      }
+    }
+  },
+  "classA_edits_after_cutoff_share": {
+    "any_structural": 0.235,
+    "component": 0.167,
+    "description": 0.155,
+    "priority": 0.068,
+    "summary": 0.111,
+    "type": 0.041
+  },
+  "classA_first_work_within_1h_share": 0.146,
+  "classA_field_nonempty_share": {
+    "Issue Type": 1.0,
+    "Priority": 1.0,
+    "Component/s": 0.685,
+    "Labels": 0.223,
+    "Affects Version/s": 0.487,
+    "Fix Version/s": 0.749,
+    "Due Date": 0.126,
+    "Parent id": 0.118,
+    "Sprint": 0.217,
+    "Custom field (Story Points)": 0.009,
+    "Environment": 0.188
+  },
+  "origins_classA": {
+    "2007": {
+      "fit": 231,
+      "cal": 150,
+      "test": 20,
+      "test_projects": 9,
+      "test_unseen_project_share": 0.2
+    },
+    "2008": {
+      "fit": 386,
+      "cal": 16,
+      "test": 250,
+      "test_projects": 19,
+      "test_unseen_project_share": 0.948
+    },
+    "2009": {
+      "fit": 408,
+      "cal": 237,
+      "test": 122,
+      "test_projects": 17,
+      "test_unseen_project_share": 0.254
+    },
+    "2010": {
+      "fit": 659,
+      "cal": 104,
+      "test": 42,
+      "test_projects": 13,
+      "test_unseen_project_share": 0.167
+    },
+    "2011": {
+      "fit": 776,
+      "cal": 36,
+      "test": 43,
+      "test_projects": 15,
+      "test_unseen_project_share": 0.907
+    },
+    "2012": {
+      "fit": 823,
+      "cal": 38,
+      "test": 56,
+      "test_projects": 14,
+      "test_unseen_project_share": 0.179
+    },
+    "2013": {
+      "fit": 865,
+      "cal": 37,
+      "test": 146,
+      "test_projects": 13,
+      "test_unseen_project_share": 0.322
+    },
+    "2014": {
+      "fit": 921,
+      "cal": 131,
+      "test": 82,
+      "test_projects": 17,
+      "test_unseen_project_share": 0.634
+    },
+    "2015": {
+      "fit": 1070,
+      "cal": 76,
+      "test": 64,
+      "test_projects": 16,
+      "test_unseen_project_share": 0.531
+    },
+    "2016": {
+      "fit": 1153,
+      "cal": 40,
+      "test": 69,
+      "test_projects": 22,
+      "test_unseen_project_share": 0.246
+    },
+    "2017": {
+      "fit": 1215,
+      "cal": 60,
+      "test": 60,
+      "test_projects": 24,
+      "test_unseen_project_share": 0.6
+    },
+    "2018": {
+      "fit": 1284,
+      "cal": 49,
+      "test": 342,
+      "test_projects": 26,
+      "test_unseen_project_share": 0.213
+    },
+    "2019": {
+      "fit": 1342,
+      "cal": 318,
+      "test": 82,
+      "test_projects": 23,
+      "test_unseen_project_share": 0.232
+    }
+  },
+  "origins_all_estimated": {
+    "2007": {
+      "fit": 368,
+      "cal": 234,
+      "test": 135,
+      "test_projects": 21,
+      "test_unseen_project_share": 0.585
+    },
+    "2008": {
+      "fit": 630,
+      "cal": 98,
+      "test": 820,
+      "test_projects": 30,
+      "test_unseen_project_share": 0.444
+    },
+    "2009": {
+      "fit": 765,
+      "cal": 683,
+      "test": 583,
+      "test_projects": 31,
+      "test_unseen_project_share": 0.413
+    },
+    "2010": {
+      "fit": 1501,
+      "cal": 474,
+      "test": 395,
+      "test_projects": 29,
+      "test_unseen_project_share": 0.17
+    },
+    "2011": {
+      "fit": 2154,
+      "cal": 331,
+      "test": 340,
+      "test_projects": 28,
+      "test_unseen_project_share": 0.162
+    },
+    "2012": {
+      "fit": 2546,
+      "cal": 297,
+      "test": 237,
+      "test_projects": 26,
+      "test_unseen_project_share": 0.16
+    },
+    "2013": {
+      "fit": 2891,
+      "cal": 185,
+      "test": 279,
+      "test_projects": 19,
+      "test_unseen_project_share": 0.168
+    },
+    "2014": {
+      "fit": 3137,
+      "cal": 250,
+      "test": 194,
+      "test_projects": 27,
+      "test_unseen_project_share": 0.588
+    },
+    "2015": {
+      "fit": 3419,
+      "cal": 178,
+      "test": 71,
+      "test_projects": 19,
+      "test_unseen_project_share": 0.493
+    },
+    "2016": {
+      "fit": 3623,
+      "cal": 45,
+      "test": 77,
+      "test_projects": 23,
+      "test_unseen_project_share": 0.221
+    },
+    "2017": {
+      "fit": 3693,
+      "cal": 68,
+      "test": 75,
+      "test_projects": 27,
+      "test_unseen_project_share": 0.6
+    },
+    "2018": {
+      "fit": 3771,
+      "cal": 62,
+      "test": 357,
+      "test_projects": 27,
+      "test_unseen_project_share": 0.207
+    },
+    "2019": {
+      "fit": 3844,
+      "cal": 331,
+      "test": 84,
+      "test_projects": 24,
+      "test_unseen_project_share": 0.226
+    }
+  },
+  "test_resolved_after_export_or_missing": 2
+}
