@@ -1,0 +1,101 @@
+# Study 4 configuration: implements docs/research/study4/Study4_JOSSE_Protocol_v1.0.md.
+# DRAFT until the protocol is locked; protocol_sha256 is filled in at the lock.
+# After the lock, any change to a value the protocol fixes requires a dated amendment and a new run ID.
+study: study4_josse
+protocol: docs/research/study4/Study4_JOSSE_Protocol_v1.0.md
+protocol_sha256: null
+status: draft
+amendments: []
+
+data:                             # protocol §2
+  source: https://doi.org/10.5281/zenodo.7022735
+  archive: data/raw/josse/JOSSE_Dataset.zip
+  archive_sha256: d6cf0c893055c875c0f3fe2a685ba6d2e858e02e5fd2b7e3c151b980966ed264
+  manifest: data/raw/josse/MANIFEST.json
+  raw_csv_dir: data/raw/josse/extracted/josse/dataset_replication/raw_data
+  changelogs: data/raw/josse/changelog/changelogs.jsonl
+  changelogs_sha256: 895fb3fe4abdf096fe93ea595a7d42353140b8be3b9e1d1baf4a15feeaa38711
+  field_values: data/raw/josse/changelog/field_values.jsonl
+  field_values_sha256: b3943bc7c390c108d2f2da99decbdf777e155a637fe06cbb2fa14cbe8cb22255
+  timing: data/raw/josse/derived/timing.csv
+  timing_sha256: d49520d88eaba7d08d66ef0995b2a3ce47edfe78743aed599a8fbc1446797b9b
+  cutoff_values: data/raw/josse/derived/cutoff_values.csv
+  cutoff_values_sha256: 788f81d3f451e440a9ca518aba0bae347b705f8ea4003699a0a749d4d9fdae31
+  attribution: >-
+    Alhamed, M., & Storer, T. (2022). JOSSE: A Software Development Effort Dataset Annotated with
+    Expert Estimates (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7022735 (CC BY 4.0).
+    Change histories from the public Apache Software Foundation and Red Hat Jira instances, retrieved 2026-12-09.
+
+population:                       # protocol §2.1-2.2
+  expected_eligible: 4294
+  expected_class_a: 1775
+  primary_timing_class: A_verified
+  populations: [P, S1, S2]
+
+variables:                        # protocol §3
+  categorical: [family, project, issue_type, priority]
+  numeric: [component_count, is_subtask]
+
+design:                           # protocol §4 (S4-D10)
+  method: rolling_origin_annual
+  test_years: [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
+  calibration_size: 300
+  expected_primary_test_issues: 1358
+  project_grouped_folds: 5        # sensitivity 9
+
+conditions: [A, A_star, A_med, A_gate, B, C]
+
+models:                           # protocol §5
+  random_seed: 20261209
+  diagnostic_seeds: [1, 2, 3, 4, 5]
+  encoder_min_frequency: 10
+  inner_time_series_folds: 3
+  gradient_boosting_implementation: histogram
+  candidate_grids:
+    ridge:
+      alpha: [0.1, 1.0, 10.0, 100.0]
+    random_forest:
+      n_estimators: [300]
+      max_depth: [6, 12, null]
+      min_samples_leaf: [5, 20]
+    gradient_boosting:
+      n_estimators: [200, 500]    # max_iter for HistGradientBoostingRegressor
+      learning_rate: [0.03, 0.1]
+      max_depth: [2, 3]
+  quantile_gradient_boosting:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 3
+    min_samples_leaf: 20
+
+intervals:                        # protocol §6
+  coverages: [0.8, 0.9]
+
+inference:                        # protocol §8
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20261209
+  confidence: 0.95
+  holm_key_secondaries: [C_vs_A, C_vs_A_star_log, A_med_vs_A_star, A_gate_vs_A]
+
+reporting:
+  min_cell: 30
+  estimate_bin_edges: [1, 2, 4, 8, 16]
+
+sensitivities:                    # protocol §10
+  noncompletion_resolutions: ["Won't Fix", "Cannot Reproduce", "Out of Date", "Rejected", "Won't Do",
+                              "Duplicate", "Incomplete", "Invalid", "Not a Problem", "Abandoned",
+                              "Obsolete", "Deferred", "Later", "Workaround"]
+  first_work_within_hours: 1
+  class_a_only_calibration_fraction: 0.3
+  class_a_only_min_calibration: 30
+
+training_size:                    # protocol §9 (all origins)
+  fractions: [0.75, 0.5, 0.25]
+  seeds: [101, 102, 103, 104, 105]
+
+importance:                       # protocol §11 (all origins)
+  repetitions: 20
+
+outputs:
+  root: outputs/experiments/study4
+  run_id_prefix: study4-josse-v1
