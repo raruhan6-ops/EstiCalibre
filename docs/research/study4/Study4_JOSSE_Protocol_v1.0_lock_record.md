@@ -14,7 +14,14 @@
 
 ## Amendments
 
-None.
+### Amendment 1 (2026-12-09): training-pool rule also requires order time before the origin
+
+- **Affects:** protocol §4, the training-pool rule.
+- **Change:** the training pool at origin O is the eligible issues with Resolved earlier than O **and order time earlier than O**. The protocol text says only "Resolved earlier than the origin".
+- **Reason:** found while implementing Gate 4, by loading the issue frame (counts only). 33 eligible issues, 8 of them Class A, have an order time (estimate-set time) later than their Resolved time. Under the protocol's wording, such an issue could enter the training pool at origin Y while its order time falls in year Y, making it a test issue at the same origin. The added condition keeps every origin's fit, calibration and test sets disjoint, as the protocol requires (§4, last bullet). An issue only enters training after its estimate exists, which is the protocol's intent.
+- **Unchanged:** everything else in §4, including test-set assignment by order time, the 300-issue calibration rule and the test years.
+- **Timing:** recorded before any JOSSE model run (the integrity run has not started). No held-out output exists.
+- **Implementation:** `src/effort_estimation/study4/design.py`; config `amendments` id 1. The runner refuses a config without it.
 
 ## Next gate
 

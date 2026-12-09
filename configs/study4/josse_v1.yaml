@@ -5,7 +5,10 @@ study: study4_josse
 protocol: docs/research/study4/Study4_JOSSE_Protocol_v1.0.md
 protocol_sha256: 03c19865e2890c9a383abaa1e36a2e6039bb83fb30a262b17cc1d8e9fc8f9170
 status: locked
-amendments: []
+amendments:                       # recorded in Study4_JOSSE_Protocol_v1.0_lock_record.md
+  - id: 1
+    date: "2026-12-09"
+    summary: "training pool also requires order time before the origin (protocol §4), so no issue is both training and test at one origin"
 
 data:                             # protocol §2
   source: https://doi.org/10.5281/zenodo.7022735
