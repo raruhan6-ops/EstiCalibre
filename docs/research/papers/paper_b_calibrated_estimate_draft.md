@@ -13,7 +13,7 @@
 >   - `docs/research/study4/gate5_full_run_results.md` and `gate6_posthoc_analysis.md`.
 >
 >   Gate 5 records hold prespecified analyses; Gate 6 records hold post hoc analyses, labelled as such. Re-check against them after any edit.
-> - **Citation marks.** ✓ = full text read and the cited claim checked against it; ◐ = claim checked against the abstract only. Three sources added in v1.0 are ◐: Alhamed & Storer 2022, Montgomery et al. 2022, Choetkiertikul et al. 2019.
+> - **Citation marks.** ✓ = full text read and the cited claim checked against it; ◐ = claim checked against the abstract only. All related-work sources are now ✓; method references keep ●. The three added in v1.0 (Alhamed & Storer 2022, Montgomery et al. 2022, Choetkiertikul et al. 2019) were read in full on 2026-12-09.
 > - **Wording.** "Prespecified" means locked and hash-recorded in the project repository before any outcome on that dataset was computed. No protocol was registered with an external registry. Keep this wording.
 > - **Defaults to revisit.** Author and affiliation: to be decided. Venue: drafted at journal length for *Empirical Software Engineering*; *Information and Software Technology* is the alternative. A shorter conference version (for example PROMISE) would keep §5.1–§5.4 and Table 9, and move the per-study detail to an online appendix.
 
@@ -90,7 +90,7 @@ We ask a narrower question, which we think is more useful in practice: **once th
 A single dataset cannot answer this in general, because estimation practice, recording practice and bias patterns differ between organisations. We therefore ran the same comparison on three public, dated, task-level datasets with different origins:
 - **SiP:** one commercial company, where actual hours were booked daily [Jones & Cullum 2019 ✓].
 - **CESAW:** four organisations following the Team Software Process, whose plans could be revised during work [Jones & Nichols 2021 ✓].
-- **JOSSE:** open-source Jira issues [Alhamed & Storer 2022 ◐]. Change histories allowed us to verify, issue by issue, that the estimate was recorded before any work was logged and never changed afterwards.
+- **JOSSE:** open-source Jira issues [Alhamed & Storer 2022 ✓]. Change histories allowed us to verify, issue by issue, that the estimate was recorded before any work was logged and never changed afterwards.
 
 The studies were run in sequence, each under a protocol locked before any outcome on its dataset was computed. Hypotheses raised by one study's post hoc analysis were tested prospectively in the next.
 
@@ -111,7 +111,7 @@ Jørgensen reviewed sixteen studies comparing expert judgement with formal effor
 
 In the four studies that combined judgement and a model, the combination was about as accurate as the best single method. An earlier review found expert estimation to be the most common strategy in software projects, with no substantial evidence that models are generally better [Jørgensen 2004 ✓]. Expert-stated 90% prediction intervals have been reported to contain the actual effort only 60–70% of the time (Jørgensen, Teigen et al. 2004, as cited in [Jørgensen 2007 ✓]).
 
-On JOSSE's source projects, Alhamed and Storer found text-based ML estimates and expert estimates to perform similarly, with the experts slightly better [Alhamed & Storer 2022 ◐].
+On JOSSE, Alhamed and Storer compared text-based ML classifiers with the recorded estimates, after grouping effort into time categories from one hour to two weeks [Alhamed & Storer 2022 ✓]. On nine JOSSE projects, the recorded estimates scored a higher mean F-score than the best ML model (0.70), and the difference was statistically significant (ANOVA, p = 0.046). The paper's abstract describes the two as similar.
 
 Our design takes up both of Jørgensen's conditions. A\* is calibrated to the organisation. Condition C gives a model the estimate together with the recorded context, to test whether that context adds information.
 
@@ -135,7 +135,7 @@ Relative to this work, we add three things:
 Effort-estimation research has repeatedly found that sophisticated models fail to beat simple baselines:
 - Whigham, Owen and MacDonell proposed an automatically transformed linear model (ATLM) as the baseline for all future model comparisons [Whigham et al. 2015 ✓].
 - Sarro and Petrozziello proposed a linear-programming baseline, LP4EE, and argued that every new proposal must be benchmarked against accurate and robust baselines [Sarro & Petrozziello 2018 ✓].
-- In agile story-point estimation, deep-learning models trained on issue text have been reported to beat mean and median baselines across 16 open-source Jira projects [Choetkiertikul et al. 2019 ◐]. A replication found that this estimator, Deep-SE, beat the median baseline with statistical significance in only 8 of 42 cases [Tawosi, Moussa & Sarro 2023 ✓].
+- In agile story-point estimation, a deep-learning model trained on issue titles and descriptions beat mean, median and random-guess baselines on 23,313 issues from 16 open-source Jira projects, with a split by creation time [Choetkiertikul et al. 2019 ✓]. It was significantly better in 45 of 48 comparisons. A replication found that this estimator, Deep-SE, beat the median baseline with statistical significance in only 8 of 42 cases [Tawosi, Moussa & Sarro 2023 ✓].
 
 The calibrated estimate plays the same role for estimate-based prediction that these baselines play for size-based prediction.
 
@@ -150,7 +150,7 @@ The calibrated estimate plays the same role for estimate-based prediction that t
 
 **Our design.** All three studies use rolling origins with an explicit rule that only labels known by each origin may be used.
 
-**Field values that change.** Issue trackers keep a full change history, and public Jira instances expose it at scale [Montgomery, Lüders & Maalej 2022 ◐]. Fields such as type, priority and the estimate can be edited after work begins. A model trained on exported values can therefore see information that did not exist when the estimate was made. Study 4 rebuilds each field's value at the moment the estimate was set.
+**Field values that change.** Jira keeps a change history for every issue, and public Jira instances expose it through their API. One collection from 16 public Jira instances holds 2.7 million issues and 32 million recorded changes [Montgomery, Lüders & Maalej 2022 ✓]. Fields such as type, priority and the estimate can be edited after work begins. A model trained on exported values can therefore see information that did not exist when the estimate was made. Study 4 rebuilds each field's value at the moment the estimate was set.
 
 ### 2.5 Accuracy measures
 
@@ -182,7 +182,9 @@ A later blog analysis of 8,252 unique tasks reported that 37% of estimates exact
 
 **CESAW** contains plan and time-log records from organisations that used the Team Software Process with the Process Dashboard tool [Jones & Nichols 2021 ✓; Nichols 2019]. The recorded plan is the tool's last value for each plan item, so it may include corrections made after work began. Study 3's claim is therefore about calibrating *recorded* plans.
 
-**JOSSE** collects Jira issues from Apache, JBoss and Spring projects. It was released with a comparison of text-based ML and expert estimates [Alhamed & Storer 2022 ◐; Alhamed & Storer 2022, dataset]. The estimate is Jira's Original Estimate, and actual effort is the time logged against the issue. The estimator's identity is not recorded.
+**JOSSE** collects Jira issues from Apache, JBoss and Spring projects [Alhamed & Storer 2022 ✓; Alhamed & Storer 2022, dataset]. Its authors report 16,979 issues with logged effort, of which 4,327 also carry an estimate. The estimate is Jira's Original Estimate, and actual effort is the time logged against the issue. The estimator's identity is not recorded. The authors call the estimates expert estimates, but community members they contacted reported no particular estimation procedure.
+
+The dataset authors also checked the issues' activity logs and reported that none showed the estimate field changing after time was logged [Alhamed & Storer 2022 ✓]. Our issue-level audit used the Original Estimate field and the earliest work event of any kind. It classified 54 issues as estimated, or re-estimated, after work began (§4.1). The two checks differ in the field and events they use.
 
 Liu & Liu analysed all 4,294 issues that have both an estimate and logged time, without checking when each estimate was set [Liu & Liu 2026 ✓]. They found local calibration more accurate than the raw estimate. Our population S1 is therefore a replication with a known direction. Study 4's confirmatory value lies in its timing-verified primary population and in the two prespecified hypotheses from Study 3.
 
@@ -722,7 +724,7 @@ ML on task context is not justified by these data.
 
 **External validity.**
 - **Three datasets, all public, all historical (2004–2019).** One small company, four TSP organisations, and a set of open-source projects.
-- **JOSSE's P is not a random sample.** It is a non-random subset: Apache plus the JBoss projects still public, without Spring.
+- **JOSSE's P is not a random sample.** It is a non-random subset: Apache plus the JBoss projects still public, without Spring. Public Jira instances also change: Montgomery et al. found two of their 16 instances gone between their May 2021 download and January 2022 update [Montgomery, Lüders & Maalej 2022 ✓]. Their 2021–2022 snapshot of the Red Hat Jira might still hold histories for the JBoss projects later archived, which a future analysis could use.
 - **Scope.** The results say nothing about project-level estimation, story points, or organisations whose estimates are less informative.
 
 ## 8. Conclusion
@@ -763,15 +765,15 @@ The studies use public datasets under their licence terms:
 
 *Verification status, 2026-12-09.*
 - ✓ means the full text was read from a local copy and the claim the draft cites it for was checked against it. DOIs come from Crossref, DataCite or the article itself.
-- ◐ means the cited claim was checked only against the abstract.
+- ◐ means the cited claim was checked only against the abstract. No source currently has this mark.
 - ● marks a standard method reference, cited only for the method or software used. Its bibliographic details were confirmed via Crossref or the publisher page, but the full text was not re-read.
 - Local copies of the PDFs are kept in `docs/research/References/`, which is git-ignored because of publisher copyright.
 
-- Alhamed, M., & Storer, T. (2022). Evaluation of context-aware language models and experts for effort estimation of software maintenance issues. In *2022 IEEE International Conference on Software Maintenance and Evolution (ICSME)*, 129–138. https://doi.org/10.1109/ICSME55016.2022.00020 ◐
+- Alhamed, M., & Storer, T. (2022). Evaluation of context-aware language models and experts for effort estimation of software maintenance issues. In *2022 IEEE International Conference on Software Maintenance and Evolution (ICSME)*, 129–138. https://doi.org/10.1109/ICSME55016.2022.00020 ✓
 - Alhamed, M., & Storer, T. (2022). *JOSSE: A software development effort dataset annotated with expert estimates* (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7022735 (DataCite-verified)
 - Bosu, M. F., MacDonell, S. G., & Whigham, P. A. (2020). Time-aware models for software effort estimation. In *Proc. 32nd Int. Conf. on Software Engineering and Knowledge Engineering (SEKE 2020)*, 164–167. https://doi.org/10.18293/SEKE2020-083 (also arXiv:2012.01596) ✓
 - Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324 ●
-- Choetkiertikul, M., Dam, H. K., Tran, T., Pham, T., Ghose, A., & Menzies, T. (2019). A deep learning model for estimating story points. *IEEE Transactions on Software Engineering*, 45(7), 637–656. https://doi.org/10.1109/TSE.2018.2792473 ◐
+- Choetkiertikul, M., Dam, H. K., Tran, T., Pham, T., Ghose, A., & Menzies, T. (2019). A deep learning model for estimating story points. *IEEE Transactions on Software Engineering*, 45(7), 637–656. https://doi.org/10.1109/TSE.2018.2792473 ✓ (local copy is the accepted version; volume and pages from Crossref)
 - Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall/CRC. https://doi.org/10.1201/9780429246593 ●
 - Field, C. A., & Welsh, A. H. (2007). Bootstrapping clustered data. *Journal of the Royal Statistical Society: Series B*, 69(3), 369–390. https://doi.org/10.1111/j.1467-9868.2007.00593.x ●
 - Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *The Annals of Statistics*, 29(5), 1189–1232. https://doi.org/10.1214/aos/1013203451 ●
@@ -792,7 +794,7 @@ The studies use public datasets under their licence terms:
 - Liu, Y., & Liu, Z. (2026). Correcting recorded software effort estimates: An empirical comparison of contextual correction, local calibration, and direct regression. Zenodo preprint (not peer reviewed). Version 1, 25 November 2026. https://doi.org/10.5281/zenodo.24531049 ✓
 - Lokan, C., & Mendes, E. (2014). Investigating the use of duration-based moving windows to improve software effort prediction: A replicated study. *Information and Software Technology*, 56(9), 1063–1075. https://doi.org/10.1016/j.infsof.2014.02.008 ✓ (local copy is the in-press version; volume and pages from Crossref)
 - Minku, L. L., & Yao, X. (2017). Which models of the past are relevant to the present? A software effort estimation approach to exploiting useful past models. *Automated Software Engineering*, 24, 499–542. https://doi.org/10.1007/s10515-016-0209-7 ✓
-- Montgomery, L., Lüders, C., & Maalej, W. (2022). An alternative issue tracking dataset of public Jira repositories. In *Proc. 19th Int. Conf. on Mining Software Repositories (MSR 2022)*, 73–77. https://doi.org/10.1145/3524842.3528486 ◐
+- Montgomery, L., Lüders, C., & Maalej, W. (2022). An alternative issue tracking dataset of public Jira repositories. In *Proc. 19th Int. Conf. on Mining Software Repositories (MSR 2022)*, 73–77. https://doi.org/10.1145/3524842.3528486 ✓
 - Nguyen, V., Huynh, T., Boehm, B., Huang, L., & Truong, T. (2019). Investigating the use of duration-based windows and estimation by analogy for COCOMO. *Journal of Software: Evolution and Process*. https://doi.org/10.1002/smr.2176 ✓ (verify volume and article number)
 - Nichols, W. R. (2019). *CESAW Project Data Fact sheets* [Data set]. Carnegie Mellon University. https://doi.org/10.1184/R1/9922697.v1 (DataCite-verified)
 - Papadopoulos, H., Papatheocharous, E., & Andreou, A. S. (2009). Reliable confidence intervals for software effort estimation. In *AIAI-2009 Workshops Proceedings*, 211–220. (no DOI found) ✓
