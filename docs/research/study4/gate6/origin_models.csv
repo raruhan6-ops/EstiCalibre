@@ -1,0 +1,13 @@
+test_year,fit_count,a_star_intercept_log,a_star_slope_log,a_med_intercept_log,a_med_slope_log,a_gate_choice,a_gate_validation_mae_A,a_gate_validation_mae_A_star,a_gate_validation_mae_A_med,selected_B,selected_C
+2008,428,0.000851185,0.823438,0,1,A_med,4.79071,5.46597,4.70228,ridge,gradient_boosting
+2009,1148,0.0660955,0.813419,0,1,A,3.58887,4.16368,3.65662,ridge,random_forest
+2010,1675,0.0558833,0.80681,0,1,A_star,3.99641,3.73468,3.99641,ridge,random_forest
+2011,2185,0.0810102,0.819312,0,1,A_star,4.15741,4.03942,4.15741,ridge,gradient_boosting
+2012,2543,0.0675829,0.826483,0,1,A_star,4.51034,4.2772,4.51034,ridge,random_forest
+2013,2776,0.0640581,0.82783,0,1,A_star,4.8153,4.69308,4.8153,ridge,random_forest
+2014,3087,0.0592612,0.83014,0,1,A_star,5.10939,4.96092,5.10939,gradient_boosting,ridge
+2015,3297,0.0411525,0.825199,0,1,A_star,5.87865,5.43864,5.87865,gradient_boosting,ridge
+2016,3368,0.0437143,0.823377,0,1,A_star,5.94901,5.48101,5.94901,gradient_boosting,ridge
+2017,3461,0.0455994,0.820683,0,1,A_star,6.0743,5.56988,6.0743,gradient_boosting,ridge
+2018,3533,0.0337623,0.824972,0,1,A_star,6.26769,5.71743,6.26769,gradient_boosting,ridge
+2019,3875,0.0770747,0.798268,0,1,A_star,8.35106,7.01887,8.35106,ridge,random_forest

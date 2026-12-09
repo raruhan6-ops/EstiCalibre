@@ -1,0 +1,71 @@
+{
+  "label": "post-hoc descriptive (not prespecified)",
+  "full_run_id": "study4-josse-v1-full-20261209T095506989931Z",
+  "full_run_fingerprint": {
+    "data": {
+      "changelogs_sha256": "895fb3fe4abdf096fe93ea595a7d42353140b8be3b9e1d1baf4a15feeaa38711",
+      "field_values_sha256": "b3943bc7c390c108d2f2da99decbdf777e155a637fe06cbb2fa14cbe8cb22255",
+      "timing_sha256": "d49520d88eaba7d08d66ef0995b2a3ce47edfe78743aed599a8fbc1446797b9b",
+      "cutoff_values_sha256": "788f81d3f451e440a9ca518aba0bae347b705f8ea4003699a0a749d4d9fdae31",
+      "archive_sha256": "d6cf0c893055c875c0f3fe2a685ba6d2e858e02e5fd2b7e3c151b980966ed264"
+    },
+    "protocol_sha256": "03c19865e2890c9a383abaa1e36a2e6039bb83fb30a262b17cc1d8e9fc8f9170",
+    "config_sha256": "ef855ec3665c8c448cee9f21132f54f05c583b388126324b937ae6f8c46d0700",
+    "code_commit": "1118da4e41052837c60d32f33a49f55681ad7939",
+    "code_dirty": false,
+    "components": [
+      "primary",
+      "population_s1",
+      "population_s2",
+      "completed_only",
+      "no_subtasks",
+      "not_logged_at_creation",
+      "class_a_training",
+      "exported_values",
+      "raw_hours",
+      "seen_projects",
+      "fixed_learner",
+      "project_grouped",
+      "apache_only",
+      "training_size",
+      "importance",
+      "seed_diagnostics"
+    ]
+  },
+  "min_cell": 30,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261209,
+    "clusters": "project x test year",
+    "strata": "test year"
+  },
+  "estimate_bins_hours": [
+    "<=1 h",
+    "1-2 h",
+    "2-4 h",
+    "4-8 h",
+    "8-16 h",
+    ">16 h"
+  ],
+  "attribution": "Alhamed, M., & Storer, T. (2022). JOSSE: A Software Development Effort Dataset Annotated with Expert Estimates (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7022735 (CC BY 4.0). Change histories from the public Apache Software Foundation and Red Hat Jira instances, retrieved 2026-12-09.",
+  "python": "3.13.7",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "outputs_sha256": {
+    "error_by_group.csv": "eca5e39002434f84ac9d7ad2c84d4ae8f226987772e0a08c74ca5a09fc3df3cb",
+    "coverage_by_group.csv": "38cf84512ffc882dd9bee7d59900d99f346693391389f93c54290bd99cfa64a6",
+    "calibration_by_estimate_bin.csv": "7ebc45f950a454f4269ad88a12f7f3160823748afae5298d234535fe11bb3aba",
+    "origin_models.csv": "0fa670e196ec52084867464e7ce28d577b784946cb0814555cbf87b0dc157b61",
+    "importance_summary.csv": "180a8af9371f76c50b0455bfa46101efc101c378432656bad6e7ceb071d7111a",
+    "training_size_summary.csv": "044cdc9850cfe6ff384da48e35c32b4b11830e711d30d61afab31510b9c51607",
+    "fig1_error_by_estimate_bin.png": "74f86cfb1d40dfbac16a81d7fbb6166fcaba8dcad9578a29acf0d70a1ce61895",
+    "fig2_coverage_by_estimate_bin.png": "8aee7fee475200759ae93652a71b67335f85fb99c48f4f26cb5f61de412b6bf7",
+    "fig3_coverage_by_year.png": "c9cd6e69ad98ecac4228ec2950b963d3c138c17fafb30422ebfb9c94b39a9a1b",
+    "fig6_coverage_by_family.png": "7b1bc12be63dad4529f69c68e4c92e80d08fc12f587bb125e1dcce8fc99300e6",
+    "fig4_calibration_by_estimate_bin.png": "e59ddc7bb74e9d5b916171005b3ec79db24439a733ac8d88444ef3da22bd8f32",
+    "fig5_permutation_importance.png": "dd7a2ff7dfebac09bf1668635c6e2158a11368e21e90026324982d0a5e0fe50a"
+  },
+  "figures_python": "3.13.7"
+}
