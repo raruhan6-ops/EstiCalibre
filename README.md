@@ -4,31 +4,75 @@
 
 ### Uncertainty-aware software effort estimation
 
-An auditable research pipeline for retrospective effort prediction, prediction intervals, and feature-level analysis.
+An auditable research pipeline for effort prediction, prediction intervals and prespecified, gated empirical studies.
 
 <br>
 
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?logo=python&logoColor=white)
 ![Protocol v0.5](https://img.shields.io/badge/protocol-v0.5%20frozen-4051b5)
 ![Approved panels](https://img.shields.io/badge/approved%20panels-11-238636)
+![Studies 2-4](https://img.shields.io/badge/studies%202--4-complete-238636)
 
 </div>
 
+EstiCalibre has two parts:
+
+1. **Study 1 (protocol v0.5).** A retrospective benchmark on three project-level datasets: China, NASA93 and Desharnais. It is complete. Most of this README describes it.
+2. **Studies 2–4.** Three prespecified rolling-origin studies at task level: SiP, CESAW and JOSSE. They ask whether ML models using task context beat a recorded estimate after a simple log-scale bias correction. All three are complete and are written up as Paper B. See [Studies 2–4](#studies-24-calibrated-estimate-vs-task-context).
+
 > [!IMPORTANT]
-> **The standard 11-panel v0.5 model batch, the CHN-R1 Section 11 training-data availability experiment, and the 75-comparison primary-panel analysis are complete.** Training-size results remain descriptive. The paired inference was fixed after test outputs were inspected, so it is reported only as **post hoc, familywise-adjusted inference**—not prospective preregistration or untouched confirmatory evidence. This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
+> **Study 1. The standard 11-panel v0.5 model batch, the CHN-R1 Section 11 training-data availability experiment, and the 75-comparison primary-panel analysis are complete.** Training-size results remain descriptive. The paired inference was fixed after test outputs were inspected, so it is reported only as **post hoc, familywise-adjusted inference**—not prospective preregistration or untouched confirmatory evidence. This is a retrospective benchmark study: every included predictor is a stored historical attribute. **No strict ex-ante predictors are approved**, so results must not be presented as estimates made at project start.
 
 ---
 
 ## Contents
 
+- [Studies 2–4: calibrated estimate vs task context](#studies-24-calibrated-estimate-vs-task-context)
 - [Study scope](#study-scope)
 - [Methods](#methods)
 - [Current status and results](#current-status-and-results)
 - [Quick start](#quick-start)
 - [Data and provenance](#data-and-provenance)
+- [Tests](#tests)
 - [Code licensing](#code-licensing)
 - [Repository map](#repository-map)
 - [Research safeguards](#research-safeguards)
+
+## Studies 2–4: calibrated estimate vs task context
+
+Each study had a protocol that was locked and hash-recorded before any outcome on its dataset was computed. Each then passed the same gates:
+
+| Gate | What happens |
+|---|---|
+| 0–2 | Study brief, then data access and licence, then a field and timing audit |
+| 3 | Protocol locked |
+| 4 | Pipeline checked on synthetic data |
+| 5 | Integrity run (no metrics), then a full run that must match it |
+| 6 | Post hoc analysis, labelled as such |
+
+| Study | Dataset (licence) | Unit | Primary contrast: C (ML with the estimate) vs A\* (log-calibrated estimate) | Records |
+|---|---|---|---|---|
+| 2 | [SiP](https://github.com/Derek-Jones/SiP_dataset) (CC BY-NC-ND 4.0) | task | −0.05 h [−0.26, +0.18]: no demonstrated difference | [protocol](docs/research/study2/Study2_SiP_Protocol_v1.0.md), [results](docs/research/study2/gate5_results_record.md), [post hoc](docs/research/study2/gate6_posthoc_analysis.md) |
+| 3 | [CESAW](https://doi.org/10.1184/R1/9922697.v1) (CC BY 4.0) | task | +0.09 h [+0.07, +0.12]: C more accurate, by a small margin | [protocol](docs/research/study3/Study3_CESAW_Protocol_v1.0.md), [results](docs/research/study3/gate5_full_run_results.md), [post hoc](docs/research/study3/gate6_posthoc_analysis.md) |
+| 4 | [JOSSE](https://doi.org/10.5281/zenodo.7022735) (CC BY 4.0) | Jira issue | +0.27 h [−0.94, +1.39]: no demonstrated difference | [protocol](docs/research/study4/Study4_JOSSE_Protocol_v1.0.md), [results](docs/research/study4/gate5_full_run_results.md), [post hoc](docs/research/study4/gate6_posthoc_analysis.md) |
+
+*Positive values favour C. Intervals are 95% bootstrap intervals; see each record for the resampling unit.*
+
+Across the three datasets, ML never clearly beat the best simple use of the estimate. Calibration helped only where large estimates were biased high. The draft write-up is [Paper B](docs/research/papers/paper_b_calibrated_estimate_draft.md); it has not been submitted.
+
+**Published outputs are aggregates only.** No per-task or per-issue rows, text or names are committed, and group cells with fewer than 30 units are suppressed. Run outputs stay in the git-ignored `outputs/experiments/`.
+
+### Reproducing a study
+
+Obtain the dataset into `data/raw/<dataset>/` as described in each study's Gate 1 record. The CESAW and JOSSE fetch scripts are in `scripts/study3/` and `scripts/study4/`. For JOSSE, `scripts/study4/fetch_changelogs.py` also retrieves issue change histories from the public Apache and Red Hat Jira instances, at about one request per second. Then:
+
+```powershell
+python -m effort_estimation.study4.runner --mode integrity
+python -m effort_estimation.study4.runner --mode full --integrity-run outputs/experiments/study4/<integrity-run-dir>
+python -m effort_estimation.study4.posthoc --help
+```
+
+Studies 2 and 3 use the same commands with `study2` or `study3`. A full run refuses to start unless the integrity run passed and the data and configuration fingerprints match. Full runs take hours; Studies 3 and 4 resume from checkpoints if interrupted.
 
 ## Study scope
 
@@ -177,6 +221,15 @@ esticalibre-run `
 
 The intended current-tree distribution contains source code, configurations, documentation, metadata, checksums, and non-raw research summaries, but no raw benchmark datasets. Earlier public Git commits still contain the five previously tracked raw snapshots until any separately approved history cleanup is completed; see [`DATA_DISTRIBUTION.md`](DATA_DISTRIBUTION.md). The repository does not grant rights to any dataset; users must check the terms for the exact copy and intended activity before acquisition, use, or redistribution.
 
+## Tests
+
+```powershell
+python -m pip install -e ".[dev,figures]"
+python -m pytest
+```
+
+The tests use synthetic data only, so they run without any raw dataset. GitHub Actions runs them on every push.
+
 ## Code licensing
 
 EstiCalibre's code is licensed under the [MIT License](LICENSE), copyright © 2026 Rejuan Ahmed Ruhan. This licence applies to the project code; it does not grant rights to any dataset. Review each dataset's exact source terms separately before acquiring, using, or redistributing its data.
@@ -184,14 +237,19 @@ EstiCalibre's code is licensed under the [MIT License](LICENSE), copyright © 20
 ## Repository map
 
 ```text
-configs/approved_panels/   Frozen YAML configuration for the 11 approved panels
-configs/datasets/          Dataset schemas and candidate feature definitions
+configs/approved_panels/   Frozen YAML configuration for the 11 approved Study 1 panels
+configs/datasets/          Study 1 dataset schemas and candidate feature definitions
+configs/study2..4/         Locked study configurations, including dated amendments
 data/raw/                  Local source data only; ignored by Git; not distributed
 data/processed/            Local derived data; excluded from Git
-docs/                      Protocol, execution review, provenance, and decisions
+docs/                      Study 1 protocol, execution review, provenance, and decisions
+docs/research/             Studies 2-4 gate records and aggregate results; Paper B draft
+docs/archives/             Superseded drafts, planning documents, and point-in-time reviews
 outputs/experiments/       Generated run artifacts; excluded from Git
-outputs/dataset_audit/     Dataset audit and readiness reports
-src/effort_estimation/     Data, models, intervals, inference, diagnostics, and CLI
+outputs/dataset_audit/     Study 1 dataset audit and readiness reports
+scripts/                   Study 1 paired inference; Studies 3-4 fetch, audit and timing scripts
+src/effort_estimation/     Study 1 pipeline; study2/, study3/, study4/ subpackages
+tests/                     Synthetic-data tests for every study
 ```
 
 ### Additional project records

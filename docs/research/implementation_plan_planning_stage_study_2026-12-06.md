@@ -277,7 +277,7 @@ No data acquisition, purchase, outreach, ethics submission, protocol approval, o
 
 ## 9. Relationship to project files
 
-- Original Proposal 9: `Original Doc.docx`.
+- Original Proposal 9 (supplied as a Word file; kept outside the repository).
 - Integrated proposal and implementation guideline: `docs/research/Unified_Research_Proposal_and_Implementation_Guideline.md` and its DOCX counterpart.
 - Negative historical feature-timing finding: `docs/research/ex_ante_feature_timing_evidence_log.md`.
 - Detailed timing evidence requirements: `docs/research/ex_ante_evidence_requirements_2026-12-06.md`.

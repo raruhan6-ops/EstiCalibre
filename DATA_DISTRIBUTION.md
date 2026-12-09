@@ -33,6 +33,16 @@ This policy adopts the conservative default: no raw dataset redistribution throu
 
 The project-level [source register](source_register.csv) and [dataset rights/reuse review](docs/data_dictionaries/licensing_review.md) contain the exact snapshot hashes, pinned revisions, and supporting notes. The table above summarizes those records; it is not legal advice or an independent chain-of-title investigation.
 
+## 2a. Datasets for Studies 2–4 (added 2026-12-09)
+
+| Dataset | Source and licence | Repository distribution decision |
+|---|---|---|
+| SiP | [Derek-Jones/SiP_dataset](https://github.com/Derek-Jones/SiP_dataset), pinned commit recorded in `docs/research/study2/gate1_release_access_register.md`. CC BY-NC-ND 4.0. | Not bundled: the NoDerivatives term rules out redistributing modified copies. Only aggregate results are published. |
+| CESAW | Carnegie Mellon KiltHub, [doi:10.1184/R1/9922697.v1](https://doi.org/10.1184/R1/9922697.v1). CC BY 4.0. | Not bundled. The licence would permit it with attribution, but the project keeps one rule for all raw data. Only aggregate results are published. |
+| JOSSE | Zenodo, [doi:10.5281/zenodo.7022735](https://doi.org/10.5281/zenodo.7022735). CC BY 4.0. Change histories were fetched from the public Apache and Red Hat Jira instances. | Not bundled, and neither are the fetched histories, which contain issue text and personal names. Only aggregate results are published. |
+
+For all three studies, committed tables are aggregates. They contain no per-task or per-issue rows, issue text, or personal names, and group cells with fewer than 30 units are suppressed (decision S4-D8 and its Study 2–3 equivalents). Local paths are set in `configs/study2/sip_v1.yaml`, `configs/study3/cesaw_v1.yaml` and `configs/study4/josse_v1.yaml`, all under the ignored `data/raw/`.
+
 ## 3. Local data placemen
 
 The v0.5 configuration expects these approved local file paths:
