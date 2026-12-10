@@ -89,7 +89,7 @@ def fill_front(doc):
     abs_text = re.sub(r"\s+", " ", abstract)
     doc = sub_para(doc, "A single paragraph of about", lambda r: inline(abs_text, r))
     doc = sub_para(doc, ">Keywords<", lambda r: run("Keywords", r + "<w:b/><w:bCs/>") + run(": " + meta["keywords"], r))
-    doc = sub_para(doc, "Author, Author (202", lambda r: run(f"{meta['cite_authors']} (2026). {meta['title']}. North American Academic Research, 9(12), [pages]. doi: https://doi.org/[to be assigned]", r))
+    doc = sub_para(doc, "Author, Author (202", lambda r: run(f"{meta['cite_authors']} (2026). {meta['title']}. North American Academic Research, 9(11), [pages]. doi: https://doi.org/[to be assigned]", r))
     # Left-align the correspondence block and the citation so Word does not stretch short lines.
     for key in (meta["correspondence"].split(",")[-1].strip(), meta["cite_authors"] + " (2026)"):
         m = [m for m in re.finditer(r"<w:p[ >](?:(?!<w:p[ >]).)*?</w:p>", doc, flags=re.S) if escape(key) in m.group(0)][0]
@@ -105,9 +105,16 @@ def table_xml(rows):
     cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
     header, data = cells[0], [r for r in cells[2:]]
     ncol = len(header)
-    lens = [max(len(re.sub(r"\*", "", r[i])) if i < len(r) else 0 for r in [header] + data) for i in range(ncol)]
-    lens = [min(max(l, 4), 60) for l in lens]
-    widths = [int(TEXT_WIDTH * l / sum(lens)) for l in lens]
+    col = [[re.sub(r"\\?\*", "", r[i]) if i < len(r) else "" for r in [header] + data] for i in range(ncol)]
+    lens = [min(max(max(len(c) for c in cs), 4), 60) for cs in col]
+    # Every column gets room for its longest word (8 pt text, ~85 twips a character, plus
+    # cell margins) so no word breaks; the rest is shared in proportion to the remaining text.
+    floors = [85 * max([len(w) for c in cs for w in (c.split() or [""])] + [len(cs[0]) if len(cs[0]) <= 12 else 0])
+              + 160 for cs in col]
+    if sum(floors) > TEXT_WIDTH:
+        floors = [int(f * TEXT_WIDTH / sum(floors)) for f in floors]
+    extra = [max(l - f / 85, 1) for l, f in zip(lens, floors)]
+    widths = [int(f + (TEXT_WIDTH - sum(floors)) * e / sum(extra)) for f, e in zip(floors, extra)]
     widths[-1] = TEXT_WIDTH - sum(widths[:-1])
     border = '<w:top w:val="single" w:sz="8" w:color="000000"/><w:bottom w:val="single" w:sz="8" w:color="000000"/>'
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
@@ -218,6 +225,12 @@ def main(template, out_path):
     head = fill_front(doc[:start])
     new = head + body_xml(body_md) + back_xml(MD) + sect.group(0) + doc[start:][sect.end():]
     doc_path.write_text(new, encoding="utf-8")
+    # The template footer carries a sample page range and an empty DOI; mark both as unassigned.
+    footer = work / "word" / "footer1.xml"
+    fx = footer.read_text(encoding="utf-8")
+    assert "<w:t>, 1-6,</w:t>" in fx and ">https://doi.org/<" in fx, "template footer changed"
+    fx = fx.replace("<w:t>, 1-6,</w:t>", "<w:t>, [pages],</w:t>").replace(">https://doi.org/<", ">[to be assigned]<")
+    footer.write_text(fx, encoding="utf-8")
     rels = work / "word" / "_rels" / "document.xml.rels"
     rx = rels.read_text(encoding="utf-8")
     media = work / "word" / "media"
