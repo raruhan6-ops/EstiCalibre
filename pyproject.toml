@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Statistics and data science for software effort estimation: conformal prediction intervals, bootstrap inference and prespecified rolling-origin studies"
 requires-python = ">=3.11"
 dependencies = [
-  "pandas>=2.2,<4",
+  "pandas>=3.0,<4",
   "numpy>=2.0,<3",
   "scipy>=1.13,<2",
   "scikit-learn>=1.5,<2",
