@@ -1,0 +1,7 @@
+study,contrast,estimate_h,ci_low,ci_high,n_units,n_projects,method
+SiP,A* - C (primary),-0.04721528540120972,-0.3490086750552952,0.40970219955453446,1808,15,whole-project cluster bootstrap
+SiP,A - C,0.37849139482840455,-0.24804645138870615,1.900340275307022,1808,15,whole-project cluster bootstrap
+CESAW,A* - C (primary),0.09331003055386108,0.04668343777113426,0.13407519504944956,51729,38,whole-project cluster bootstrap
+CESAW,A - C,-0.06874472304889537,-0.10455397936841769,-0.0387806699028425,51729,38,whole-project cluster bootstrap
+JOSSE P,A* - C (primary),0.2671731691557899,-1.01758851563421,1.433453137979549,1358,116,whole-project cluster bootstrap
+JOSSE P,A - C,4.833271061712888,1.4756442562162964,10.411715831687422,1358,116,whole-project cluster bootstrap

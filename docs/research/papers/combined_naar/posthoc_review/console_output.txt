@@ -1,0 +1,40 @@
+         origins  intercept_min  intercept_max  slope_min  slope_max  crossover_min_h  crossover_max_h
+study                                                                                                 
+CESAW         22        -0.5066        -0.2234     0.8093     0.9289           0.0020           0.2878
+JOSSE P       12         0.0009         0.0810     0.7983     0.8301           1.0048           1.5657
+SiP            5         0.0408         0.0587     0.8848     0.8899           1.4283           1.6693
+     study          contrast  estimate_h  ci_low  ci_high  n_units  n_projects                           method
+0      SiP  A* - C (primary)     -0.0472 -0.3490   0.4097     1808          15  whole-project cluster bootstrap
+1      SiP             A - C      0.3785 -0.2480   1.9003     1808          15  whole-project cluster bootstrap
+2    CESAW  A* - C (primary)      0.0933  0.0467   0.1341    51729          38  whole-project cluster bootstrap
+3    CESAW             A - C     -0.0687 -0.1046  -0.0388    51729          38  whole-project cluster bootstrap
+4  JOSSE P  A* - C (primary)      0.2672 -1.0176   1.4335     1358         116  whole-project cluster bootstrap
+5  JOSSE P             A - C      4.8333  1.4756  10.4117     1358         116  whole-project cluster bootstrap
+     study  test_project_seen_in_fitting  n_units  n_projects   MAE_A  MAE_A_star   MAE_B   MAE_C  A*_minus_C  ci_low  ci_high
+0      SiP                         False      490           6   7.034       6.822   9.936   7.025      -0.202  -0.698    0.412
+1      SiP                          True     1318          14   3.717       3.212   4.848   3.201       0.010  -0.173    0.782
+2    CESAW                         False    24919          36   1.116       1.273   1.606   1.210       0.063   0.017    0.115
+3    CESAW                          True    26810          18   1.290       1.456   1.760   1.335       0.122   0.058    0.175
+4  JOSSE P                         False      987         106  14.733       9.835  10.358   9.556       0.279  -1.568    1.959
+5  JOSSE P                          True      371          37  14.346      10.663  13.572  10.429       0.235  -1.024    1.024
+      study            feature  mean_mae_increase_h  baseline_mae_h  pct_of_baseline_mae
+0     CESAW       Organisation               0.0097          1.3174               0.7337
+1     CESAW             Person               0.0308          1.3174               2.3380
+2     CESAW              Phase               0.1013          1.3174               7.6904
+3     CESAW            Process              -0.0004          1.3174              -0.0298
+4     CESAW        ProjectCode              -0.0005          1.3174              -0.0401
+5     CESAW               Team              -0.0003          1.3174              -0.0203
+6     CESAW  log_HoursEstimate               1.0553          1.3174              80.1038
+7   JOSSE P     ComponentCount               0.0032         11.0068               0.0295
+8   JOSSE P             Family               0.0237         11.0068               0.2151
+9   JOSSE P          IsSubtask               0.0190         11.0068               0.1723
+10  JOSSE P          IssueType               0.1161         11.0068               1.0548
+11  JOSSE P           Priority               0.1242         11.0068               1.1281
+12  JOSSE P        ProjectCode               0.0051         11.0068               0.0462
+13  JOSSE P  log_HoursEstimate               5.0168         11.0068              45.5790
+14      SiP       AssignedToID               0.0357          4.1898               0.8532
+15      SiP           Category               0.0056          4.1898               0.1325
+16      SiP        ProjectCode               0.0074          4.1898               0.1767
+17      SiP         RaisedByID               0.0438          4.1898               1.0458
+18      SiP        SubCategory               0.1089          4.1898               2.5983
+19      SiP  log_HoursEstimate               4.3398          4.1898             103.5808
