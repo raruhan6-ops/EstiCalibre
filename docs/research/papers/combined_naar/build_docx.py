@@ -80,15 +80,20 @@ def fill_front(doc):
 
     doc = sub_para(doc, ">Research<", lambda r: run("Original Research", r))
     doc = sub_para(doc, ">Strengthening<", lambda r: run(meta["title"], r))
-    doc = sub_para(doc, ">First Last Name<", lambda r: run(meta["author"], r) + run("1*", r + '<w:vertAlign w:val="superscript"/>'))
-    doc = sub_para(doc, ">1</w:t>", lambda r: run("1", r + '<w:vertAlign w:val="superscript"/>') + run(meta["affiliation"], r))
-    doc = sub_para(doc, "Department, University, Address, City, Post Code, Country</w:t></w:r></w:p>", lambda r: run(meta["correspondence"], r))
-    # Remove the second example affiliation line.
-    doc = re.sub(r"<w:p[ >](?:(?!<w:p[ >]).)*?Massachusetts Institute of Technology.*?</w:p>", "", doc, count=1, flags=re.S)
+    sup = lambda r: re.sub(r"<w:vertAlign[^>]*/>", "", r) + '<w:vertAlign w:val="superscript"/>'
+    plain = lambda r: re.sub(r"<w:vertAlign[^>]*/>", "", r)
+    doc = sub_para(doc, ">1</w:t>", lambda r: run("1", sup(r)) + run(" " + meta["affiliation1"], plain(r)))
+    doc = sub_para(doc, "Massachusetts Institute of Technology", lambda r: run("2", sup(r)) + run(" " + meta["affiliation2"], plain(r)))
+    doc = sub_para(doc, "Department, University, Address, City, Post Code, Country</w:t></w:r></w:p>", lambda r: "<w:r><w:br/></w:r>".join(run(x.strip(), r) for x in meta["correspondence"].split(",")))
+    doc = sub_para(doc, ">First Last Name<", lambda r: run(meta["author1"], r) + run("1", sup(r)) + run(", " + meta["author2"], r) + run("2*", sup(r)))
     abs_text = re.sub(r"\s+", " ", abstract)
     doc = sub_para(doc, "A single paragraph of about", lambda r: inline(abs_text, r))
     doc = sub_para(doc, ">Keywords<", lambda r: run("Keywords", r + "<w:b/><w:bCs/>") + run(": " + meta["keywords"], r))
-    doc = sub_para(doc, "Author, Author (202", lambda r: run(f"Ruhan RA (2026). {meta['title']}. North American Academic Research, 9(12), [pages]. doi: https://doi.org/[to be assigned]", r))
+    doc = sub_para(doc, "Author, Author (202", lambda r: run(f"{meta['cite_authors']} (2026). {meta['title']}. North American Academic Research, 9(12), [pages]. doi: https://doi.org/[to be assigned]", r))
+    # Left-align the correspondence block and the citation so Word does not stretch short lines.
+    for key in (meta["correspondence"].split(",")[-1].strip(), meta["cite_authors"] + " (2026)"):
+        m = [m for m in re.finditer(r"<w:p[ >](?:(?!<w:p[ >]).)*?</w:p>", doc, flags=re.S) if escape(key) in m.group(0)][0]
+        doc = doc[: m.start()] + m.group(0).replace('<w:jc w:val="both"/>', '<w:jc w:val="left"/>') + doc[m.end():]
     return doc
 
 
@@ -182,6 +187,7 @@ def body_xml(md):
 
 def back_xml(md):
     back = md.split("# Back matter", 1)[1].split("# References", 1)[0]
+    back, _, bios = back.partition("# About the authors")
     refs = md.split("# References", 1)[1].strip().splitlines()
     out = [para("", after=0)]
     for b in [x.strip() for x in back.split("\n\n") if x.strip()]:
@@ -191,6 +197,10 @@ def back_xml(md):
     for r in refs:
         out.append(para(inline(r.replace("*", "\\*"), '<w:sz w:val="18"/><w:szCs w:val="18"/>'), jc="left", after=40,
                         ind='<w:ind w:left="400" w:hanging="400"/>'))
+    if bios.strip():
+        out.append(para(run("About the authors", sized("<w:b/><w:bCs/>")), jc="center", before=200, after=100, keep=True))
+        for b in [x.strip() for x in re.split(r"\n\s*\n", bios) if x.strip()]:
+            out.append(para(inline(b, sized()), after=80))
     return "".join(out)
 
 
@@ -219,8 +229,8 @@ def main(template, out_path):
     # Reset template authorship metadata.
     core = work / "docProps" / "core.xml"
     cx = core.read_text(encoding="utf-8")
-    cx = re.sub(r"<dc:creator>.*?</dc:creator>", f"<dc:creator>{meta['author']}</dc:creator>", cx)
-    cx = re.sub(r"<cp:lastModifiedBy>.*?</cp:lastModifiedBy>", f"<cp:lastModifiedBy>{meta['author']}</cp:lastModifiedBy>", cx)
+    cx = re.sub(r"<dc:creator>.*?</dc:creator>", f"<dc:creator>{meta['author1']}; {meta['author2']}</dc:creator>", cx)
+    cx = re.sub(r"<cp:lastModifiedBy>.*?</cp:lastModifiedBy>", f"<cp:lastModifiedBy>{meta['author1']}</cp:lastModifiedBy>", cx)
     cx = re.sub(r"<dc:title>.*?</dc:title>", f"<dc:title>{escape(meta['title'])}</dc:title>", cx)
     core.write_text(cx, encoding="utf-8")
     out_path = Path(out_path)

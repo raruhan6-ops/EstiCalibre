@@ -1,9 +1,12 @@
 ---
 title: "Effort Prediction with Calibrated Uncertainty: A Retrospective Benchmark and Three Prespecified Task-Level Studies"
 article_type: Original Research
-author: Rejuan Ahmed Ruhan
-affiliation: "Independent researcher [ADDRESS, CITY, POST CODE, COUNTRY: author to complete]"
-correspondence: "[EMAIL: author to complete]"
+author1: Rejuan Ahmed Ruhan
+affiliation1: "School of Computer Science and Artificial Intelligence, Zhengzhou University, Zhengzhou, China"
+author2: Niloy Kanti Dhar
+affiliation2: "Department of Mathematics, [UNIVERSITY, CITY, COUNTRY: to complete]"
+correspondence: "Niloy Kanti Dhar, niloydhar2018@gmail.com"
+cite_authors: Ruhan RA, Dhar NK
 keywords: software effort estimation; prediction intervals; conformal prediction; expert estimate calibration; temporal validation; prespecified analysis
 ---
 
@@ -286,7 +289,7 @@ Two findings do not repeat. Whether calibration helps depends on the dataset: it
 
 **Construct validity.** Actual effort is recorded effort. The high shares of exact matches in SiP and JOSSE suggest that some actuals may be bookings to the estimate; if so, error is understated for every condition and most for the raw estimate. In SiP the estimate time is known only to the day, and in CESAW plans may have been revised after work began. In Study 1, effort fields may follow different accounting practices across datasets.
 
-**Internal validity.** Fitting and tuning were confined to training data in every study, and in JOSSE predictor values were rebuilt as they stood at the estimate time. The integrity-run gate and protocol hashes limit analytic flexibility in Studies 2 to 4 but cannot exclude choices made while drafting the protocols, which drew on counts, dates and timing classes but not outcomes. Studies 3 and 4 were designed with knowledge of earlier results, so each confirmatory claim rests on its own dataset. Study 1's inferential family was chosen after results were seen; Holm adjustment controls multiplicity within it but not the risk of result-informed choices. All four studies were carried out by one researcher, without external registration.
+**Internal validity.** Fitting and tuning were confined to training data in every study, and in JOSSE predictor values were rebuilt as they stood at the estimate time. The integrity-run gate and protocol hashes limit analytic flexibility in Studies 2 to 4 but cannot exclude choices made while drafting the protocols, which drew on counts, dates and timing classes but not outcomes. Studies 3 and 4 were designed with knowledge of earlier results, so each confirmatory claim rests on its own dataset. Study 1's inferential family was chosen after results were seen; Holm adjustment controls multiplicity within it but not the risk of result-informed choices. The protocols were written and approved by the two authors without external registration.
 
 **Statistical conclusion validity.** Study 1's NASA93 and Desharnais paired samples are small, and repeated holdouts share projects across splits. In Studies 2 to 4, cluster bootstraps rest on unequal clusters (49 in SiP, 116 in CESAW, 219 in JOSSE), and JOSSE's heavy-tailed errors make its mean contrasts imprecise. Post hoc results are descriptive.
 
@@ -298,9 +301,9 @@ Four studies on six public datasets examined point predictions and prediction in
 
 # Back matter
 
-**Author Contributions:** R.A.R. designed the studies, wrote the software, ran the analyses and wrote the manuscript.
+**Author Contributions:** R.A.R.: software development, methodology, formal analysis, validation of results and writing (original draft). N.K.D.: data curation, statistical evaluation, literature review and references, formal analysis and writing (original draft, review and editing). Both authors analysed the results and approved the protocols.
 
-**Approval:** The author has read and agreed to the published version of the manuscript.
+**Approval:** All authors have read and agreed to the published version of the manuscript.
 
 **Funding:** This research received no external funding.
 
@@ -310,8 +313,14 @@ Four studies on six public datasets examined point predictions and prediction in
 
 **Data Availability Statement:** Code, configurations, locked protocols with their SHA-256 hashes, synthetic tests and aggregate results for all four studies are archived at [ZENODO DOI: to be added after archiving] and maintained at https://github.com/raruhan6-ops/EstiCalibre. Raw data are not redistributed and can be obtained from their sources: China [@china2010], NASA93 [@nasa93], Desharnais via DASE [@dase], SiP [@siprepo], CESAW [@nichols2019] and JOSSE [@josse2022]. JOSSE change histories come from the public Apache (issues.apache.org) and Red Hat (issues.redhat.com) Jira instances. Published tables contain aggregates only, with groups of fewer than 30 units suppressed.
 
-**Use of Generative AI:** [AUTHOR TO WORD AND CONFIRM. Suggested: "Generative AI (Anthropic's Claude) was used to assist with software development, analysis scripting and drafting of the manuscript text. The author designed the studies, approved every protocol and analysis decision, checked all reported numbers against the archived result records, and takes full responsibility for the content."]
+**Use of Generative AI:** [AUTHOR TO WORD AND CONFIRM. Suggested: "Generative AI (Anthropic's Claude) was used to assist with software development, analysis scripting and drafting of the manuscript text. The authors designed the studies, approved every protocol and analysis decision, checked all reported numbers against the archived result records, and takes full responsibility for the content."]
 
 **Acknowledgments:** Not applicable.
 
-**Conflicts of Interest:** The author declares no conflict of interest.
+**Conflicts of Interest:** The authors declare no conflict of interest.
+
+# About the authors
+
+**Rejuan Ahmed Ruhan** is a final-year undergraduate in Software Engineering at the School of Computer Science and Artificial Intelligence, Zhengzhou University, China. For this work Ruhan built and tested the EstiCalibre analysis pipeline, ran and verified the analyses, and co-wrote the manuscript. Research interests include software effort estimation, empirical software engineering and reproducible machine-learning pipelines.
+
+**Niloy Kanti Dhar** is an undergraduate in the Department of Mathematics at [UNIVERSITY: to complete], with a double major in Statistics and Data Science and Mathematics. For this work Dhar prepared the datasets, led the statistical evaluation, compiled the references and co-wrote the manuscript. Research interests include statistical learning, uncertainty quantification and applied data analysis.
