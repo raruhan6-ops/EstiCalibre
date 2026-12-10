@@ -1,0 +1,25 @@
+{
+  "title": "EstiCalibre: code, protocols and aggregate results for \"Effort Prediction with Calibrated Uncertainty: A Retrospective Benchmark and Three Prespecified Task-Level Studies\"",
+  "upload_type": "software",
+  "description": "<p>Analysis pipeline, locked study protocols with their SHA-256 hashes, configurations, synthetic tests, aggregate results, post hoc checks and manuscript sources for four studies of software effort prediction with calibrated uncertainty: a retrospective project-level benchmark (China, NASA93, Desharnais) and three prespecified task-level studies (SiP, CESAW, JOSSE) comparing the raw recorded estimate, a log-linear calibration of it, and machine-learning models with and without the estimate, with split conformal and conformalised quantile regression intervals.</p><p>Raw data are not redistributed; they can be obtained from their original sources as described in the repository. Published tables contain aggregates only.</p>",
+  "creators": [
+    {
+      "name": "Ruhan, Rejuan Ahmed",
+      "affiliation": "School of Computer Science and Artificial Intelligence, Zhengzhou University, Zhengzhou, China"
+    },
+    {
+      "name": "Dhar, Niloy Kanti",
+      "affiliation": "Department of Mathematics, University of Lynchburg, Lynchburg, Virginia, USA"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "software effort estimation",
+    "prediction intervals",
+    "conformal prediction",
+    "expert estimate calibration",
+    "temporal validation",
+    "prespecified analysis"
+  ]
+}
