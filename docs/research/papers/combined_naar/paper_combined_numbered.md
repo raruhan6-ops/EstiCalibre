@@ -4,7 +4,7 @@ article_type: Original Research
 author1: Rejuan Ahmed Ruhan
 affiliation1: "School of Computer Science and Artificial Intelligence, Zhengzhou University, Zhengzhou, China"
 author2: Niloy Kanti Dhar
-affiliation2: "Department of Mathematics, University of Lynchburg, Lynchburg, Virginia, USA"
+affiliation2: "Department of Mathematics, School of Liberal Arts and Sciences, University of Lynchburg, Lynchburg, Virginia, USA"
 correspondence: "Niloy Kanti Dhar, niloydhar2018@gmail.com"
 cite_authors: Ruhan RA, Dhar NK
 keywords: software effort estimation; prediction intervals; conformal prediction; expert estimate calibration; temporal validation; prespecified analysis
@@ -328,7 +328,7 @@ Four studies on six public datasets examined point predictions and prediction in
 
 **Rejuan Ahmed Ruhan** is a final-year undergraduate in Software Engineering at the School of Computer Science and Artificial Intelligence, Zhengzhou University, China. For this work Ruhan built and tested the EstiCalibre analysis pipeline, ran and verified the analyses, and co-wrote the manuscript. Research interests include software effort estimation, empirical software engineering and reproducible machine-learning pipelines.
 
-**Niloy Kanti Dhar** is an undergraduate in the Department of Mathematics at the University of Lynchburg, Virginia, USA, with a double major in Statistics and Data Science and Mathematics. For this work Dhar prepared the datasets, led the statistical evaluation, compiled the references and co-wrote the manuscript. Research interests include statistical learning, uncertainty quantification and applied data analysis.
+**Niloy Kanti Dhar** is an undergraduate in the Department of Mathematics, School of Liberal Arts and Sciences, at the University of Lynchburg, Virginia, USA, with a double major in Statistics and Data Science and Mathematics. For this work Dhar prepared the datasets, led the statistical evaluation, compiled the references and co-wrote the manuscript. Research interests include statistical learning, uncertainty quantification and applied data analysis.
 
 # References
 
